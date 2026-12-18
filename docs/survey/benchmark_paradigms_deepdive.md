@@ -11,12 +11,12 @@
 
 | 基准名称 | 核心来源（论文 / 仓库） | 领域定位 | 公开状态与源码可及性核验 | 核心评测机制与局限观察 |
 | :--- | :--- | :--- | :--- | :--- |
-| **MariBench** | AAAI-27, [arXiv:2612.12986](https://arxiv.org/abs/2612.12986)<br>[luhe-research/MariBench](https://github.com/luhe-research/MariBench) | 海事 AIS 运行研判（开阔水域集装箱船） | 工具/框架/评测脚本全公开；`data/cases/` 暂未上传（README 注明 *coming soon*） | 原始记录藏于 9 个只读工具后；L1/L2/L3 同源分层；50 题良性低速对照揭露过度升级问题 |
-| **GeoAgentBench (GABench)** | *Geo-spatial Info. Sci.* (2026)<br>DOI `10.1080/10095020.2026.2736957`<br>[GeoX-Lab/GABench](https://github.com/GeoX-Lab/GABench) | GIS 多步空间分析与专题制图 | 工具链、MCP 服务与评测源码全公开；`benchmark/benchmark.csv` 为 3 行 Git LFS 指针（目标对象 `size 193385` B） | FastMCP 反射工具链、PEA（逆向对齐 + 变量流映射）、VLM 视觉制图裁判；共享 `./output` 目录限制并行 |
+| **MariBench** | AAAI-27, [arXiv:2612.12986v1](https://arxiv.org/html/2612.12986v1)<br>[luhe-research/MariBench (`214fbaa`)](https://github.com/luhe-research/MariBench/tree/214fbaa579580178c13bec74d5d9507fc980d59d) | 海事 AIS 运行研判（开阔水域集装箱船） | 工具/框架/评测脚本全公开；`data/cases/` 暂未上传（README 注明 *coming soon*） | 原始记录藏于 9 个只读工具后；L1/L2/L3 同源分层；50 题良性低速对照揭露过度升级问题 |
+| **GeoAgentBench (GABench)** | *Geo-spatial Info. Sci.* (2026)<br>[DOI `10.1080/10095020.2026.2736957`](https://www.tandfonline.com/doi/full/10.1080/10095020.2026.2736957?af=R)<br>早期预印本 [arXiv:2604.13888v1](https://arxiv.org/abs/2604.13888v1)<br>[GeoX-Lab/GABench](https://github.com/GeoX-Lab/GABench) | GIS 多步空间分析与专题制图 | 工具链、MCP 服务与评测源码全公开；[`benchmark/benchmark.csv`](https://github.com/GeoX-Lab/GABench/blob/357d0f531d55bfbd701a79a77af86c1db3b22325/benchmark/benchmark.csv) 为 3 行 Git LFS 指针（目标对象 `size 193385` B） | FastMCP 反射工具链、PEA（逆向对齐 + 变量流映射）、VLM 视觉制图裁判；共享 `./output` 目录限制并行 |
 | **GeoBenchX** *(辅参)* | GeoGenAgent '25, [arXiv:2503.18129](https://arxiv.org/abs/2503.18129)<br>[Solirinai/GeoBenchX](https://github.com/Solirinai/GeoBenchX) | 多步商业 GIS 工具调用 | 202 题任务集、23 个工具与评估代码全公开 | 含不可解任务与显式 `reject_task()`、3 裁判 LLM 面板（0/1/2 分制） |
-| **MedAgentBench** | *NEJM AI* (2025), [arXiv:2501.14654](https://arxiv.org/abs/2501.14654)<br>[stanfordmlgroup/MedAgentBench](https://github.com/stanfordmlgroup/MedAgentBench) | 虚拟 EHR 临床工作流 | 300 题任务集、FHIR Docker 与评测入口公开；核心判分器 `refsol.py` 由 README 外链至 Box 托管 | HL7 FHIR R4 标准交互、时间戳抖动脱敏、GET 实时查询 + POST 拦截回执；外置托管本身不足以证实访问隔离或防污染（外置 grader 未审计） |
-| **τ-bench** | [arXiv:2406.12045](https://arxiv.org/abs/2406.12045)<br>[sierra-research/tau-bench](https://github.com/sierra-research/tau-bench) | 高规则合规对话与数据库操作 | 环境、数据库、规则手册与评测器全公开（已演进至 `tau2`/`tau3-bench`） | Markdown 政策约束 + 模拟用户、SHA-256 数据库终态哈希等价、$\widehat{\text{pass}}^k$；哈希等价无法单独验证口头确认等对话过程约束 |
-| **PowerAgentBench** | PowerAgentBench-SS ([arXiv:2606.18789](https://arxiv.org/abs/2606.18789))<br>PowerAgentBench-Dyn ([arXiv:2606.20401](https://arxiv.org/abs/2606.20401))<br>[Power-Agent/PowerAgentBench](https://github.com/Power-Agent/PowerAgentBench) | 电力系统稳态/动态运维规划 | 稳态子基准（含 RestoreBench）与自研 DC 求解器全公开；动态子基准部分依赖 PSS/E、PowerFactory 商业软件 | `AGENTS.md` 契约化仓规范、运行器层隔离 `private/` 见证解、求解器硬门控、`false_safe_rate` 与 `anytime_risk_auc` |
+| **MedAgentBench** | *NEJM AI* (2025), [arXiv:2501.14654](https://arxiv.org/abs/2501.14654)<br>[stanfordmlgroup/MedAgentBench (`9926011`)](https://github.com/stanfordmlgroup/MedAgentBench/tree/99260117137b09f04837a8c18d18a1107efa55ae) | 虚拟 EHR 临床工作流 | 300 题任务集、FHIR Docker 与评测入口公开；核心判分器 `refsol.py` 由 README 外链至 Box 托管 | HL7 FHIR R4 标准交互、时间戳抖动脱敏、GET 实时查询 + POST 拦截回执；外置托管本身不足以证实访问隔离或防污染（外置 grader 未审计） |
+| **τ-bench** | [arXiv:2406.12045](https://arxiv.org/abs/2406.12045)<br>[sierra-research/tau-bench (`59a200c`)](https://github.com/sierra-research/tau-bench/tree/59a200c6d575d595120f1cb70fea53cef0632f6b) | 高规则合规对话与数据库操作 | 环境、数据库、规则手册与评测器全公开（已演进至 `tau2`/`tau3-bench`） | Markdown 政策约束 + 模拟用户、SHA-256 数据库终态哈希等价、$\widehat{\text{pass}}^k$；哈希等价无法单独验证口头确认等对话过程约束 |
+| **PowerAgentBench** | PowerAgentBench-SS ([arXiv:2606.18789](https://arxiv.org/abs/2606.18789))<br>PowerAgentBench-Dyn ([arXiv:2606.20401](https://arxiv.org/abs/2606.20401))<br>[Power-Agent/PowerAgentBench (`1118954`)](https://github.com/Power-Agent/PowerAgentBench/tree/1118954a3816b73cda9c861f3f7f179af090c4fc) | 电力系统稳态/动态运维规划 | 稳态子基准（含 RestoreBench）与自研 DC 求解器全公开；动态赛道 `model_quality_review` 依赖 PSS/E + DMView、`fault_severity_prediction` 新仿真依赖 PowerFactory | `AGENTS.md` 契约化仓规范、运行器层隔离 `private/` 见证解、求解器硬门控、`false_safe_rate` 与 `anytime_risk_auc` |
 
 ---
 
@@ -64,13 +64,13 @@
 
 #### 2.1.5 实验发现、消融结论与迁移边界
 - **主实验口径核实（基于 `arxiv_html.txt` 与项目页 Table 2）**：论文共评测来自 9 家厂商的 **17 个模型**，其中 `Claude-haiku-4-5` 在 L2–L3 **未发起任何工具调用（unmeasured）**，L1 Grounding 为 66%；其余 **16 个可测工具模型**的 L1 Grounding 达 **79%–100%**，但配对 L2 严格准确率仅 **45%–62%**（最高为 Qwen3.7-max 与 GLM-5.2 的 62%）。所有表格中 `n/d` 均遵循**不可解析输出从过度升级分母 `d` 排除**的规则（例如部分模型在 50 个对照样本上的 `d < 50`）。
-- **过度升级现象与消融全貌（核对正文 §4、附录 B.2、C.3、E.1–E.4）**：
-  1. **过度升级分布与跨层延续（Table 7）**：在 50 个良性低速对照样本上，全部 **16 个可测工具模型**均存在过度升级（36%–98%，**中位数 87%**）。在附录 B.2（Table 7）中，针对模型在 L2 判为异常的良性对照样本，若 L2 与 L3 在**独立对话（separate conversations）**中运行，16 个模型在 L3 仍建议升级的比例为 **223/642（35%）**；而当 L3 在**同一共享对话（same conversation）**中紧随 L2 运行时，该比例升至 **482/639（75%）**，表明共享上下文会显著放大跨层错误延续。
+- **过度升级现象与消融全貌（核对正文 §4、[附录 B.2](https://arxiv.org/html/2612.12986v1#A2.SS2)、C.3、[附录 E.1–E.4](https://arxiv.org/html/2612.12986v1)）**：
+  1. **过度升级分布与跨层延续（Table 7）**：在 50 个良性低速对照样本上，全部 **16 个可测工具模型**均存在过度升级（36%–98%，**中位数 87%**）。在[附录 B.2（Table 7）](https://arxiv.org/html/2612.12986v1#A2.SS2)中，针对模型在 L2 判为异常的良性对照样本，若 L2 与 L3 在**独立对话（separate conversations）**中运行，16 个模型在 L3 仍建议升级的比例为 **223/642（35%）**；而当 L3 在**同一共享对话（same conversation）**中紧随 L2 运行时，该比例升至 **482/639（75%）**，表明共享上下文会显著放大跨层错误延续。
   2. **四种证据通道条件对照（Figure 4 & Appendix C）**：固定同一组案例比较四类条件——(a) 正常工具调用条件（主条件）；(b) **摘要直给（无工具、提供派生特征摘要）**：过度升级仍达 31–50/50 个对照样本；(c) **无工具且无摘要（`--no-tools` + `--no-summary`）**：全部 17 个模型在作答的对照样本上均谨慎选择 `insufficient_evidence` 弃权（`Claude-haiku-4-5` 返回 5 个不可解析答案，其余作答均弃权）；(d) **轨迹渲染图条件（`+Image`）**：在 50 个对照中仅帮助原本低于半数的 `GPT-5.4-mini`（19→35）和 `Grok-4.3`（18→42）抬高过度升级，且在 Appendix C.3（Table 11）轨迹任务族上，对 4 个核心视觉模型准确率影响不超过 2 个百分点，而 `Gemini-2.5-pro` 从 88% 骤降至 69%。
   3. **稳健性与提示/接口消融（Appendix E.1–E.4）**：
      - **E.1 重复运行稳健性**：种子 17/27 重复运行下过度升级仍持续存在；
      - **E.2 中性界面消融（Neutral-Interface）**：去除告警性标签措辞改用中性代码后，772 对可解析配对上的过度升级仅部分下降；
-     - **E.3 成本提示消融（Cost Instruction）**：在系统提示词中明确强调误报与漏报代价并要求权衡后，16 个模型的中位过度升级率虽从 **87% 降至 80%**，但其真异常检出率也同步从 **81% 降至 70%**，并未改善模型判别力；
+     - **E.3 成本提示消融（Cost Instruction）**：在系统提示词中明确强调误报与漏报代价并要求权衡后，16 个模型的中位过度升级率虽从 **87% 降至 80%**，但其真异常检出率的**模型均值（model average）**也同步从 **81% 降至 70%**，并未改善模型判别力；
      - **E.4 跨年份与跨船型泛化（Table 17）**：在另采的 50 个 **2024 年集装箱船**良性低速对照与 50 个 **2023 年油轮/液货船**良性低速对照上，16 个模型的中位过度升级率分别达到 **98.0%** 与 **97.9%**，证明该现象并非单一 2023 集装箱子集特有。
   4. **迁移边界声明**：上述指标是在 MariBench 海事集装箱 AIS 流与 9 工具接口下的实测结果；迁移至内河航道多源场景后，RiverBench 的实际误报率与过度升级率须待 Phase 2 评测器与数据集建成后重新实测。
 
@@ -79,7 +79,7 @@
 ### 2.2 GeoAgentBench (GABench) 与 GeoBenchX：GIS 原子工具链与参数/拒答评测
 
 #### 2.2.1 定位、数据规模与文件访问说明
-- **GeoAgentBench (GABench)**：聚焦多步 GIS 空间分析与专题制图的动态执行基准。仓库 `toolbox/` 涵盖 7 大模块（`Data.py`, `GeoAI.py`, `Network.py`, `Raster.py`, `Spatial.py`, `Vector.py`, `Visual.py`）。**版本规模口径核实**：正式发表于 *Geo-spatial Information Science* (2026) 的论文规模为 **133 个原子 GIS 工具、57 项跨 6 个 GIS 域的任务**（早期预印本/仓库初版曾记录为 117 工具 / 53 任务）。**源码可及性核实**：`benchmark/benchmark.csv` 在 GitHub 仓库中提交为 **3 行 Git LFS 指针文件**（其中 `size 193385` 为 LFS 目标对象字节数），未经 `git lfs pull` 无法直接读取任务明细，但 `core/mcp_server.py`、`agents/` 与 `evaluation/` 源码全量可读。
+- **GeoAgentBench (GABench)**：聚焦多步 GIS 空间分析与专题制图的动态执行基准。仓库 `toolbox/` 涵盖 7 大模块（`Data.py`, `GeoAI.py`, `Network.py`, `Raster.py`, `Spatial.py`, `Vector.py`, `Visual.py`）。**版本规模口径核实**：正式发表于 [*Geo-spatial Information Science* (2026)](https://www.tandfonline.com/doi/full/10.1080/10095020.2026.2736957?af=R) 的论文规模为 **133 个原子 GIS 工具、57 项跨 6 个 GIS 域的任务**（早期预印本 [arXiv:2604.13888v1](https://arxiv.org/abs/2604.13888v1) 记录为 117 工具 / 53 任务）。**源码可及性核实**：[`benchmark/benchmark.csv`](https://github.com/GeoX-Lab/GABench/blob/357d0f531d55bfbd701a79a77af86c1db3b22325/benchmark/benchmark.csv) 在固定仓库树中提交为 **3 行 Git LFS 指针文件**（其中 `size 193385` 为 LFS 目标对象字节数），未经 `git lfs pull` 无法直接读取任务明细，但 `core/mcp_server.py`、`agents/` 与 `evaluation/` 源码全量可读。
 - **GeoBenchX**：提供 **202 项多步地理空间任务**（4 类复杂度，配备 23 个工具与 18 统计 / 21 矢量 / 11 栅格数据集），突出特色是包含**刻意不可解任务**与显式拒答工具 `reject_task()`。
 
 #### 2.2.2 工具暴露与沙盒隐患
@@ -131,11 +131,11 @@ $$\widehat{\text{pass}}^k = \frac{1}{|T|} \sum_{t \in T} \frac{\binom{c_t}{k}}{\
 #### 2.5.1 定位、契约结构与运行器隔离边界
 - **定位**：Harvard SEAS Power and AI Initiative 主导的电力系统运维规划基准套件，涵盖 **Steady-State**（`n1_mitigation`、`n2_contingency_search`、`powerflow_restoration` aka RestoreBench）与 **Dynamic**（`model_quality_review`、`fault_severity_prediction`、`bess_controller_tuning`）6 个子基准。
 - **契约化仓库结构 (`AGENTS.md` + `tools/validate_benchmarks.py`)**：所有子基准强制维护 `benchmark.json`、`actionspace.json`（含明确 `locked`/`out_of_scope`）、`actioncost.json`（含预算与无效动作扣费规则）、`solution_template.json`、`baseline_summary.json` 与离线 `tests/`。
-- **隔离边界与软件依赖核实**：例如 `powerflow_restoration` 将数据切分为 `full/`、`lean/`、`llm/` 与 `private/`（含 `witnesses.json` 见证解），但 **`private/` 与 witness 文件仍位于公开仓库树中可被直接读取**，实际防泄密隔离依赖**运行器（runner）在评测沙盒中裁剪挂载范围**实现，属于运行器层约束。同时仓库 `README.md` L161 提醒“通过各基准的离线单元测试并不等同于已跑通全量物理仿真”，且动态赛道中需商业软件许可的组件须准确归属至对应动态子基准：`model_quality_review` 与 `fault_severity_prediction` 依赖 **PSS/E 36.2 / DMView 3.4 / DIgSILENT PowerFactory** 等商业仿真软件许可，而稳态赛道基于开源 `pandapower` 与自研 DC 求解器运行。
+- **隔离边界与软件依赖核实**：例如 `powerflow_restoration` 将数据切分为 `full/`、`lean/`、`llm/` 与 `private/`（含 `witnesses.json` 见证解），但 **`private/` 与 witness 文件仍位于[固定公开树](https://github.com/Power-Agent/PowerAgentBench/tree/1118954a3816b73cda9c861f3f7f179af090c4fc)中可被直接读取**，实际防泄密隔离依赖**运行器（runner）在评测沙盒中裁剪挂载范围**实现，属于运行器层约束。同时仓库 `README.md` L161 提醒“通过各基准的离线单元测试并不等同于已跑通全量物理仿真”，且动态赛道中需商业软件许可的组件按 `README.md` 逐项归属于对应子基准：**`model_quality_review`** 依赖 **PSS/E 36.2 + DMView 3.4**，**`fault_severity_prediction`** 的新仿真依赖 **DIgSILENT PowerFactory**，而稳态赛道基于开源 `pandapower` 与自研 DC 求解器运行。
 
 #### 2.5.2 确定性物理约束验证器与风险敏感指标
 1. **求解器硬门控（RestoreBench）**：`pandapower` 潮流求解器裁决 AC 收敛性与发电机 P/Q、平衡节点及网络连通性约束（最多 10 步控制动作，无效/格式错同样扣 1 步预算）。
-2. **证据绑定与风险指标（`n2_contingency_search/steady_state_agentic.py`）**：
+2. **证据绑定与风险指标（[`n2_contingency_search/steady_state_agentic.py`](https://github.com/Power-Agent/PowerAgentBench/blob/1118954a3816b73cda9c861f3f7f179af090c4fc/benchmarks/steady/n2_contingency_search/n2_contingency_search/steady_state_agentic.py#L1065)）**：
    - 80 次 `validate` 验证预算下，主指标 `validated_top20_recall` 仅统计 `reported & found`（必须经真实验证工具核实），同时以 `unvalidated_claim_rate` 惩罚未经验证的空口申报；
    - 定义 `false_safe_rate`（依据**可配置的经验分位或绝对严重度阈值**界定隐藏高危故障集合，且同时报告与验证该危险集口径，避免写成固定百分比）、`severity_weighted_false_negative`、`severity_regret` 及预算曲线风险发现面积 `anytime_risk_auc` / `anytime_risk_at_{25,50,75,100}`。
 3. **TravelPlanner / ScienceAgentBench 参照**：`TravelPlanner` 将校验解耦为 **Delivery Rate**、**Commonsense Constraints** 与 **Hard Constraints**，在多解规划中检验硬/常识约束全满足；`ScienceAgentBench` 则通过沙盒执行科学代码核对计算产物。
@@ -162,7 +162,7 @@ $$\widehat{\text{pass}}^k = \frac{1}{|T|} \sum_{t \in T} \frac{\binom{c_t}{k}}{\
 | :--- | :--- | :--- | :--- |
 | **1. 空间表征与运动学** | 二维球面 `haversine_nm` 与 $360^\circ$ 航向 | **一维有向航段走廊拓扑**：河道里程（River KM）、横距、曲率半径、交汇口、分道通航、桥孔与船闸引航道 | 需通过拓扑映射区分“沿急弯正常转向压舵”与“失控偏离航道”；直线距离不再适用 |
 | **2. 水文-净空物理耦合** | 静态海域假设，无实时水位/桥净高约束 | **水文水位直接决定通航极限**：实时水位相对桥底高程决定剩余净空，相对维护水深决定富余水深（$UKC$）；沿航道流向投影 $v_{\text{flow}}$ 修正 $V_{SOG}$ 与 $V_{STW}$ | 可构造同一艘船在平水期正常、高水位触碰桥梁净空限制或枯水期浅滩触底的物理校验题 |
-| **3. 法规与时变通告约束** | 依赖一般海事经验，无成文地方分道与临时通告输入 | **多层成文法规与时变通告**：《中华人民共和国内河避碰规则》（含一般适用、**第二条国界/边界水域协定例外**、**第三/四条特别规定授权**）、地方定线制（《长江江苏段船舶定线制规定(2021)》`交海规〔2021〕1号` **第二条**四类豁免、**第十条**正常航行/安全前提与分道 4/6–15 节门槛、**第十四条**小型船舶及向海事/VTS 报告的高速危化小型海船边缘航行规则、**第二十四条**特定高危/老旧液货船原则上避免夜航与例外；及**《长江三峡库区船舶定线制规定》**独立地域与例外）与动态临时通告 | 需核验通告的 `available_at <= as_of`、独立撤销/替代事件链、船型/安全前提适用性与时空重叠判定（`EXOGENOUS_TRAFFIC_RESTRICTION_CONFLICT` / `OMITTED_ACTIVE_NOTICES`） |
+| **3. 法规与时变通告约束** | 依赖一般海事经验，无成文地方分道与临时通告输入 | **多层成文法规与时变通告**：《中华人民共和国内河避碰规则》（**第二条**一般适用、国界协定例外与**中俄国境河流相通水域不适用**，**第三条**紧迫避碰背离，**第四条**特别规定授权）、地方定线制（《长江江苏段船舶定线制规定(2021)》`交海规〔2021〕1号` **第二条**四类豁免、**第十条**正常航行/安全前提与分道 4/6–15 节门槛、**第十四条**小型船舶及向海事/VTS 报告的高速危化小型海船**通航分道右侧边缘**航行规则、**第二十四条**特定老旧油船/散化船第（一）项双壳/2型例外及第（二）至（四）项高危化学品/液化气船原则上避免夜航与谨慎行驶要求；及**《长江三峡库区船舶定线制规定》**2019 年文本界限与 2025-05-12 起对照 2025 年第 7 号公告的衔接）与动态临时通告 | 需核验通告的 `available_at <= as_of`、独立撤销/替代事件链、授权与船型/安全前提适用性及实际违约冲突判定（`EXOGENOUS_TRAFFIC_RESTRICTION_CONFLICT` / `OMITTED_ACTIVE_NOTICES`） |
 | **4. 证据模态与良性对照** | 单船同构 AIS 记录 | **四维异构证据链**：`AIS + 航道拓扑 + 水文气象 + 规章/通告`（含邻船纵向分隔与船闸队列） | 内河专属良性对照（如锚地等闸、桥区减速单列、枯水依通告改槽、抗横流漂角、雾航临时停泊）必须交叉查核多源工具才能正确区分 |
 | **5. L3 决策与硬约束验证** | 5 选 1 离散告警标签 | **多船与单瓶颈管控计划**：限速、锚泊等待、过闸分批放行、航路选择，经受 **0/1 硬约束门控 + 1D 事件驱动排队仿真效用评估** | 可量化评估全舰队净空/UKC/闸室/通告零违例前提下的延误改善率与未服务惩罚 |
 
@@ -185,10 +185,10 @@ $$\widehat{\text{pass}}^k = \frac{1}{|T|} \sum_{t \in T} \frac{\binom{c_t}{k}}{\
 
 ### 4.1 面向 Phase 2a 的三组最小数据联接与资产验收清单（B2 联接清单）
 
-为确保架构阶段与调研阶段在验收口径上完全一致，**德国、美国、中国三组最小数据联接切片均纳入 Phase 2a（向 Phase 2b 45 题扩充前的唯一准出闸门）完成联接核验与资产台账归档**：
+为确保架构阶段与调研阶段在验收口径上对齐，**德国、美国、中国三组最小数据联接切片均纳入 Phase 2a（向 Phase 2b 45 题扩充前的唯一准出闸门）完成联接核验与资产台账归档**：
 
 | 最小切片组 | 选定数据源组合 | 必交联接字段清单（交付验收项） | 资产级许可与脱敏验收项 |
 | :--- | :--- | :--- | :--- |
 | **1. 德国莱茵河最小环境切片 + 合成交通** | **PEGELONLINE**（如 Bonn/Kaub 站）+ 已逐图幅核验的 **ELWIS IENC** + **OSM 骨架（如使用）** + 合成船舶轨迹 | 同河段/断面 `reach_id` 与 `river_km`；同一 UTC 日期窗口；站号 `station_id`、桥梁 ID；ELWIS 图幅编号及版次；统一高程基面 `datum_name` 与 `gauge_zero_to_datum_m`；`clock_source = "post_hoc_archived"` 或实采留痕时间戳 | `DL-DE->Zero-2.0` + `GeoNutzV`（含来源/变更标注义务与逐图幅第三方权利核查记录）+ `ODbL`（若含 OSM）；全合成 `VES_` 轨迹 + 链路重识别审计 |
-| **2. 美国密西西比/俄亥俄河单船闸切片 + 合成船队** | **USACE LPMS**（仅取队列/流量统计校准）+ **USGS Water Data API / CWMS** + **Open-Meteo Single Runs** + 合成船队 | 同船闸设施 `lock_id` 与上下游 `reach_id`；同一 UTC 日期窗口；USGS/CWMS 站号与 public 标记核验；单次预报 `run_id`、`model_version`、`issued_at_utc`、`available_at_utc`、`target_window`；统一 `NAVD88`/当地基面偏移 | 逐站核验 USGS 无第三方例外、CWMS 仅含公开数据、Open-Meteo CC BY 4.0 署名及非商用 API 边界记录；全合成 `VES_` 船队 |
-| **3. 中国长江江苏段/三峡库区法规与合成示范切片** | 《内河避碰规则》+《长江江苏段船舶定线制规定(2021)》（**交海规〔2021〕1号**）+《三峡库区定线制》+ 公开示范通告模板 + 参数化合成拓扑/船流 | 明确 `corridor_id`（区分江苏段 vs 三峡库区 vs 边境水域例外）；同河段断面 `reach_id`；同日期窗口；抽象参数化桥梁/船闸几何与统一假定基准面（`Wusong_1954` 示范参数）；双时钟通告事件链 | 法规文号与条款原文逐条核对记录；公开通告模板逐份权属核验；零真实 MMSI/船名、零受限测绘坐标；`check_compliance.py` 通过 |
+| **2. 美国密西西比/俄亥俄河单船闸切片 + 合成船队** | **USACE LPMS**（仅取队列/流量统计校准）+ **USGS Water Data API / CWMS** + **Open-Meteo Single Runs** + 合成船队 | 同船闸设施 `lock_id` 与上下游 `reach_id`；同一 UTC 日期窗口；USGS/CWMS 站号与 public 标记核验；单次预报 `run_id`、`model_version`、`init_time_utc`、`issued_at_utc`、`available_at_utc`、`target_window`；统一 `NAVD88`/当地基面偏移 | 逐站核验 USGS 无第三方例外、CWMS 仅含公开数据、Open-Meteo CC BY 4.0 署名及非商用 API 边界记录；全合成 `VES_` 船队 |
+| **3. 中国长江江苏段/三峡库区法规与合成示范切片** | 《内河避碰规则》+《长江江苏段船舶定线制规定(2021)》（**交海规〔2021〕1号**）+《三峡库区定线制》（2025-05-12 起对照 2025 年第 7 号公告）+ 公开示范通告模板 + 参数化合成拓扑/船流 | 明确 `corridor_id`（区分江苏段 vs 三峡库区及 2025-05-12 版本界限 vs 边境/中俄界河例外）；同河段断面 `reach_id`；同日期窗口；抽象参数化桥梁/船闸几何与统一假定基准面（`Wusong_1954` 示范参数）；`signed_at_utc` / `source_published_at_utc` / `available_at_utc` / `effective_from_utc` 四时钟及通告事件链 | 法规文号与条款原文逐条核对记录；公开通告模板逐份权属核验；零真实 MMSI/船名、零受限测绘坐标；`check_compliance.py` 通过 |
