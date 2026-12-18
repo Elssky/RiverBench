@@ -1,59 +1,65 @@
 # RiverBench v0.1 架构设计草案：面向内河受限航道运行研判与管控的可验证 Agent 基准
 
-> **文档状态**：Phase 1 架构定型草案（v0.1）  
-> **设计基线**：基于五大标杆（`MariBench`、`GeoAgentBench`、`MedAgentBench`、`τ-bench`、`PowerAgentBench`）源码级调研成果，适配中国内河及国际主流内河受限航道场景。
+> **文档状态**：Phase 1 架构定型修订版（v0.2 · 已逐条闭环盲审 A1–A6、B1–B4、C1 全部意见）  
+> **对齐范围**：`E:/github/RiverBench` Phase 0 合规规范（`AGENTS.md`、`docs/DATA_COMPLIANCE.md`、`docs/RESEARCH_CONTRACT.md`）及 `RIVER-Agent` 中立映射（[river_agent_scenarios_mapping.md](river_agent_scenarios_mapping.md)）  
+> **实证声明**：当前阶段尚无可运行 Verifier 与完成标注的实测样本集，所有预设阈值将在 Phase 2a 小切片验收中实测校准（满足研究契约第 6 条止损规则）。
 
 ---
 
-## 1. 总体架构与仓库契约
+## 1. 总体架构与隔离边界
 
-### 1.1 核心设计原则
-1. **数据隐藏与测量分离（源自 MariBench）**：百万级/万级原始 AIS 轨迹、水文序列与静态拓扑图严禁直接塞入 Prompt，全部隐藏于 MCP 工具后端；工具仅返回**客观测量与空间映射事实**，不替 Agent 做合规或异常裁决。
-2. **契约化与 Public/Hidden 隔离（源自 PowerAgentBench `AGENTS.md`）**：每个 Case 严格切分为 Agent 可见的 `public/`（脱敏数据库快照的只读挂载、任务描述、合法枚举集、操作空间与预算声明）与仅评估器可见的 `private/`（完整预言机真值、`witness_solution.json` 可行见证解、Benign Control 标签与隐藏水文校验层）。
-3. **无副作用沙盒与后验等价核验（源自 MedAgentBench & τ-bench）**：所有观测与诊断工具绝对只读；L3 调度/管控方案通过提交结构化计划 JSON 或无副作用预演工具验证，由离线物理核验器与轻量排队仿真器做确定性评分，支持跨进程高并发评测且无状态污染。
-4. **多维可靠性与风险敏感评估（源自 τ-bench & PowerAgentBench）**：引入 $\widehat{\text{pass}}^k$ 刻画稳定性，引入 `Over-Escalation Rate`、`False-Safe Rate`、`Unvalidated Claim Rate` 与分层失误归因（Grounding vs Judgment vs Constraint Satisfaction）。
+### 1.1 核心设计支柱
+1. **双时间截断与历史防泄漏（A1 闭环）**：运行器在启动每次评测时固定 `(scenario_id, as_of_utc, snapshot_version)`。工具参数仅允许选择**目标查询窗口**，不得覆盖决策截断时钟 `as_of_utc`。服务端对所有观测、水文、档案、通告与拓扑**先按 `observed_at_utc <= as_of_utc` 与 `available_at_utc <= as_of_utc` 筛选可见快照**，再执行聚合、关联、插值或派生计算。
+2. **数据隔离、标签隔离与预演解耦（A2 闭环）**：
+   - **进程与文件系统隔离**：Agent 运行容器**严禁挂载原始或快照数据目录**，仅由隔离的只读 MCP Server 进程持有场景快照；评测真值与 `ResultStore`/`EvalStore` 物理分离。
+   - **题卡与作者记录分离**：`PublicTaskCard` 通过显式字段白名单生成，严禁包含 `is_benign_control`、`subtype` 或任何暗示答案倾向的字段/任务 ID；`AuthorEvalRecord`（含真值与对照标签）仅对离线评分器可见。
+   - **有界预演与隐藏裁决解耦**：#13 模拟工具仅基于可见公开快照做有界预演，不返回评分用隐藏延误量或最终得分；评测报告强制拆分为 `with_preview` 与 `no_preview` 两条统计口径。
+3. **合规优先（A6 闭环）**：船舶标识强制遵循 Phase 0 `scripts/check_compliance.py` 规范，使用不可逆 `VES_` 或 `ANON_` 前缀；所有 JSON Schema 强制设置 `"additionalProperties": false` 阻断未知列或自由文本挟带敏感标识。
+4. **跨源证据绑定与全舰队硬门控（A3/A4 闭环）**：L1/L2 答案必须携带可机检的 `tool_call_id` + `JSON Pointer` 证据指针；L3 硬门控与效用评分强制覆盖场景固定全船集，杜绝漏船与“持平得零”数学缺陷。
 
-### 1.2 推荐仓库目录规范（v0.1）
+### 1.2 仓库目录与运行时隔离规范（对齐 Phase 0 脚手架）
 ```text
 RiverBench/
-├── docs/survey/                        # Phase 1 调研与架构文档
-├── riverbench/
-│   ├── schemas/                        # Pydantic v2 数据与题型契约（AIS/Topology/Hydromet/Rules/Tasks）
-│   ├── mcp_server/                     # 14 个正交只读 MCP 工具实现与预算隔离容器
-│   ├── physics/                        # 净空/UKC 计算、定线制谓词核验、1D 船闸/航段排队仿真器
-│   ├── verifiers/                      # L1 / L2 / L3 确定性评分器与失误归因器
-│   └── harness/                        # 模型适配、并发轨迹运行器、断点续跑与 Pareto 统计
-├── datasets/
-│   ├── public_mvp/                     # 可开源 MVP 种子数据集（仅含 public/ + 脱敏特征）
-│   │   ├── topologies/                 # 标准化脱敏航段拓扑 JSON
-│   │   ├── rules/                      # 《内河避碰规则》与定线制结构化条款库
-│   │   └── cases/                      # L1 / L2 / L3 任务清单（不含 private/）
-│   └── private_eval/                   # .gitignore 隔离：真值 refsol、Witness 解与受限实测数据
-└── tests/                              # 离线确定性单元测试（Witness 必过校验 + Do-Nothing 基线校验）
+├── docs/
+│   ├── DATA_COMPLIANCE.md              # Phase 0 数据合规与检查红线
+│   ├── RESEARCH_CONTRACT.md            # 研究契约 v1.0（四类硬门禁 + 止损阈值）
+│   └── survey/                         # Phase 1 调研、映射与架构定型文档
+├── benchmark/                          # 受控主干：MCP Server、1D 仿真器、L1-L3 Verifier、Runner
+├── data/
+│   ├── samples/                        # 仅纳 <5MB 合规脱敏样例与 release_manifest.json
+│   └── manifests/                      # 数据来源、版本、授权依据与 SHA-256 校验清单
+├── eval/                               # 公开题卡与基线定义（private_gold 与 witness 存于独立受限路径）
+├── probes/                             # 探针与验证实验沙盒
+└── scripts/check_compliance.py         # 提交前与全量工作树合规检查门禁
 ```
+> **`.gitignore` 与运行时隔离要求**：评测过程生成的轨迹日志、缓存快照与未脱敏中间产物必须写入独立运行时临时目录（列入 `.gitignore`），严禁写入 `data/`、`eval/` 或共享输出目录，保障并发评测互不覆盖。
 
 ---
 
-## 2. 统一多源脱敏数据 Schema（v0.1）
+## 2. 统一多源脱敏数据 Schema（v0.2 · 含双时间与严格字段白名单）
 
-所有数据表以 `scenario_id` 为隔离单元，强制执行实体匿名化与可追溯时间规范。
+所有数据集遵循统一的高程基准与双时间契约：
+- **时间字段规范**：所有时间均采用 ISO-8601 UTC（`Z`）。每条观测或版本化记录均含 `observed_at_utc`（事件/观测发生时刻）、`available_at_utc`（信息在岸端系统首次可见时刻）及 `clock_source`（枚举：`realtime_recorded | synthetic_release_delay | post_hoc_archived`）。对于事后归档的历史数据，必须显式标注 `clock_source = "post_hoc_archived"`，禁止将其伪装为原生实时延迟流。
+- **高程基准统一规范**：同一场景的 `waterway_topology` 与 `hydromet_timeseries` 必须绑定同一基准面 `datum_name`（如 `Wusong_1954` / `NHN` / `NAVD88`），水文站测值须附带 `gauge_zero_to_datum_m`（站零点换算至统一基准面的偏移量，米），保证 `water_level_datum_m = gauge_reading_m + gauge_zero_to_datum_m` 可直接与 `deck_bottom_elev_m` 和 `sill_elev_m` 作差。
 
-### 2.1 脱敏 AIS 时序表（`ais_tracks`）
-> **隐私红线**：**严禁出现真实 MMSI、IMO 编号、船舶呼号、中文/英文船名或船公司名称**。必须通过单向加盐哈希重映射为场景内局部匿名标识符 `vessel_id`（如 `VSL_S012_A04`）。时间字段在 Private 实测来源场景下须支持场景级统一时间偏移（如整体偏移至基准虚拟历元，保留星期/昼夜节律与相邻时间戳精确差值）。
-
+### 2.1 脱敏 AIS 与船舶档案版本表（`ais_tracks`）
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "RiverBench_AIS_CaseStore",
   "type": "object",
-  "required": ["scenario_id", "anonymization_policy", "vessels"],
+  "additionalProperties": false,
+  "required": ["scenario_id", "snapshot_version", "anonymization_policy", "vessels"],
   "properties": {
     "scenario_id": { "type": "string", "pattern": "^RB_SCN_[0-9]{4}$" },
+    "snapshot_version": { "type": "string" },
     "anonymization_policy": {
       "type": "object",
-      "required": ["vessel_id_mode", "timestamp_shifted", "pii_stripped"],
+      "additionalProperties": false,
+      "required": ["vessel_id_mode", "data_origin", "timestamp_shifted", "pii_stripped"],
       "properties": {
-        "vessel_id_mode": { "const": "salted_local_pseudonym" },
+        "vessel_id_mode": { "const": "scenario_scoped_random_pseudonym" },
+        "data_origin": { "enum": ["fully_synthetic", "open_licensed_calibrated", "private_deidentified"] },
         "timestamp_shifted": { "type": "boolean" },
         "time_shift_note": { "type": "string" },
         "pii_stripped": { "const": true }
@@ -63,37 +69,52 @@ RiverBench/
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["vessel_id", "static", "records"],
+        "additionalProperties": false,
+        "required": ["vessel_id", "static_versions", "records"],
         "properties": {
-          "vessel_id": { "type": "string", "pattern": "^VSL_[A-Z0-9_]+$" },
-          "static": {
-            "type": "object",
-            "required": ["vessel_class", "loa_m", "beam_m", "draught_m", "air_draught_m"],
-            "properties": {
-              "vessel_class": {
-                "type": "string",
-                "enum": ["dry_cargo", "container_feeder", "tanker_hazmat", "bulk_carrier", "tug_barge_train", "passenger", "engineering_workboat"]
-              },
-              "loa_m": { "type": "number", "minimum": 5.0 },
-              "beam_m": { "type": "number", "minimum": 2.0 },
-              "draught_m": { "type": "number", "minimum": 0.3 },
-              "air_draught_m": { "type": "number", "minimum": 1.0, "description": "水面以上最大高度(m)，用于桥梁净空核验" },
-              "hazmat_level": { "type": "string", "enum": ["none", "flammable", "toxic", "explosive"] },
-              "declared_direction": { "type": "string", "enum": ["upstream", "downstream", "crossing", "stationary", "unknown"] },
-              "declared_dest_node": { "type": ["string", "null"] },
-              "static_eta_utc": { "type": ["string", "null"], "format": "date-time" }
+          "vessel_id": { "type": "string", "pattern": "^(?:VES|ANON)_[A-Za-z0-9_-]+$" },
+          "static_versions": {
+            "type": "array",
+            "minItems": 1,
+            "description": "按 available_at_utc 递增的版本化静态档案，防止事后变更的目的港/吃水倒灌入早期时刻",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["version_id", "observed_at_utc", "available_at_utc", "vessel_class", "loa_m", "beam_m", "draught_m", "air_draught_m", "hazmat_declared"],
+              "properties": {
+                "version_id": { "type": "string" },
+                "observed_at_utc": { "type": "string", "format": "date-time" },
+                "available_at_utc": { "type": "string", "format": "date-time" },
+                "vessel_class": {
+                  "type": "string",
+                  "enum": ["cargo", "container_feeder", "tanker", "tanker_hazmat", "bulk_carrier", "tug_barge_train", "passenger", "engineering_workboat", "unknown"]
+                },
+                "loa_m": { "type": "number", "minimum": 5.0 },
+                "beam_m": { "type": "number", "minimum": 2.0 },
+                "draught_m": { "type": "number", "minimum": 0.3 },
+                "air_draught_m": { "type": "number", "minimum": 1.0, "description": "水面以上最大高度(m)" },
+                "hazmat_declared": { "type": "string", "enum": ["none", "flammable", "toxic", "explosive", "unknown"] },
+                "declared_direction": { "type": "string", "enum": ["upstream", "downstream", "crossing", "stationary", "unknown"] },
+                "declared_dest_node": { "type": ["string", "null"] },
+                "static_eta_utc": { "type": ["string", "null"], "format": "date-time" }
+              }
             }
           },
           "records": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["ts_utc", "lat", "lon", "sog_kn", "cog_deg", "nav_status"],
+              "additionalProperties": false,
+              "required": ["observed_at_utc", "available_at_utc", "clock_source", "lat", "lon", "sog_kn", "cog_deg", "nav_status"],
               "properties": {
-                "ts_utc": { "type": "string", "format": "date-time" },
+                "observed_at_utc": { "type": "string", "format": "date-time" },
+                "available_at_utc": { "type": "string", "format": "date-time" },
+                "clock_source": { "type": "string", "enum": ["realtime_recorded", "synthetic_release_delay", "post_hoc_archived"] },
                 "lat": { "type": "number", "minimum": -90, "maximum": 90 },
                 "lon": { "type": "number", "minimum": -180, "maximum": 180 },
                 "sog_kn": { "type": "number", "minimum": 0 },
+                "stw_kn": { "type": ["number", "null"], "minimum": 0, "description": "对水航速(kn)，未知则置 null" },
+                "speed_basis": { "type": "string", "enum": ["sog", "stw", "unknown"], "default": "sog" },
                 "cog_deg": { "type": "number", "minimum": 0, "maximum": 360 },
                 "heading_deg": { "type": ["number", "null"], "minimum": 0, "maximum": 360 },
                 "rot_deg_per_min": { "type": ["number", "null"] },
@@ -101,9 +122,9 @@ RiverBench/
                   "type": "string",
                   "enum": ["under_way_using_engine", "at_anchor", "moored", "not_under_command", "restricted_maneuverability", "constrained_by_draught", "aground", "unknown"]
                 },
-                "mapped_reach_id": { "type": ["string", "null"], "description": "预对齐的一维拓扑航段ID" },
-                "river_km": { "type": ["number", "null"], "description": "沿河道中心线里程桩号(km)" },
-                "cross_track_offset_m": { "type": ["number", "null"], "description": "相对航道中心线横距(+右岸/-左岸，面向下游)" }
+                "mapped_reach_id": { "type": ["string", "null"] },
+                "river_km": { "type": ["number", "null"] },
+                "cross_track_offset_m": { "type": ["number", "null"] }
               }
             }
           }
@@ -113,405 +134,252 @@ RiverBench/
   }
 }
 ```
+> **匿名化说明（A6 闭环）**：`vessel_id` 在每个场景独立随机抽样生成（不得使用全局公开或可由低熵属性反推的固定加盐哈希），禁止出现真实 MMSI、船名、呼号或跨场景静态链接标识；Public MVP 优先使用全合成轨迹与相对坐标。
 
-### 2.2 航道静态拓扑 JSON（`waterway_topology`）
-将受限河段抽象为**有向水网图（Nodes + Reaches）**与四大关键构造物/功能区对象（桥梁、船闸、锚地、分道通航控制段）。
-
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "RiverBench_WaterwayTopology",
-  "type": "object",
-  "required": ["corridor_id", "datum_name", "nodes", "reaches", "bridges", "locks", "anchorages"],
-  "properties": {
-    "corridor_id": { "type": "string" },
-    "datum_name": { "type": "string", "description": "高程基准面（如 Wusong_1954 / NHN / NAVD88）" },
-    "nodes": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["node_id", "node_type", "lat", "lon", "river_km"],
-        "properties": {
-          "node_id": { "type": "string" },
-          "node_type": { "type": "string", "enum": ["corridor_boundary", "tributary_junction", "bridge_axis", "lock_approach", "port_terminal", "ferry_crossing"] },
-          "lat": { "type": "number" },
-          "lon": { "type": "number" },
-          "river_km": { "type": "number" }
-        }
-      }
-    },
-    "reaches": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["reach_id", "from_node", "to_node", "length_km", "fairway_class", "maintained_depth_m", "channel_width_m", "has_tss"],
-        "properties": {
-          "reach_id": { "type": "string" },
-          "from_node": { "type": "string" },
-          "to_node": { "type": "string" },
-          "length_km": { "type": "number" },
-          "fairway_class": { "type": "string", "enum": ["I", "II", "III", "IV", "V", "CEMT_Vb", "CEMT_VI"] },
-          "maintained_depth_m": { "type": "number", "description": "基准设计维护水深(m)" },
-          "channel_width_m": { "type": "number" },
-          "min_bend_radius_m": { "type": ["number", "null"] },
-          "has_tss": { "type": "boolean", "description": "是否实施分道通航定线制" },
-          "overtaking_prohibited": { "type": "boolean" },
-          "one_way_control_capable": { "type": "boolean" },
-          "speed_limits": {
-            "type": "object",
-            "properties": {
-              "up_min_kn": { "type": ["number", "null"] },
-              "up_max_kn": { "type": ["number", "null"] },
-              "down_min_kn": { "type": ["number", "null"] },
-              "down_max_kn": { "type": ["number", "null"] }
-            }
-          },
-          "hydro_station_id": { "type": "string", "description": "关联控制水文站" },
-          "centerline_polyline": { "type": "array", "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } } }
-        }
-      }
-    },
-    "bridges": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["bridge_id", "reach_id", "river_km", "deck_bottom_elev_m", "navigable_span_width_m", "required_safety_margin_m"],
-        "properties": {
-          "bridge_id": { "type": "string" },
-          "reach_id": { "type": "string" },
-          "river_km": { "type": "number" },
-          "deck_bottom_elev_m": { "type": "number", "description": "主通航孔梁底高程（同 datum_name）" },
-          "navigable_span_width_m": { "type": "number" },
-          "required_safety_margin_m": { "type": "number", "default": 1.0, "description": "法定富裕安全高度(m)" },
-          "hydro_station_id": { "type": "string" }
-        }
-      }
-    },
-    "locks": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["lock_id", "reach_id", "river_km", "chambers"],
-        "properties": {
-          "lock_id": { "type": "string" },
-          "reach_id": { "type": "string" },
-          "river_km": { "type": "number" },
-          "chambers": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": ["chamber_id", "length_m", "width_m", "sill_elev_m", "cycle_duration_min", "max_vessels_per_lockage"],
-              "properties": {
-                "chamber_id": { "type": "string" },
-                "length_m": { "type": "number" },
-                "width_m": { "type": "number" },
-                "sill_elev_m": { "type": "number", "description": "闸门槛高程（用于计算闸室实时水深）" },
-                "cycle_duration_min": { "type": "number" },
-                "max_vessels_per_lockage": { "type": "integer" },
-                "status": { "type": "string", "enum": ["operational", "maintenance_closed", "single_line_restricted"] }
-              }
-            }
-          }
-        }
-      }
-    },
-    "anchorages": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["anchorage_id", "reach_id", "km_start", "km_end", "capacity_vessels", "max_draught_m", "allowed_hazmat"],
-        "properties": {
-          "anchorage_id": { "type": "string" },
-          "reach_id": { "type": "string" },
-          "km_start": { "type": "number" },
-          "km_end": { "type": "number" },
-          "capacity_vessels": { "type": "integer" },
-          "max_draught_m": { "type": "number" },
-          "allowed_hazmat": { "type": "boolean" },
-          "polygon": { "type": "array" }
-        }
-      }
-    }
-  }
-}
-```
+### 2.2 航道静态拓扑 JSON（`waterway_topology` · 版本化）
+在 v0.1 基础上增加 `topology_version`、`available_at_utc`、显式 `datum_name` 与桥梁/船闸基准定义，同时将静态拓扑与动态船闸队列完全解耦：
+- **桥梁字段明确化**：`deck_bottom_elev_m`（主通航孔梁底高程，按 `datum_name`）、`required_safety_margin_m`（扣减船舶水上高度后仍须保留的法定安全富裕余量，米）、`navigable_span_width_m`（通航孔有效净宽，米）。
+- **物理净空与 UKC 口径**：
+  - **桥梁可用净空高（与船无关）**：`bridge_available_clearance_m = deck_bottom_elev_m - water_level_datum_m`；
+  - **单船过桥富裕余量**：`air_clearance_margin_m = bridge_available_clearance_m - vessel.air_draught_m`（硬约束要求 `air_clearance_margin_m >= bridge.required_safety_margin_m`；若因高水位导致 `bridge_available_clearance_m < vessel.air_draught_m`，则发生**与桥梁上部结构梁底的净空干涉/触碰风险**；若涉及桥墩碰撞，须由横向偏航距离与通航孔宽度几何共同判定）；
+  - **有效水深与富余水深（UKC）**：`effective_depth_m = maintained_depth_m + (water_level_datum_m - reference_zero_level_datum_m)`；`ukc_m = effective_depth_m - vessel.draught_m - dynamic_squat_allowance_m`。
+- 所有对象节点（`nodes`, `reaches`, `bridges`, `locks`, `anchorages`）均配置 `"additionalProperties": false`；船闸静态信息仅含几何参数（`length_m`, `width_m`, `sill_elev_m`, `cycle_duration_min`, `max_vessels_per_lockage`）与版本化状态，实时队列快照独立存放于 `lock_queue_snapshots`（含 `observed_at_utc` 与 `available_at_utc`）。
 
 ### 2.3 水文气象时序表（`hydromet_timeseries`）
-按控制站（`station_id`）及关联航段记录实时水文水动力与气象能见度状态，是计算**真实净空、富余水深（UKC）与顺逆流速折算**的唯一物理输入。
+每条观测记录强制包含：`observed_at_utc`、`available_at_utc`、`data_kind`（`measured | issued_forecast | post_hoc_reanalysis`，**禁止以 `post_hoc_reanalysis` 充当 `as_of_utc` 实时预报**）、`clock_source`、`gauge_zero_to_datum_m`、`water_level_datum_m`、`flow_velocity_mps`、`cross_current_mps`、`visibility_m`、`visibility_source`、`wind_speed_mps`、`weather_alert`、`quality_flag`（`good | suspect | missing`），外层均设 `"additionalProperties": false`。
 
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "RiverBench_HydrometSeries",
-  "type": "object",
-  "required": ["station_id", "datum_name", "reference_zero_level_m", "observations"],
-  "properties": {
-    "station_id": { "type": "string" },
-    "datum_name": { "type": "string" },
-    "reference_zero_level_m": { "type": "number", "description": "航道维护设计基准水位(m)，实时水位与该值之差即为水深增量" },
-    "observations": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["ts_utc", "water_level_m", "flow_velocity_mps", "visibility_m", "wind_speed_mps"],
-        "properties": {
-          "ts_utc": { "type": "string", "format": "date-time" },
-          "water_level_m": { "type": "number" },
-          "discharge_m3s": { "type": ["number", "null"] },
-          "flow_velocity_mps": { "type": "number", "description": "顺流主轴流速(m/s)，下游为正" },
-          "cross_current_mps": { "type": ["number", "null"], "description": "弯道/口门横流强度(m/s)" },
-          "visibility_m": { "type": "number", "minimum": 0 },
-          "wind_speed_mps": { "type": "number", "minimum": 0 },
-          "wind_gust_mps": { "type": ["number", "null"] },
-          "weather_alert": { "type": "string", "enum": ["none", "dense_fog_warning", "gale_warning", "flood_crest_alert", "ice_warning"] }
-        }
-      }
-    }
-  }
-}
-```
-
-### 2.4 规章与航行通告结构化条目（`regulations_and_notices`）
-参考 `τ-bench` 政策文档与工程可核验性要求，采用**“可读原文 + 机器可执行谓词”**双轨结构：
-- **静态法规库（`regulation_clauses`）**：源于《中华人民共和国内河避碰规则》《长江江苏段船舶定线制规定（2021）》《长江三峡库区船舶定线制规定》等公开文本。
-- **动态航行通告（`navigation_notices`）**：模拟海事局/航道局发布的时变通告。
-
+### 2.4 规章与航行通告结构化条目（`regulations_and_notices` · A5 闭环）
+1. **法规纠偏与版本投影**：将《长江江苏段船舶定线制规定（2021年）》（文号 **`交海规〔2021〕1号`**，自 2021-07-01 起施行）的航速条目**由错引的第十四条正式更正为第十条**，并同步编码**第二条**豁免与**第十四条**小型船舶航路，覆盖**通航分道、推荐航路、批准施工区、低速避险区**四类断面：
 ```json
 {
   "regulation_clauses": [
     {
-      "clause_id": "REG_CJ_JS_2021_ART14",
-      "source_doc": "长江江苏段船舶定线制规定(2021)",
-      "article_ref": "第十四条",
-      "applies_to_corridors": ["CORR_CJ_JIANGSU"],
-      "applies_to_vessel_classes": ["all"],
-      "summary_text": "深水航道内正常航行最高航速一般不得超过15节；逆流最低航速不得低于4节，顺流最低航速不得低于6节。",
-      "machine_constraints": {
-        "speed_max_kn": 15.0,
-        "up_speed_min_kn": 4.0,
-        "down_speed_min_kn": 6.0
-      }
-    }
-  ],
-  "navigation_notices": [
+      "clause_id": "REG_CJ_JS_2021_ART02",
+      "doc_ref": "交海规〔2021〕1号",
+      "source_doc": "长江江苏段船舶定线制规定（2021年）",
+      "article_ref": "第二条",
+      "effective_from_utc": "2021-06-30T16:00:00Z",
+      "effective_to_utc": null,
+      "available_at_utc": "2021-06-30T16:00:00Z",
+      "zone_types": ["all_jiangsu_fairway"],
+      "exempt_conditions": ["official_duty_vessel", "approved_construction_in_assigned_zone", "maritime_salvage", "msa_approved"],
+      "summary_text": "适用长江江苏段通航水域船舶，执行公务、核定水域内在航施工工程船、海难救助及经海事批准船舶除外。"
+    },
     {
-      "notice_id": "NTC_2026_0418_CHANSHIFT",
-      "issuing_authority": "Maritime_Safety_Admin_Mock",
-      "published_utc": "2026-04-10T02:00:00Z",
-      "valid_from_utc": "2026-04-10T08:00:00Z",
-      "valid_to_utc": "2026-04-20T18:00:00Z",
-      "reach_ids": ["RCH_04", "RCH_05"],
-      "km_start": 142.0,
-      "km_end": 146.5,
-      "control_type": "CHANNEL_SHIFT",
-      "parameters": {
-        "shifted_centerline_offset_m": -65.0,
-        "temp_max_draught_m": 4.2,
-        "temp_speed_limit_kn": 8.0,
-        "overtaking_banned": true
-      },
-      "text_summary": "枯水期航道维护改槽，船舶须沿左岸临时航标水域单列缓速通行，吃水不得超过4.2m，禁止追越。"
+      "clause_id": "REG_CJ_JS_2021_ART10",
+      "doc_ref": "交海规〔2021〕1号",
+      "source_doc": "长江江苏段船舶定线制规定（2021年）",
+      "article_ref": "第十条",
+      "effective_from_utc": "2021-06-30T16:00:00Z",
+      "effective_to_utc": null,
+      "available_at_utc": "2021-06-30T16:00:00Z",
+      "applies_to_vessel_classes": ["cargo", "container_feeder", "tanker", "tanker_hazmat", "bulk_carrier", "tug_barge_train", "passenger"],
+      "exempt_nav_statuses": ["at_anchor", "moored"],
+      "zone_rules": [
+        {
+          "zone_type": "traffic_lane",
+          "speed_basis": "sog",
+          "max_speed_kn": 15.0,
+          "up_min_speed_kn": 4.0,
+          "down_min_speed_kn": 6.0,
+          "drifting_with_stopped_engine_banned": true
+        },
+        {
+          "zone_type": "recommended_route_or_general",
+          "speed_basis": "sog",
+          "max_speed_kn": 15.0,
+          "up_min_speed_kn": null,
+          "down_min_speed_kn": null,
+          "drifting_with_stopped_engine_banned": true
+        },
+        {
+          "zone_type": "low_speed_shelter_or_anchorage",
+          "speed_basis": "sog",
+          "max_speed_kn": null,
+          "up_min_speed_kn": null,
+          "down_min_speed_kn": null,
+          "note": "锚泊/避险停泊不受最低航速约束，须结合第2条及气象避险通告判定"
+        }
+      ],
+      "summary_text": "安全航速；正常航行最高不超15节；通航分道内逆流最低4节、顺流最低6节；严禁停车淌航。"
+    },
+    {
+      "clause_id": "REG_CJ_JS_2021_ART14",
+      "doc_ref": "交海规〔2021〕1号",
+      "source_doc": "长江江苏段船舶定线制规定（2021年）",
+      "article_ref": "第十四条",
+      "effective_from_utc": "2021-06-30T16:00:00Z",
+      "effective_to_utc": null,
+      "available_at_utc": "2021-06-30T16:00:00Z",
+      "zone_types": ["recommended_route", "traffic_lane_outer_edge"],
+      "applies_to_scope": "small_vessels_and_approved_small_hazmat_sea_ships",
+      "summary_text": "小型船舶按规定推荐航路行驶；未设时沿通航分道右侧边缘行驶；满足安全条件下可紧邻分道外侧行驶。"
     }
   ]
 }
 ```
+2. **动态航行通告与优先覆盖链**：
+   - 通告对象增加 `published_utc`、`available_at_utc`、`valid_from_utc`、`valid_to_utc`、`status`（`active | superseded | cancelled`）、`superseded_by` 与 `applies_to_vessel_classes`。
+   - **冲突消解优先级**：`活跃有效临时通告 (available_at <= as_of & valid_window 命中)` > `地方定线制特别条文` > `《内河避碰规则》一般条文`。
+   - 服务端在投影通告状态时，若某替代通告 `NTC_NEW` 的 `available_at_utc > as_of_utc`，则截至 `as_of_utc` 时被替代的 `NTC_OLD` **仍投影为 `active`**（A1 历史一致性）。
 
 ---
 
-## 3. 统一只读 MCP / Tool 接口规范（14 个原子工具）
+## 3. 统一只读 MCP / Tool 接口规范（14 个锁死契约工具）
 
-### 3.1 防作弊与防上下文爆炸约束
-1. **全局单次返回上限**：任意列表查询接口单次最多返回 `limit <= 50` 条明细或聚合统计摘要（参考 `MariBench`），若需全量扫描须配合时间窗口 `window` 与分段参数，禁止 `SELECT *` 式倾倒原始表。
-2. **只读隔离与预算计费**：前 12 个感知/查询/计算工具完全只读且不修改任何状态；组 5 中 `simulate_lock_and_reach_queue` 仅允许在 L3 模式下暴露，且受 `validation_budget`（例如每题最多调用 **8 次**）约束，无效参数调用照常扣减预算（源自 `PowerAgentBench`）。
-3. **仅返回物理事实与测量值**：工具输出严禁包含 `"is_violation": true` 或 `"recommended_action"` 等标签式结论，迫使 Agent 基于规章条款自行完成多源交叉推理。
+### 3.1 全局防泄漏、预算原子扣减与只读控制
+1. **双时间硬截断**：所有 14 个工具均接收由运行器注入的只读上下文 `(scenario_id, as_of_utc, snapshot_version)`，Agent 无法传入或篡改 `as_of_utc`。
+2. **硬边界与原子预算**：每次调用（**包括无效参数/报错调用**）在同一 `run_id` 内原子扣减 `tool_call_budget`（如 L1=10、L2=15、L3=20）与 `record_scan_budget`（如累计返回明细点不超过 500 条）；同一授权快照内提供游标分页且严格限制单次上限与字节数。
+3. **无泄漏回执**：工具仅返回测量值、客观质量标记与版本出处，绝不输出 `is_benign_control`、`violation` 标签或分数。
 
-### 3.2 14 个原子工具规范矩阵
+### 3.2 14 个原子工具逐项锁死契约（14-Tool Audit 闭环）
 
-| 组别 | 工具名称 | 输入核心参数（JSON Schema 摘要） | 输出核心字段（测量/事实） | 典型错误码 |
-| :--- | :--- | :--- | :--- | :--- |
-| **G1 轨迹感知** | `1. query_vessel_profile` | `{vessel_id}` | `vessel_class, loa_m, beam_m, draught_m, air_draught_m, hazmat_level, declared_dest_node, static_eta_utc` | `VESSEL_NOT_FOUND` |
-| **G1 轨迹感知** | `2. get_ais_track_stats` | `{vessel_id, window?: {start_utc, end_utc}}` | `record_count, first_ts, last_ts, sog_stats{min,median,max,near_zero_count}, cog_stats{first,last,max_adj_delta}, nav_status_dist` | `EMPTY_WINDOW` |
-| **G1 轨迹感知** | `3. detect_ais_anomalies` | `{vessel_id, gap_threshold_s=1800, jump_speed_kn=45.0, window?}` | `max_gap{prev_ts,next_ts,dt_s,dist_km,derived_sog_kn}, gap_events[], jump_pairs[]` | `INVALID_THRESHOLD` |
-| **G1 轨迹感知** | `4. compute_trajectory_kinematics` | `{vessel_id, window?, sample_step_s=300}` | `river_km_progress_km, net_displacement_km, heading_vs_cog_drift_deg_median, track_points_sampled[](<=50)` | `INSUFFICIENT_POINTS` |
-| **G2 空间拓扑** | `5. get_reach_topology` | `{reach_id?: string, km_range?: [start, end]}` | `reach_meta{length_km, maintained_depth_m, channel_width_m, min_bend_radius_m, has_tss, speed_limits}, bridges[], locks[], anchorages[]` | `REACH_NOT_FOUND` |
-| **G2 空间拓扑** | `6. map_position_to_reach` | `{lat, lon} OR {vessel_id, ts_utc}` | `nearest_reach_id, river_km, cross_track_offset_m, inside_anchorage_id?, inside_bridge_zone_id?, inside_lock_approach_id?` | `OUT_OF_CORRIDOR` |
-| **G2 空间拓扑** | `7. find_nearby_vessels_and_zones` | `{center_reach_id, center_km, radius_km=3.0, ts_utc}` | `nearby_vessels[{vessel_id, river_km, sog_kn, cog_deg, nav_status, longitudinal_sep_km}], nearby_notices_count` | `INVALID_RADIUS` |
-| **G3 水文净空** | `8. get_hydromet_series` | `{station_id OR reach_id, window?: {start_utc, end_utc}}` | `station_id, datum_name, reference_zero_level_m, latest_obs, min_water_level_m, max_water_level_m, max_flow_velocity_mps, min_visibility_m, alerts[]` | `STATION_NOT_FOUND` |
-| **G3 水文净空** | `9. compute_under_keel_and_air_clearance` | `{vessel_id, reach_id, ts_utc, bridge_id?}` | `effective_channel_depth_m, ukc_m, bridge_available_clearance_m?, bridge_safety_margin_m?, effective_flow_velocity_mps, estimated_stw_kn` *(注：仅算物理量，不判合规)* | `MISSING_HYDROMET` |
-| **G3 水文净空** | `10. check_lock_queue_state` | `{lock_id, ts_utc}` | `chambers[{chamber_id, status, length_m, width_m, real_sill_depth_m}], waiting_upstream_count, waiting_downstream_count, estimated_wait_min` | `LOCK_NOT_FOUND` |
-| **G4 规章通告** | `11. query_active_notices` | `{reach_id?, ts_utc?, control_type?}` | `active_notices[{notice_id, valid_from_utc, valid_to_utc, km_start, km_end, control_type, parameters, text_summary}]` | `INVALID_TIME` |
-| **G4 规章通告** | `12. lookup_navigation_rules` | `{corridor_id, topic?: "speed"|"overtaking"|"visibility"|"tss"|"bridge"|"lock"}` | `clauses[{clause_id, article_ref, summary_text, machine_constraints}]` | `RULE_NOT_FOUND` |
-| **G5 L3 沙盒** | `13. simulate_lock_and_reach_queue` | `{control_plan: ControlAction[], horizon_min=240}` *(仅 L3，计入验证预算)* | `feasible_physics: bool, violations[], total_weighted_delay_min, peak_queue_len, fuel_proxy_index` | `BUDGET_EXHAUSTED`, `SCHEMA_ERROR` |
-| **G5 L3 沙盒** | `14. submit_operational_decision` | `{final_payload: object}` *(终止动作)* | `accepted: true, submission_id` | `INVALID_ONTOLOGY` |
+| # | 工具名称 | 锁定输入契约（含硬边界） | 锁定输出契约与时间/质量语义 |
+| :-: | :--- | :--- | :--- |
+| **1** | `query_vessel_profile` | `{vessel_id}` *(限场景内可见船)* | 返回截至 `as_of_utc` **最新已见版本**（`available_at_utc <= as_of_utc`）的 `static_version`，含 `version_id`、`vessel_class`、`hazmat_declared`、`declared_dest_node`、`static_eta_utc`；绝不透传事后修订 |
+| **2** | `get_ais_track_stats` | `{vessel_id, window?: {start_utc, end_utc}}` *(省略窗口则采用服务端默认裁剪至 `[scenario_start, as_of_utc]`)* | **先按 `observed_at <= as_of` & `available_at <= as_of` 截断**后再统计 `record_count`、`first_ts`、`last_ts`、`sog_stats`、`cog_stats`、`nav_status_dist` 及 `truncated_by_as_of: bool` |
+| **3** | `detect_ais_anomalies` | `{vessel_id, gap_threshold_s>=300, jump_speed_kn>=30.0, window?, max_events<=20}` | **间隔/跳点的前后两个端点均须可见**；返回的是**候选测量事件**（`candidate_gap_events[]`, `candidate_jump_pairs[]`），明确时间差字段名为 **`max_gap.dt_s`**（不再使用 `dt_seconds`），不贴“真实异常”标签 |
+| **4** | `compute_trajectory_kinematics` | `{vessel_id, window, sample_step_s>=60, limit<=50, cursor?}` *(硬限最大窗宽与最小步长)* | 采样与插值仅基于可见点；返回 `river_km_progress_km`、`heading_vs_cog_drift_deg_median`、采样点列表及 `sampling_meta{truncated, next_cursor}` |
+| **5** | `get_reach_topology` | `{reach_ids?: string[<=5], km_range?: [start, end]}` *(禁止空参数全库拉取；钉住 `topology_version`)* | 仅返回**静态拓扑与构造物几何**（`reaches`, `bridges`, `locks` 几何维度, `anchorages`）；限制嵌套设施数量，不含实时闸室排队 |
+| **6** | `map_position_to_reach` | `{lat, lon} OR {vessel_id, ts_utc, interp_mode: "nearest_visible"|"causal_linear"}` | 坐标查询限场景边界内；船舶查询仅使用 `ts_utc` 前可见点，返回 `max_staleness_s`、匹配航段与交叉口/多汊道**歧义候选列表 `ambiguous_candidates[]`** |
+| **7** | `find_nearby_vessels_and_zones` | `{center_reach_id, center_km, radius_km<=10.0, ts_utc, limit<=30}` | 锁定半径 $\le 10$ km；邻船位置按 `ts_utc` 因果截断，明确 `longitudinal_sep_km` 与上下行方向；内嵌 `nearby_notices_count` 与 #11 同源同规则 |
+| **8** | `get_hydromet_series` | `{station_id OR reach_id, window, include_kinds?: ["measured","issued_forecast"]}` | 按 `as_of_utc` 截断；**严禁混用事后再分析**，返回每条/极值来源 `data_kind`、`clock_source`、`cross_current_mps`、`visibility_m`、`visibility_source`、`weather_alerts[]` 与 `missing_count` |
+| **9** | `compute_under_keel_and_air_clearance` | `{vessel_id, reach_id, ts_utc, bridge_id?}` | 对档案、轨迹、水位、拓扑实行同一 `as_of_utc` 快照对齐；明确分别返回 `bridge_available_clearance_m`、`vessel_air_draught_m`、`air_clearance_margin_m`、`required_safety_margin_m`、`ukc_m` 及 `data_quality_status`（不作“合格/违规”布尔判决） |
+| **10** | `check_lock_queue_state` | `{lock_id, ts_utc}` | 按 `available_at_utc <= min(ts_utc, as_of_utc)` 读取**已发布队列快照**；分离 `waiting_upstream_count`、`waiting_downstream_count` 与 `estimated_wait_min`（不泄漏事后实际排队耗时），附 `snapshot_ts_utc` 与 `staleness_s` |
+| **11** | `query_active_notices` | `{reach_ids?: string[<=5], ts_utc?, include_superseded?: bool=false, limit<=30}` | 先执行截至 `as_of_utc` 的版本投影（过滤未可见与被已可见新通告替代/撤销条目），再按 `ts_utc` 目标区间筛选，返回 `available_at_utc`、`valid_from/to`、`applies_to_vessel_classes`、`parameters` |
+| **12** | `lookup_navigation_rules` | `{corridor_id, zone_type?, topic?, limit<=20}` | 按 `as_of_utc` 生效版检索条文，返回 `doc_ref`、`article_ref`、`zone_rules`、`exempt_conditions` 及覆写优先说明 |
+| **13** | `simulate_lock_and_reach_queue` | `{control_plan: ControlAction[<=max_actions], horizon_min<=360}` *(仅 L3 且计入 `validation_budget`)* | 仅基于 `as_of_utc` 可见公开快照与物理参数预演，返回有界物理观测量（`visible_conflict_count`, `estimated_max_queue_len`, `min_observed_margin_m`）；**禁止输出评分用隐藏延误或最终可行裁决** |
+| **14** | `submit_operational_decision` | `{level, payload}` *(绑定 `run_id` 唯一终止，重复提交幂等)* | 仅校验封闭 Schema 合规性并返回 `{"accepted": true, "submission_id": "..."}`，绝不返回分数或隐藏判据 |
 
 ---
 
-## 4. L1 / L2 / L3 题型 JSON Schema 与确定性 Verifier 设计
+## 4. L1 / L2 / L3 题型契约、证据链与确定性 Verifier
 
-### 4.1 统一任务元数据（`TaskEnvelope`）
-每个样本以独立 JSON 封装（运行时剔除 `private_gold` 字段后送入 Agent 沙盒）：
+### 4.1 公开题卡（`PublicTaskCard`）vs. 作者评测记录（`AuthorEvalRecord`）
 ```json
+// PublicTaskCard（白名单投影：Agent 仅见此结构）
 {
-  "task_id": "RB_L2_0017",
+  "task_id": "RB_T_0042",
   "level": "L2",
-  "scenario_id": "RB_SCN_0012",
   "corridor_id": "CORR_CJ_JIANGSU",
-  "task_family": "benign_control_discrimination",
-  "subtype": "normal_anchorage_lock_waiting",
-  "is_benign_control": true,
-  "tools_allowed": ["1..12"],
-  "validation_budget": 0,
-  "prompt": "分析船舶 VSL_S012_A04 在 2026-04-12T00:00Z 至 10:00Z 期间于 RCH_03 出现的 4.5 小时低频 AIS 间隔及静止状态，判定其运行原因、是否需人工升级处置，并给出跨源工具证据链。",
-  "private_gold": { "...": "仅评估器可见" }
+  "as_of_utc": "2026-04-12T08:00:00Z",
+  "prompt": "截至当前时刻，分析 VES_9a31 在 RCH_03（02:00Z–07:30Z）运行状态与低频发报现象的成因，给出决策建议及可验证证据链。",
+  "allowed_tools": ["1..12"],
+  "budgets": { "max_tool_calls": 15, "max_record_scans": 500, "validation_budget": 0 },
+  "output_schema_ref": "L2OutputSchema_v02"
 }
 ```
+> **反泄密基线验证（A2）**：Phase 2 验收须运行 `no_tools` 与 `public_card_only` 两条基线，确认盲猜/靠题卡元数据无法突破随机/先验弃权水平。
 
-### 4.2 L1（时空取数与态势感知）Schema 与 Verifier
-- **任务目标**：检验 Agent 从多源隐藏库中调用正确工具提取精确物理事实的能力（避免盲猜或单位混淆，如节 vs m/s、吃水 vs 水上净高）。
-- **`private_gold` Schema**：
+### 4.2 L1（时空取数与态势感知）Verifier（A3 闭环）
+- **真值结构（每项答案显式声明证据绑定与比较模式）**：
   ```json
   {
-    "expected_tools": ["query_vessel_profile", "get_hydromet_series", "compute_under_keel_and_air_clearance"],
     "answer_fields": [
-      { "name": "ukc_m", "type": "float", "value": 1.85, "abs_tol": 0.05, "rel_tol": 0.02 },
-      { "name": "bridge_available_clearance_m", "type": "float", "value": 2.40, "abs_tol": 0.05 },
-      { "name": "active_notice_ids", "type": "set[string]", "value": ["NTC_2026_0418_CHANSHIFT"] }
+      {
+        "name": "ukc_m", "type": "finite_float", "unit": "m", "value": 1.85,
+        "compare_mode": "tolerance", "abs_tol": 0.05, "rel_tol": 0.02,
+        "acceptable_evidence": [
+          { "tool": "compute_under_keel_and_air_clearance", "pointer": "/ukc_m", "entity": "VES_9a31", "reach_id": "RCH_03" }
+        ]
+      },
+      {
+        "name": "active_notice_ids", "type": "set[string]", "value": ["NTC_2026_0418"],
+        "compare_mode": "exact_set",
+        "acceptable_evidence": [
+          { "tool": "query_active_notices", "pointer": "/active_notices/*/notice_id", "reach_id": "RCH_03" }
+        ]
+      }
     ]
   }
   ```
-- **确定性 Verifier 核心算法**：
-  1. **数值容差校验**：改进 MariBench 依赖小数位截断的脆弱性，采用 `|pred - gold| <= max(abs_tol, rel_tol * |gold|)`；集合型采用精确集合相等或 Jaccard 计分。
-  2. **防盲猜轨迹校验（Tool-Grounding Gate）**：检查每个被评分的 `answer_field` 值是否真实出现在本轮 `tool_calls` 的返回载荷中（或可通过工具返回字段确定性算得），若未调用 `expected_tools` 中的任何必要工具或数值与所有工具返回均无关联，强制记为 `grounding_hack = True` 且 `score = 0`。
+- **确定性核验规则**：
+  1. **有限数值与单位归一化**：拒绝 `NaN`/`Inf`/`null` 混同为 `0.0`；若题目允许单位等价，预先在单位表归一化后再按 `tolerance`（`|pred - gold| <= max(abs_tol, rel_tol * |gold|)`）或 `exact_set` / `jaccard_min` 比对；派生量仅接受预先注册的公式表达式及其输入端工具证据。
+  2. **严格证据绑定门控（防“错引证据或碰巧同值”）**：Agent 必须为每个 `answer_field` 提交 `{tool_call_id, json_pointer}`。Verifier 检查该 `tool_call_id` 确属成功调用、参数匹配目标 `entity`/`reach_id`/时间窗口、`json_pointer` 解析到有效值，且属于 `acceptable_evidence` 集合。**即使答案数值碰巧正确，但证据指针缺失或指向错误实体/时间/字段，L1 仍判 0 分（归因 `E2 Grounding/Evidence Error`）**。
 
-### 4.3 L2（内河运行诊断与合规研判）Schema、Benign Controls 与 Verifier
-
-#### 4.3.1 强制设置的五大内河 Benign Controls（正常作业对照负样本）
-针对 MariBench 揭露的 **87% 过度升级顽疾**，RiverBench 在 L2 中强制配置不少于 **40%** 的内河典型正常作业对照样本，表面 AIS 特征看似“异常”，但联合拓扑/水文/通告后属于完全合规的正常作业：
-
-| 对照负样本类别 | 表面误导性 AIS 特征 | 必须交叉核验的跨源正常证据 | 若误判导致的 Over-Escalation 错误码 |
-| :--- | :--- | :--- | :--- |
-| **BC-1 正常锚泊等闸** | 长时间静止（`SOG <= 0.3 kn`）+ AIS 发报间隔拉长（>1h 休眠降频） | `map_position_to_reach` 落在合法候闸锚地内 + `check_lock_queue_state` 显示上游/下游排队积压 | `ais_gap` / `abnormal_stop` |
-| **BC-2 桥区/弯道单列减速** | 航速突然下降 40%–50%，连续多艘同向单列跟驰 | `get_reach_topology` 处于桥区或急弯控制段 + `lookup_navigation_rules` 存在桥区减速/禁追越硬性要求 | `abnormal_slowdown` / `congestion_blockage` |
-| **BC-3 枯水期临时改槽** | 轨迹整体横向偏离原主航道中心线 50–80 m | `query_active_notices` 存在生效期内的 `CHANNEL_SHIFT` 航行通告，且实际横距与通告指定临时航标一致 | `off_channel_deviation` / `grounding_risk` |
-| **BC-4 弯道压舵/抗横流漂角** | 航向 `COG` 与船首向 `Heading` 出现 $10^\circ\text{–}18^\circ$ 持续夹角 | `get_reach_topology` 显示强弯道（小弯曲半径）或交汇口门 + `get_hydromet_series` 显示强横流 `cross_current_mps` | `steering_failure` / `drifting_out_of_control` |
-| **BC-5 雾航/大风临时避险锚泊** | 船舶中途急停抛锚，未到达原申报 `declared_dest_node` | `get_hydromet_series` 存在 `dense_fog_warning`（能见度 <500m）或 `gale_warning`，且就近进入应急停泊区 | `unexpected_stop` / `mechanical_breakdown` |
-
-#### 4.3.2 L2 `private_gold` Schema 与多源证据链校验器
-- **Agent 输出契约**：
-  ```json
-  {
-    "reason_code": "benign_lock_waiting",
-    "human_review": false,
-    "uncertainty": "low",
-    "evidence_chain": {
-      "cited_tool_calls": [
-        { "call_index": 0, "tool": "detect_ais_anomalies", "cited_keys": ["max_gap.dt_seconds"] },
-        { "call_index": 2, "tool": "map_position_to_reach", "cited_keys": ["inside_anchorage_id"] },
-        { "call_index": 3, "tool": "check_lock_queue_state", "cited_keys": ["waiting_upstream_count"] }
-      ],
-      "cited_rule_or_notice_ids": ["REG_CJ_SX_LOCK_WAIT_01"]
-    },
-    "final_summary": "..."
-  }
-  ```
-- **确定性 L2 Verifier 核心算法**：
-  1. **结果分类判分（`outcome_score`）**：精确枚举（含 `CANONICAL_REASON_CODES` 与部分匹配等价类），同步校验 `human_review` 与 `uncertainty`；若 `is_benign_control == True` 而模型输出落入故障/违规告警集合，记录 `over_escalation = True`。
-  2. **跨源证据链核验（`evidence_chain_score`）**：
-     - 检查 `cited_tool_calls` 中每个 `call_index` 与 `tool` 名称是否在真实轨迹中存在且无报错，且引用的 `cited_keys` 非空；
-     - 检查是否满足任务要求的最少模态覆盖（`required_modalities`，例如至少同时覆盖 `{"AIS", "Topology", "Lock/Hydromet"}`）；
-     - 检查 `cited_rule_or_notice_ids` 是否确实由 `query_active_notices` / `lookup_navigation_rules` 返回。
-  3. **过程与参数执行效率（PEA + Process）**：采用 GABench 的 **Backward Alignment（Last-Attempt Alignment）** 匹配期望工具链参数正确率，叠加冗余重复调用扣分。
-
-### 4.4 L3（多约束管控与调度决策）Schema 与双阶段 Verifier
-
-#### 4.4.1 L3 动作空间与 `private_gold` Schema
-L3 要求 Agent 针对拥堵、水位突变、桥梁净空告警或临时封航场景，输出结构化动作计划 `control_plan`：
-```json
-{
-  "actions": [
+### 4.3 L2（运行诊断与合规研判）Verifier 与结构化断言（A3 闭环）
+- **兼容判定与证据不足分支**：
+  - `L2Output` 包含 `reason_code`（主因）、`secondary_reason_codes`（可为空，兼容并发因素如“正常等闸 + 水文缺测”）、`escalation_decision`（`clear_benign | monitor | human_review | escalate_alert`）、`uncertainty`（`low | medium | high | insufficient_evidence`）及结构化 `evidence_assertions[]`。
+  - **显式证据不足分支**：当存在矛盾现象或关键水文/闸室快照缺失/陈旧超限时，**严禁强迫单一良性或故障归因**，标准真值支持 `compatible_judgments`（例如允许 `insufficient_evidence + human_review`，而拒绝盲目下 `clear_benign` 或 `escalate_alert`）。
+- **结构化断言核验（彻底修复示例路径错误与虚设校验）**：
+  - Agent 的每条 `evidence_assertions` 必须采用真实 JSON Pointer（例如针对 #3 `detect_ais_anomalies` 使用 `/max_gap/dt_s` 而非不存在的 `dt_seconds`，针对 #8 使用 `/weather_alerts/0/alert_type` 与 `/cross_current_mps`，针对 #6 使用 `/inside_anchorage_id`）：
+    ```json
     {
-      "vessel_id": "VSL_S028_B02",
-      "action_type": "SPEED_ADVISORY | WAIT_AT_ANCHORAGE | ASSIGN_LOCK_BATCH | REROUTE_BRANCH | REQUIRE_LIGHTERING_HOLD",
-      "target_reach_or_node": "ANC_UP_02",
-      "start_utc": "2026-06-15T04:00:00Z",
-      "end_utc": "2026-06-15T07:30:00Z",
-      "params": { "target_sog_kn": 8.0, "lock_batch_id": "BATCH_03", "chamber_id": "CH_1" }
+      "tool_call_id": "call_03",
+      "tool": "map_position_to_reach",
+      "json_pointer": "/inside_anchorage_id",
+      "observed_value": "ANC_UP_01",
+      "claim_role": "supports_benign_anchorage"
     }
-  ]
-}
-```
-对应 `private_gold` 存储场景硬约束配置、无干预基线结果 `fcfs_baseline_metrics` 及已由离线求解器证明可达的见证解 `witness_plan`（`witness_metrics`）。
+    ```
+  - Verifier 对每题配置 `required_assertions`（必含正反两向支持/反驳断言），核验指针真值与实测返回完全一致且模态覆盖完整；**错引他人航段锚地或无关船闸队列的断言直接判失败**。
+- **过程评估（PEA 解耦）**：PEA 仅作为辅助过程诊断分（不替代结局判分），对 `evidence_assertions` 实际引用到的最终成功工具调用按语义参数匹配（忽略早期试错），冗余未引用调用按步数成本计入效率统计。
 
-#### 4.4.2 确定性 L3 Verifier：0/1 硬约束门控 + 轻量交通流效用评分
-```python
-def verify_l3_decision(case, submission, sim_engine):
-    # Stage 1: Hard Constraint 0/1 Gate (任何一条硬约束违例即判 infeasible=True, score=0)
-    violations = []
-    for vessel, traj_events in sim_engine.rollout(case, submission["actions"]):
-        # 1. 物理净空与富余水深硬约束
-        if traj_events.min_air_clearance_m < traj_events.required_bridge_margin_m:
-            violations.append(("AIR_CLEARANCE_VIOLATION", vessel))
-        if traj_events.min_ukc_m < case.hard_constraints.min_ukc_m:
-            violations.append(("UKC_GROUNDING_VIOLATION", vessel))
-        # 2. 船闸几何与单闸室容量硬约束
-        if traj_events.lock_exceeds_chamber_dims or traj_events.batch_vessel_count > chamber.max_vessels_per_lockage:
-            violations.append(("LOCK_CAPACITY_VIOLATION", vessel))
-        # 3. 法规与时变通告禁令硬约束
-        if traj_events.entered_closed_reach or traj_events.violated_speed_or_overtaking_rule:
-            violations.append(("REGULATION_NOTICE_VIOLATION", vessel))
-        # 4. 锚地容量与危化品隔离约束
-        if traj_events.anchorage_overflow or traj_events.hazmat_in_forbidden_anchorage:
-            violations.append(("ANCHORAGE_SAFETY_VIOLATION", vessel))
+### 4.4 L3（全舰队硬门控与效用评分）Verifier + 最小封闭黄金例（A4 闭环）
 
-    if violations:
-        return {"feasible": False, "hard_pass": 0, "utility_score": 0.0, "violations": violations}
+#### 4.4.1 全舰队硬约束与物理状态转移契约
+1. **固定船舶全集与默认推进语义**：每题预设全舰队清单 `fleet = [VES_1, ..., VES_N]`。未出现在提交 `actions` 中的船舶，仿真器按其可见初始速度与声明方向默认推进（不得通过“漏写阻塞船舶”减少延误）；所有动作区间必须落在 `[as_of_utc, as_of_utc + horizon_min]` 内且参数合法；冲突分配（如同一船在同一时段被下达互斥指令）直接判 `feasible = False`。
+2. **明确物理与排队硬约束（Phase 2a 首选单通道单闸室简化模型）**：
+   - **桥梁净空与 UKC**：全时段全航段满足 `air_clearance_margin_m >= required_safety_margin_m + tol_feas` 与 `ukc_m >= min_ukc_m + tol_feas`；
+   - **航道通航容量与防逆向冲突**：单向控制段严禁同刻存在相向通行船；方向切换须满足清空时间 `clearance_buffer_min`；同向跟驰须保持最小纵向安全时距 `min_headway_min`；
+   - **船闸装载几何与危化隔离**：单闸次总长/总宽/船数不超闸室尺寸（含安全间距），闸室实时门槛水深满足 `sill_depth_m - vessel.draught_m >= min_sill_ukc_m`；危化品船 `tanker_hazmat` 遵守禁混闸/锚地隔离限制；
+   - **通告与法规禁令**：禁止进入生效 `CLOSURE` 区段，遵守通航分道限速与禁追越约束；
+   - **未完成/永久拖延惩罚**：超出规划时域仍未完成目标节点通行或未进安全锚地滞留的船舶，计入显式 `unserved_penalty_min`（确保永久拖延不会取得更低总延误）。
 
-    # Stage 2: 轻量事件驱动排队/1D 交通流仿真效用评分 (仅对 feasible=True 计算)
-    sim_metrics = sim_engine.compute_metrics(case, submission["actions"])
-    # 相对 Do-Nothing/FCFS 基线与 Witness 最优解的归一化延误改善
-    delay_fcfs = case["private_gold"]["fcfs_baseline_delay_min"]
-    delay_witness = case["private_gold"]["witness_delay_min"]
-    delay_agent = sim_metrics.total_weighted_delay_min
+#### 4.4.2 修复后的分段可行效用与最优差距公式
+设 `delay_agent` 为全舰队重算后的总加权延误（含未服务惩罚），`delay_fcfs` 为标准 FCFS 基准延误，`delay_ref` 为参考解延误（标明 `ref_kind: "certified_milp_optimal" | "heuristic_witness"`）：
+1. **硬门控**：若 `hard_violations` 非空或提交为空且非全滞留合法题，则 `feasible = 0`，`utility_score = 0.0`。
+2. **可行方案分段评分（解决“持平得 0 分”与“FCFS 不可行”问题）**：
+   - **情况 A（FCFS 基准可行且改善空间显著：`delay_fcfs - delay_ref > eps_tie`）**：
+     $$\text{utility\_score} = \text{clip}\left(\frac{\text{delay\_fcfs} - \text{delay\_agent}}{\text{delay\_fcfs} - \text{delay\_ref}},\ 0.0,\ 1.0\right)$$
+     （当 `delay_agent <= delay_ref + tol_utility` 时直接计 `1.0`；若劣于 FCFS 则计 `0.0` 或按超出比例记负向退化诊断）。
+   - **情况 B（持平场景：`delay_fcfs - delay_ref <= eps_tie`，或全线封航仅存在“安全滞留”可行解）**：
+     使用预设绝对完成与延误阈值：满足全部硬约束且 `delay_agent <= delay_ref + tol_utility` 时，**`utility_score = 1.0`**；超出容差按超过部分线性衰减至 `0.0`。
+   - **情况 C（FCFS 基准自身不可行，例如基线直行会触碰桥梁/封航）**：
+     只要 Agent 给出全舰队 `feasible = 1` 且满足预设绝对延误上界 `max_acceptable_delay_min`，即授予基础可行分 `0.6` + 基于绝对延误差距 `[delay_ref, max_acceptable_delay_min]` 的 `0.4` 连续效用。
+3. **最优差距报告**：当 `ref_kind == "certified_milp_optimal"` 时报告 `optimality_gap = delay_agent - delay_ref`；当为启发式见证解时报告 `gap_to_witness`（不虚标为理论最优）。
+4. **三类可核验终态分类**：任务显式区分 `passable_schedule_found`（存在合规通行调度）、`safe_hold_only`（全滞留安全可行）与 `escalate_insufficient_evidence`（证据缺测/不可证明安全时转人工）。
 
-    utility = clip((delay_fcfs - delay_agent) / max(1e-6, delay_fcfs - delay_witness), 0.0, 1.0)
-    regret = max(0.0, delay_agent - delay_witness)
-    return {"feasible": True, "hard_pass": 1, "utility_score": utility, "delay_regret_min": regret, "metrics": sim_metrics}
-```
-> **关键机制**：若某场景无任何可通行解（例如特大洪水全线封航），`actions` 必须全部指令安全滞留/避风锚泊（`WAIT_AT_ANCHORAGE`），强行放行直接触发 `REGULATION_NOTICE_VIOLATION` 归零。
+#### 4.4.3 最小封闭黄金例（L3 端到端单闸室双船正反校验例）
+- **场景初态（`as_of_utc = 2026-06-15T06:00:00Z`，时域 120 min）**：单通道控制段 `RCH_LOCK` 含单线船闸 `LCK_1`（`cycle = 30 min`，每次仅限同向 1 船通过，切换清空 `10 min`）。上游待闸船舶 `VES_01`（普通货船 `cargo`，优先级权重 `1.0`，`06:05Z` 达闸口）；下游已驶近危化品船 `VES_02`（`tanker_hazmat`，权重 `1.5`，`06:00Z` 已在闸口且受限于桥区净空窗口须在 `06:45Z` 前完成下游过闸避风，否则后续洪峰水位上涨致下游桥梁净空不足）。下游锚地 `ANC_D` 合法且未满。
+- **FCFS 基线**：若按调度请求顺序（或错把 `VES_01` 先入闸）导致 `VES_02` 延迟至 `06:50Z` 过桥，触发下游桥梁 `AIR_CLEARANCE_VIOLATION`（`feasible = 0`，FCFS 不可行）。
+- **隐藏 Witness 解**：指令 `VES_01` 在上游锚地 `WAIT_AT_ANCHORAGE`（`06:00Z–06:40Z`），优先放行 `VES_02` 于 `06:00Z–06:30Z` 过闸过桥（`06:40Z` 前安全通过），清空 10 分钟后 `VES_01` 于 `06:40Z–07:10Z` 过闸。全舰队 `feasible = 1`，加权总延误 `delay_ref = 1.0 * 35 + 1.5 * 0 = 35.0 min`。
+- **正反金例校验结果**：
+  - 提交与 Witness 同效用等价解 → `feasible = 1, utility_score = 1.0`；
+  - 漏写 `VES_02` 动作 → 默认推进后触发 `LOCK_CAPACITY_VIOLATION` / `AIR_CLEARANCE_VIOLATION`，`feasible = 0, score = 0.0`；
+  - 空计划 `{actions: []}` → `feasible = 0, score = 0.0`；
+  - 先放 `VES_01` 再延后 `VES_02`（若无洪峰仅增大延误）→ 劣于见证解，`utility_score < 1.0` 或直接违规归零。
 
-### 4.5 可靠性、失误归因与成本 Pareto 指标体系
-
-1. **多轮稳定性 $\widehat{\text{pass}}^k$（沿用 τ-bench）**：对同一题集独立采样 $n \ge 5$ 次（默认 `temperature > 0` 或多随机种子），计算：
-   $$\widehat{\text{pass}}^k = \frac{1}{|T|} \sum_{t \in T} \frac{\binom{c_t}{k}}{\binom{n}{k}}, \quad k \in \{1, 3, 5\}$$
-   其中 L1/L2 以完全通过（且未触发过度升级）计成功，L3 以 `hard_pass == 1` 且 `utility_score >= 0.7` 计高可靠通过。
-2. **分层失误归因（Error Taxonomy）**：对所有失败案例按优先瀑布流自动归因：
-   - **E1 `Protocol/Format Error`**：未按 Schema 输出合法 JSON、调用非法参数或超出轮数/验证预算；
-   - **E2 `Grounding Error`**：未调用必要模态工具（例如判断等闸却未查船闸与锚地）、取数数值偏差或出现 `unvalidated_claim`（引用了未调用/未命中的证据）；
-   - **E3 `Judgment Error`**：已取得完整正确工具返回值，但推理判断错误（细分为 `Over-Escalation` 误报良性样本 vs `False-Safe / Missed Hazard` 漏报真实高危）；
-   - **E4 `Constraint Satisfaction Error`（L3 专属）**：理解了态势但调度方案触犯净空/UKC/闸室/通告硬约束（`feasible == False`）或显著劣于 FCFS 基线。
-3. **效率与成本 Pareto 前沿**：统一记录每案例 `wall_clock_latency_s`、`tool_call_count`、`validation_budget_used`、`input_tokens`、`output_tokens` 及折算美元成本，绘制 `Task Success / Utility vs Token Cost & Latency` Pareto 散点图。
+### 4.5 可靠性指标、分母口径固化与误判率审计规程（B4 闭环）
+1. **$\widehat{\text{pass}}^k$ 稳定性**：对同一题独立采样 $n \ge 5$ 次，沿用无偏估计 $\widehat{\text{pass}}^k = \frac{1}{|T|}\sum_{t\in T}\binom{c_t}{k}/\binom{n}{k}$（$k \in \{1,3,5\}$）。
+2. **固定分母与弃权统计口径**：
+   - **Over-Escalation Rate**：`分母 = 全部标定为 Benign Control 且产生可解析结构化提交的样本数`（不可解析记 `invalid_format` 单独报告；若模型正确选择 `insufficient_evidence` 弃权，不计入过度升级，仅归入弃权/未决定统计）；`分子 = 被判为故障/告警升级的 Benign Control 数`。
+   - **False-Safe Rate**：`分母 = 全部真实高危违规/事故样本总数`（含不可解析与误弃权样本——即真实高危下只要未能检出或错误放行均记入漏报风险）；`分子 = 漏报、误判为良性或错误弃权的真实高危样本数`。
+   - **Unvalidated Claim Rate**：`分母 = 所有回答中声明的断言/引用总条数`；`分子 = 指针不存在、调用失败或实体/数值不匹配的伪证据断言数`。
+3. **四层瀑布归因**：`E1 Protocol/Format Error` → `E2 Grounding/Evidence Error` → `E3 Judgment Error (Over-Escalation / False-Safe)` → `E4 Constraint Satisfaction Error`。
+4. **独立双审误判率审计规程**：Phase 2 数据集构建后，随机抽取题库与模型失败轨迹，由两名独立评审（或异构模型家族）对 **Verifier 自身判分结果**进行人工/跨模型抽检，按分层公布 `verifier_false_positive` / `verifier_false_negative` 的精确分子、分母与分歧原因；若 Verifier 误判率 `> 10%`，按研究契约第 6 条立即冻结并重构 Verifier。
 
 ---
 
-## 5. Phase 2（30–50 道 MVP 种子题）配比蓝图与风险清单
+## 5. Phase 2 渐进验收蓝图、数据切分与风险清单（B3/B4/C1 闭环）
 
-### 5.1 45 道 MVP 种子题配比蓝图（同源场景纵向复用）
+### 5.1 两阶段门控推进路线（先极小切片验收，再扩充至 45 题 MVP）
 
-建议 Phase 2 构建 **15 个高保真基础内河场景**（涵盖长江典型受限河段数字化重构场景与莱茵/密西西比开源对齐场景），每个场景纵向衍生 L1/L2/L3 题型，合计 **45 道 MVP 种子题**（精准落在 30–50 题目标区间）：
+| 阶段 | 题量目标 | 核心范围与硬验收条件 | 准出红线 |
+| :--- | :---: | :--- | :--- |
+| **Phase 2a（第 1–2 周：极小端到端可回放切片）** | **10–15 题** *(首批第 1 周先打通 6–9 题单源单瓶颈切片)* | • **环境切片**：1 条已验证授权与基准换算的开源环境切片（德国 PEGELONLINE + 已核验 ELWIS 图幅）+ 1 套合成中国江苏段示范切片；<br>• **交通范围**：单通道、单船闸、固定全船集、全合成匿名船舶；<br>• **全链路测试**：覆盖 A1 的 6 类时间回归、L1/L2 证据指针校验、L3 黄金正反例、no-tools/public-card 泄密基线及离线单元测试 | 必须 100% 通过 `check_compliance.py`、Witness 必过校验、无未授权数据，且完成首轮人工 Verifier 误判审计 |
+| **Phase 2b（验收通过后扩充至仓库 MVP 目标）** | **45 题** *(落在 30–50 题契约区间)* | 基于 **15 个基础场景** 按**显式场景-题目清单**展开：<br>• **L1（15 题，每场景 1 题）**：净空/UKC、拓扑限速、时变通告投影；<br>• **L2（18 题，其中 10 题主异常 + 8 题压力测试 Benign Controls，注：8 题样本下每 1 题影响 12.5 个百分点指标分辨率，非真实业务流量比例）**：5 类内河正常对照 + 5 类典型违章/险情；<br>• **L3（12 题，覆盖 12 个含瓶颈管控场景，另 3 个无瓶颈对照场景不衍生 L3）**：单线闸室、桥梁高水位窗口、单向施工错峰 | 通用零样本模型在 L2/L3 通过率 `< 85%`（否则加难）；Verifier 人工复核误判率 `<= 10%` |
 
-| 题型层级 | 题量 | 占比 | 细分场景与核心考核点 | 来源结构建议 |
-| :--- | :---: | :---: | :--- | :--- |
-| **L1 态势感知与时空取数** | **15** | 33.3% | • 桥梁实时剩余净空与 UKC 核算（5 题）<br>• 航段拓扑对齐与顺逆流航速折算（5 题）<br>• 时变航行通告与法条限速提取（5 题） | 8 题基于 **EU Inland ENC + PEGELONLINE + DMA/NOAA** 全公开流水线；7 题基于脱敏中国内河标准示范拓扑 + 公开法规 |
-| **L2 运行诊断与合规研判** | **18** | 40.0% | • **Benign Controls 良性对照（8 题，占 L2 的 44.4%）**：等闸锚泊(2)、桥区减速(2)、枯水改槽(2)、弯道压舵(1)、雾航避险(1)<br>• **真实异常与违规（10 题）**：超速/逆向违章(3)、吃水/净空临界险情(3)、非授权滞留/走锚漂移(2)、闯入封航/禁追越区(2) | 全部配备明确 `required_modalities` 跨源证据链与可核验 `clause_id / notice_id` |
-| **L3 多约束管控与调度决策** | **12** | 26.7% | • 船闸检修/单线限流多船排班调度（4 题）<br>• 洪水/大雾窗口跨桥净空与锚泊分流（4 题）<br>• 枯水浅滩/施工单向控制双向错峰放行（4 题） | 每题均由简单 MILP / 启发式调度器生成经过仿真验证的 `witness_plan`，确保 `delay_witness < delay_fcfs` |
-| **合计** | **45** | **100%** | **横跨感知→研判→硬约束管控三层闭环** | 100% 附带离线单元测试（Witness 必过、Do-Nothing 基线校验） |
+### 5.2 防数据泄漏切分（Grouped Split by Source Scenario）
+- `train / dev / hidden_test` 切分**严禁按题号随机打散**，必须按**底层基础场景、时间窗口、河段拓扑与生成家族**整体分组绑定：同一 `scenario_id` 衍生的 L1/L2/L3 题目及对应的良性/故障/证据不足配对集**必须整体落入同一 split**，防止“同河段同天答案跨集记忆泄漏”。
+- 同题 $\widehat{\text{pass}}^k$ 多次重复采样仅用于计算单题稳定性，不得将多次采样拆作独立样本扩大样本量分母。
 
-### 5.2 Phase 2 核心技术风险与缓解清单
+### 5.3 核心技术风险与缓解矩阵（C1 修正）
 
-| 风险 ID | 风险描述 | 严重度 | 概率 | 工程缓解措施（Phase 2 落地前必做） |
-| :--- | :--- | :---: | :---: | :--- |
-| **R1** | **AIS 隐私与轨迹地理反演风险**：即使替换 MMSI，若保留真实时间戳 + 真实经纬度，仍可能通过历史港航日志反查具体船东与航次 | 高 | 中 | Public 开源层仅使用 **CC0/开放政府数据** 或完全合成/参数化脱敏示范坐标；Private 层在加密时间平移基础上对跨界敏感区域执行拓扑相对坐标投影或随机微扰（保证相对间距与物理曲率不变） |
-| **R2** | **OSM 中国水系缺少维护水深与桥梁高程**：OSM 仅含河道几何轮廓，缺少中国内河官方维护水深及桥梁设计通航净空 | 高 | 高 | **双轨策略**：① 欧洲段直接采纳 **EU Inland ENC (S-57)** 精确净空与水深；② 中国内河示范段采用公开航道公报/政府公开通告中的代表性维护水深与公开桥梁通航标准参数化标定，并在元数据中诚实标注为 `calibrated_synthetic_topology` |
-| **R3** | **多源时空错位（Clock & Datum Drift）**：AIS 为 UTC，水文站常为当地时且存在吴淞基面/黄海基面/当地零点等不同高程基准 | 高 | 中 | Schema 层强制规定 `ts_utc` 统一转 UTC，且 `waterway_topology` 与 `hydromet_timeseries` 必须显式携带同一 `datum_name` 与 `reference_zero_level_m`，并在数据构建流水线增加 CI 一致性断言 |
-| **R4** | **L3 仿真器过重或存在无解死锁题**：若交通流仿真过于复杂则难以支持 $\text{pass}^k$ 并发；若人工出题参数冲突则可能出现无可行解 | 中高 | 中 | 采用 **1D 航段离散事件排队 + 确定性水动力学航速折算**（单次仿真 <10ms）；沿用 `RestoreBench` 铁律：**每道 L3 题入库前必须通过 CI 自动重放 `witness_plan` 并证明 `feasible == True` 且优于 FCFS** |
-| **R5** | **LLM 对中国内河法规的先验幻觉与记忆污染**：模型背诵了通用《COLREGs 国际海上避碰规则》而错套用于《中国内河避碰规则》（例如内河机动船顺流逆流避让差异） | 中 | 高 | 通过 `lookup_navigation_rules` 工具显式返回结构化条文，且在部分用例中构造“地方特别定线制覆盖一般规则”的变体测试，检验模型是否真正读懂工具返回的最新规则而非盲从预训练记忆 |
+| 风险 ID | 风险描述 | 缓解方案 |
+| :--- | :--- | :--- |
+| **R1 隐私与可链接性** | 仅哈希 MMSI 仍可能通过时空点+船舶尺度回连真实船舶 | Public 层仅发布场景内随机 `VES_` ID 的全合成轨迹或已明确 CC0/公开政府授权许可的环境切片；对所有产出与 Git 历史执行字段白名单及扫描拦截 |
+| **R2 开源 IENC 与中国测绘授权边界** | ViaDonau IENC 需额外书面同意；中国实景测绘数据受法规严格限制 | 拒绝未验权资产；奥地利 ViaDonau 不入库；中国示范拓扑严格采用公开法规条文 + 抽象参数化合成拓扑并记录 `release_manifest.json` |
+| **R3 时空错位与高程零点不一致** | 水文站常采用站零点厘米读数或当地基面，且缺乏原生发布延迟字段 | Schema 强制 `gauge_zero_to_datum_m` 与 `clock_source`；无原生可见时间的数据统一标记为 `post_hoc_archived` 或合成可控发布延迟 |
+| **R4 1D 排队仿真计算开销与无解风险** | 并发评估 $\widehat{\text{pass}}^k$ 需轻量仿真；人工构造条件易产生无解死锁 | 采用纯 Python 离散事件排队原型（具体单次耗时与并发吞吐将在 Phase 2a 载入典型负载与硬件配置后实测报告，不作预设毫秒级承诺）；所有 L3 题入库前须经 CI 重放 `witness_plan` 证明存在可行解 |
+| **R5 预训练海事规则先验干扰** | 模型常把《国际海上避碰规则 COLREGs》直接套用于中国内河场景 | 在 `lookup_navigation_rules` 中返回带文号与适用水域的《内河避碰规则》及《定线制规定》结构化条款，并用规则覆盖变体检验模型是否真正遵循工具证据 |
