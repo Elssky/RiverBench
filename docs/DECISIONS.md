@@ -16,3 +16,11 @@
 对应冻结版本见 [研究契约 v1.0](RESEARCH_CONTRACT.md)。
 
 GitHub 远端使用 `Elssky/RiverBench`，待仓库主人在网页创建空仓后首推同步。现阶段在本地独立工作树提交。
+
+## ADR-002 · Phase 0 与 Phase 1 跨模型盲审准入 `main`
+
+状态：已采纳
+
+1. Phase 0 脚手架与合规守卫（`343db0e`）经 Antigravity 跨模型盲审给出 `APPROVE` 结论，已通过 `--no-ff` 合入 `main`（`139a99b`）。
+2. Phase 1 基准调研、场景映射与 v0.1 架构设计（`202d939`）经 Codex Round 7 跨模型盲审给出 `APPROVE` 结论，已通过 `--no-ff` 合入 `main`（`35cd09f`）。
+3. 进入下一阶段前须保持已审 `docs/survey/*.md` 正文与 `scripts/check_compliance.py` 稳定，下一阶段按 Phase 2a（10–15 题端到端最小切片、德/美/中公开数据联接与许可实核、确定性 Verifier + 规则基线、加权误判率 `<=10%` 扩题闸门）推进。
