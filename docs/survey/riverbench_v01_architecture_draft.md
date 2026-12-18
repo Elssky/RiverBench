@@ -191,13 +191,13 @@ RiverBench/
 
 ### 2.4 规章与航行通告结构化条目（`regulations_and_notices` · A5 精确谓词）
 1. **法规边界、中俄国界河流例外与三峡库区版本边界**：
-   - **一般规则 vs. 特别规定（《中华人民共和国内河避碰规则》第二至四条）**：**第二条**规定适用于中国境内通航水域，同时明确**中俄国境河流相通水域不适用**（`sino_russian_border_waters_excluded: true`），其余国界河流/湖泊按中国政府同相邻国家签订的协议/协定执行（`border_waters_treaty_override: true`）；**第三条**规定紧迫危险下的背离避碰条款（`imminent_danger_departure_allowed: true`）；**第四条**规定主管机关制定的地方特别规定**须经法定批准并正式生效（`approved_by_authority == true` 且在有效期内）**方进入有效地方特别规定层，确立经批准生效的地方特别规定优先适用、未作规定事项仍适用《内河避碰规则》及一般安全注意义务的层级关系。
+   - **一般规则 vs. 特别规定（《中华人民共和国内河避碰规则》第二至四条）**：**第二条**规定适用于中国境内通航水域，同时明确**中俄国境河流相通水域不适用**（`sino_russian_border_waters_excluded: true`），其余国界河流/湖泊按中国政府同相邻国家签订的协议/协定执行（`border_waters_treaty_override: true`）；**第三条**规定紧迫危险下的背离避碰条款（`imminent_danger_departure_allowed: true`）；**第四条**规定主管机关制定的地方特别规定**须报交通运输部（或法定主管批准机关）批准并正式生效（`approved_by_authority == true` 且在有效期内）**方进入有效地方特别规定层。每条规章记录须显式携带 **`approved_by_authority: bool`**、**`approval_authority: str | null`** 与 **`approval_ref: str | null`**（由权威发布公报元数据直接生成；缺失经核验批准文号时 `approved_by_authority = false` 且 `#12` 拒绝将其纳入有效地方执行层并返回 `regulatory_approval_unverified`），由此确立经批准生效的地方特别规定优先适用、未作规定事项仍适用《内河避碰规则》及一般安全注意义务的层级关系。
    - **区域特别规定独立编码与按 `target_utc` 切换的三峡版本边界**：
      - 《长江江苏段船舶定线制规定（2021年）》（**交海规〔2021〕1号**，**2021-03-30 签发**、**2021-04-13 交通运输部官网公开**、**2021-07-01 施行**）对应 `corridor_id = "CORR_CJ_JIANGSU"`。
-     - **三峡库区与长江干线安徽至四川段规则（严禁按 `as_of_utc` 切版本）**：规则查询严格**以 `as_of_utc` 判可见性（`available_at_utc <= as_of_utc`）、以目标查询时刻 `target_utc`（或 `target_window`）判生效适用性**（例如 `as_of_utc = 2025-05-11T12:00:00Z` 查询 `target_utc = 2025-05-12T12:00:00Z` 时，2025 年规则已于 2025 年 3 月公开可见且在目标时刻生效，直接返回 2025 年规则）。三峡库区对应时段实事求是按三段处理：
-       1. **`target ∈ [2019-07-01T00:00:00+08:00, 2024-07-01T00:00:00+08:00)`**（即 `[2019-06-30T16:00:00Z, 2024-06-30T16:00:00Z)`）：适用 2019 年《长江三峡库区船舶定线制规定》（第三十六条载明 2019-07-01 起施行、有效期五年至 2024-06-30；适用三峡库区核定航段——长江干线三峡大坝上游兰家坪至重庆羊角滩之间水域及库区主要支流核定航段，含库区特定小型船、客滚船等适用例外）。
-       2. **`target ∈ [2024-07-01T00:00:00+08:00, 2025-05-12T00:00:00+08:00)`**（即 `[2024-06-30T16:00:00Z, 2025-05-11T16:00:00Z)`）：因公开检索仅查及 2019 年文本第三十六条五年有效期至 2024-06-30、未查到延续至 2025-05-12 的明确续期依据，在未入库经核验的官方续期/过渡文本前，**返回 `regulatory_version_unverified`（降级为 `insufficient_evidence` / `human_review`）**，绝不无条件套用已届满文本。
-       3. **`target >= 2025-05-12T00:00:00+08:00`**（即 `>= 2025-05-11T16:00:00Z`）：适用**中华人民共和国海事局 2025 年第 7 号公告《长江干线安徽至四川段船舶航行规则》**（2025 年 3 月公开、2025-05-12 起施行；**第二条**明确适用于长江干线安徽慈湖河口至四川水富河口之间通航水域船舶航行；**第二十一条**明确废止的旧规清单涵盖长江三峡大坝至葛洲坝间两坝间航行规则等规定，**并明确注明第二十一条单列的三峡大坝—葛洲坝文本与 2019 年《长江三峡库区船舶定线制规定》在文件名称与适用水域上均不相同**）。
+     - **三峡库区与长江干线安徽至四川段规则（严禁按 `as_of_utc` 切版本）**：规则查询严格**以 `as_of_utc` 判可见性（`available_at_utc <= as_of_utc`）、以目标查询时刻 `target_utc`（或 `target_window`）判生效适用性**（例如 `as_of_utc = 2025-05-11T12:00:00Z` 查询 `target_utc = 2025-05-12T00:00:00Z`〔北京时间 08:00，早于 12:00 实施时点〕时落入 `[2024-07-01T00:00:00+08:00, 2025-05-12T12:00:00+08:00)` 未核验过渡窗、返回 `regulatory_version_unverified`；而同样在 `as_of_utc = 2025-05-11T12:00:00Z` 查询 `target_utc = 2025-05-12T12:00:00Z`〔北京时间 20:00，已达实施时点且在有效期内〕时，2025 年规则已于 2025 年 3 月公开可见且已生效，直接命中并返回 2025 年新规）。三峡库区对应时段实事求是按三段处理：
+       1. **`target ∈ [2019-07-01T00:00:00+08:00, 2024-07-01T00:00:00+08:00)`**（即 `[2019-06-30T16:00:00Z, 2024-06-30T16:00:00Z)`）：适用 2019 年《长江三峡库区船舶定线制规定》（第三十六条载明 2019-07-01 起施行、有效期五年至 2024-06-30；**第二条**精确界定适用水域为**三峡大坝上游禁航线〔宜昌航道里程 49.1 km〕至李渡长江大桥下沿线〔航道里程 547.8 km〕**；**第三条**限定航路条款豁免须满足**航道维护、水上搜救或海事管理机构批准**等法定条件且确保他船安全；小型船、客滚船及受限船的具体航路条件严格绑定各自对应条款号）。
+       2. **`target ∈ [2024-07-01T00:00:00+08:00, 2025-05-12T12:00:00+08:00)`**（即 `[2024-06-30T16:00:00Z, 2025-05-12T04:00:00Z)`）：因公开检索仅查及 2019 年文本第三十六条五年有效期至 2024-06-30、未查到延续至 2025-05-12 12:00 实施时点的明确续期依据，在未入库经核验的官方续期/过渡文本前，**返回 `regulatory_version_unverified`（降级为 `insufficient_evidence` / `human_review`）**，绝不无条件套用已届满文本。
+       3. **`target ∈ [2025-05-12T12:00:00+08:00, 2030-05-12T12:00:00+08:00)`**（即 `[2025-05-12T04:00:00Z, 2030-05-12T04:00:00Z)`）：适用**中华人民共和国海事局 2025 年第 7 号公告《长江干线安徽至四川段船舶航行规则》**（2025 年 3 月公开〔按日粒度保守折算〕，依据长江海事局对外发布的精确实施时点“2025 年 5 月 12 日 12 时”设 **`effective_from_utc = "2025-05-12T12:00:00+08:00"`**〔对应 `2025-05-12T04:00:00Z`〕，并依**第二十一条**五年有效期设 **`effective_to_utc = "2030-05-12T12:00:00+08:00"`**〔对应 `2030-05-12T04:00:00Z`〕，届满后若无核验续期记录同样返回 `regulatory_version_unverified`；**第二条**明确适用于下游**慈湖河口与乌江河口连线**至上游**成贵高铁宜宾金沙江大桥下沿**之间通航水域船舶的**航行、停泊及作业**；**第二十一条**明确废止的旧规清单涵盖长江三峡大坝至葛洲坝间两坝间航行规则等规定，**并明确注明第二十一条单列的三峡大坝—葛洲坝文本与 2019 年《长江三峡库区船舶定线制规定》在文件名称与适用水域上均不相同**）。
 2. **《长江江苏段船舶定线制规定》关键条文精确编码（四时钟、外键 `version_id` 与 A5 精确谓词）**：
 ```json
 {
@@ -217,6 +217,9 @@ RiverBench/
       "effective_to_utc": null,
       "clock_source": "archive_published_date",
       "status": "active",
+      "approved_by_authority": true,
+      "approval_authority": "中华人民共和国交通运输部",
+      "approval_ref": "交海规〔2021〕1号",
       "corridor_id": "CORR_CJ_JIANGSU",
       "zone_types": ["all_jiangsu_fairway"],
       "exempt_conditions": ["official_duty_vessel", "approved_construction_in_assigned_zone", "maritime_salvage", "msa_approved"],
@@ -237,6 +240,9 @@ RiverBench/
       "effective_to_utc": null,
       "clock_source": "archive_published_date",
       "status": "active",
+      "approved_by_authority": true,
+      "approval_authority": "中华人民共和国交通运输部",
+      "approval_ref": "交海规〔2021〕1号",
       "corridor_id": "CORR_CJ_JIANGSU",
       "applies_to_all_non_exempt_vessels": true,
       "preconditions": ["normal_navigation", "not_endangering_other_vessels_or_facilities", "safe_speed_evidence_present"],
@@ -303,6 +309,9 @@ RiverBench/
       "effective_to_utc": null,
       "clock_source": "archive_published_date",
       "status": "active",
+      "approved_by_authority": true,
+      "approval_authority": "中华人民共和国交通运输部",
+      "approval_ref": "交海规〔2021〕1号",
       "corridor_id": "CORR_CJ_JIANGSU",
       "zone_types": ["recommended_route", "lane_right_edge", "traffic_lane_adjacent_outer"],
       "predicates": {
@@ -335,6 +344,9 @@ RiverBench/
       "effective_to_utc": null,
       "clock_source": "archive_published_date",
       "status": "active",
+      "approved_by_authority": true,
+      "approval_authority": "中华人民共和国交通运输部",
+      "approval_ref": "交海规〔2021〕1号",
       "corridor_id": "CORR_CJ_JIANGSU",
       "rule_strength": "avoid_in_principle_take_safety_measures_cautious_if_needed",
       "covered_items": [
@@ -372,7 +384,7 @@ RiverBench/
   4. *低速避险/锚地（`low_speed_shelter_or_anchorage`）*：大雾能见度低于通告阈值时，船舶在合法避险锚地内保持低速抛锚（`nav_status = "at_anchor"`），豁免最低航速限制。
 3. **动态航行通告四要素覆写、授权校验与独立事件链**：
    - 通告对象（`navigation_notices[]`）设 `"additionalProperties": false`，必含四要素约束：**`issuing_authority`**（主管机构）、**`measure_type`**（措施类型：`closure | one_way | speed_limit | draught_limit | construction | hydrology_warning`）、**`legal_basis`**（授权依据）与 **`spatial_scope` + `[valid_from_utc, valid_to_utc)`**（时空有效范围），并携带 `notice_id`、`version_id`、`version_seq`、`observed_at_utc`、`source_published_at_utc`、`available_at_utc`、`clock_source`、`status`（投影后封闭枚举：`active | superseded | cancelled | retracted | expired`）、`superseded_by`、`applies_to_vessel_classes` 与 `parameters`；版本变更由 `notice_events[]`（事件类型 `op ∈ {"create", "amend", "supersede", "cancel", "retract"}`）驱动。
-   - **授权与冲突消解优先级**：仅当 **`authority_scope_valid(issuing_authority, legal_basis, measure_type, reach_id) == true`** 且满足 `available_at_utc <= as_of_utc`、`status == "active"`（即显式排除 `superseded | cancelled | retracted | expired`）、时空与适用对象匹配时，临时通告才可覆写其被合法授权的条款/措施（`legal_basis` 无效或越权的通告**不得**覆写地方规章）；地方特别规定须经 **`approved_by_authority == true`** 批准并正式生效方进入有效地方层：`合法有效临时通告` > `经批准生效的地方定线制特别条文` > `《内河避碰规则》一般条文`（中俄国界河流相通水域除外，其余边境水域优先适用双边协定）。同级冲突时取最严安全约束（若条款互斥则标记 `REGULATORY_CONFLICT_HUMAN_REVIEW`），且任何情形下一般安全航行与紧迫避碰义务均持续有效。
+   - **授权与冲突消解优先级**：仅当 **`authority_scope_valid(issuing_authority, legal_basis, measure_type, reach_id) == true`** 且满足 `available_at_utc <= as_of_utc`、`status == "active"`（即显式排除 `superseded | cancelled | retracted | expired`）、时空与适用对象匹配时，临时通告才可覆写其被合法授权的条款/措施（`legal_basis` 无效或越权的通告**不得**覆写地方规章）；地方特别规定须显式携带由权威发布公报元数据直接生成的 **`approved_by_authority == true`**、`approval_authority` 与 `approval_ref` 并正式生效方进入有效地方层（缺失经核验批准文号时 `approved_by_authority = false` 且 `#12` 拒绝纳入有效地方层并返回 `regulatory_approval_unverified`）：`合法有效临时通告` > `经批准生效的地方定线制特别条文` > `《内河避碰规则》一般条文`（中俄国界河流相通水域除外，其余边境水域优先适用双边协定）。同级冲突时取最严安全约束（若条款互斥则标记 `REGULATORY_CONFLICT_HUMAN_REVIEW`），且任何情形下一般安全航行与紧迫避碰义务均持续有效。
 
 ### 2.5 六类时间回归用例（A1/A2 契约：输入、`as_of_utc` 与期望输出断言）
 
@@ -421,7 +433,7 @@ RiverBench/
 | **9** | `compute_under_keel_and_air_clearance` | `{vessel_id, reach_id, ts_utc, bridge_id?, forecast_run_id?}` *(水文陈旧上限 `1800s`，船位上限 `900s`)* | 对船档、船位、水文、拓扑实行同一 `as_of_utc` 对齐；`ts_utc > as_of_utc` 时使用钉住可见预报运行（`forecast_run_id` 或默认最新覆盖 `ts_utc` 可见运行）而非实测；多桥未指定 `bridge_id` 报 `AMBIGUOUS_BRIDGE_ID`；分项缺测或陈旧超限时对应指标置 `null`（如 `air_clearance_margin_m: null` 或 `ukc_m: null`）并附 `missing_reasons[]`, `staleness_s`, `data_quality_status: "missing"\|"stale"` |
 | **10** | `check_lock_queue_state` | `{lock_id, ts_utc}` *(队列快照陈旧上限 `1800s`)* | 显式双时钟谓词：**`observed_at_utc <= min(ts_utc, as_of_utc)` AND `available_at_utc <= as_of_utc`**；先应用截至 `as_of_utc` 的 `version_events` 剔除已撤回快照，再按统一主序选最新快照；`staleness_s = max(0, ts_utc - observed_at_utc)`；无可见快照时 `data_quality_status: "missing"`（`truncated_by_as_of` 仅由 `ts_utc > as_of_utc` 决定）；`staleness_s > 1800` 返回 **`data_quality_status: "stale"`**（如 `ts_utc=08:00Z`, 最近可见快照 `observed=07:10Z` → `staleness_s=3000, data_quality_status="stale"`）；否则返回 `waiting_upstream_count`, `waiting_downstream_count`, `estimated_wait_min`, `snapshot_ts_utc`, `available_at_utc`, `staleness_s`, `data_quality_status` |
 | **11** | `query_active_notices` | `{reach_ids?: string[<=5], corridor_id?, target_window?: {start_utc, end_utc}, ts_utc?, include_superseded?: bool=false, limit<=30, cursor?}` | `ts_utc` 与 `target_window` 互斥（均省默认点查询 `ts_utc = as_of_utc`；`target_window` 校验 `end_utc > start_utc`）：**点查询 `ts_utc=t`** 用 `valid_from_utc <= t < valid_to_utc`（彻底废除 `[t, t)`；`valid_to_utc: null` 表无终止 `+∞`），**区间查询**用 `valid_from_utc < end_utc and valid_to_utc > start_utc`；先依 `notice_events`（事件集 `create \| amend \| supersede \| cancel \| retract`，仅重放 `<= as_of_utc`，同刻 `retract/cancel/supersede > amend > create`）投影状态至 `{active, superseded, cancelled, retracted, expired}`，**`include_superseded=false` 默认活跃集过滤条件固定为仅保留 `status == "active"`**（显式排除 `superseded \| cancelled \| retracted \| expired` 全部 4 类非活跃状态，杜绝 `retracted` 混入返回数组、计数与摘要）；跨页固定排序 **`(valid_from_utc ASC, notice_id ASC)`**；返回当前页 `active_notices[]`, `next_cursor`, `truncated_by_pagination`，及覆盖**完整可见匹配全集**的 `active_notice_count` 与规范化 JSON 排序 SHA-256 `active_set_digest`（空集时 `active_notices: [], active_notice_count: 0, truncated_by_pagination: false, active_set_digest: sha256("[]")`） |
-| **12** | `lookup_navigation_rules` | `{corridor_id, zone_type?, topic?, target_utc?, target_window?: {start_utc, end_utc}, vessel_class?, limit<=20}` | 严格按 `available_at_utc <= as_of_utc` 判可见性、按 `target_utc` / `target_window` 判生效适用性（`target_utc` 与 `target_window` 互斥，**仅当两者同时省略时才默认回退点查询 `target_utc = as_of_utc`**）；**`effective_to_utc: null` 表示无终止日期（`+∞`）：点查询 `t < null` 恒为真，区间查询 `null > start_utc` 恒为真**；点查询用 `effective_from_utc <= t < effective_to_utc`，区间查询用 `effective_from_utc < end_utc and effective_to_utc > start_utc`；过滤 `status == "active"`（依统一事件投影排除 `superseded \| cancelled \| retracted \| expired`）、地方特别规定须 `approved_by_authority == true`、按统一主序选版并绑定 `authority_scope_valid` 与三峡/2025第7号公告三段目标时刻切换及 `regulatory_version_unverified` 规则；返回 `version_id`, `doc_ref`, `article_ref`, `signed_at_utc`, `source_published_at_utc`, `effective_from_utc`, `effective_to_utc`, `zone_rules`, `exempt_conditions`, `inherited_exceptions[]`, `precedence_rank` |
+| **12** | `lookup_navigation_rules` | `{corridor_id, zone_type?, topic?, target_utc?, target_window?: {start_utc, end_utc}, vessel_class?, limit<=20}` | 严格按 `available_at_utc <= as_of_utc` 判可见性、按 `target_utc` / `target_window` 判生效适用性（`target_utc` 与 `target_window` 互斥，**仅当两者同时省略时才默认回退点查询 `target_utc = as_of_utc`**）；**`effective_to_utc: null` 表示无终止日期（`+∞`）：点查询 `t < null` 恒为真，区间查询 `null > start_utc` 恒为真**；点查询用 `effective_from_utc <= t < effective_to_utc`，区间查询用 `effective_from_utc < end_utc and effective_to_utc > start_utc`；过滤 `status == "active"`（依统一事件投影排除 `superseded \| cancelled \| retracted \| expired`）、地方特别规定须由权威发布公报元数据直接生成 `approved_by_authority: bool`、`approval_authority: str \| null` 与 `approval_ref: str \| null` 并满足 **`approved_by_authority == true`**（缺失经核验批准文号时 `approved_by_authority = false`，拒绝纳入有效地方执行层并返回 `regulatory_approval_unverified`）、按统一主序选版并绑定 `authority_scope_valid` 与三峡/2025第7号公告三段目标时刻切换（含 `2025-05-12T12:00:00+08:00` 至 `2030-05-12T12:00:00+08:00` 五年期）及 `regulatory_version_unverified` 规则；返回 `version_id`, `doc_ref`, `article_ref`, `approved_by_authority`, `approval_authority`, `approval_ref`, `signed_at_utc`, `source_published_at_utc`, `effective_from_utc`, `effective_to_utc`, `zone_rules`, `exempt_conditions`, `inherited_exceptions[]`, `precedence_rank` |
 | **13** | `simulate_lock_and_reach_queue` | `{control_plan: ControlAction[<=40], horizon_min<=360, forecast_run_id?}` *(仅 `L3 with_preview`；`max_sim_steps=5000`)* | 非 `L3 with_preview` 返回 `TOOL_DISABLED_BY_MODE`；仅基于 `as_of_utc` 可见快照、公开可见预报与规则推演；动作数组与 **`#14` 逐字段共享 `ControlAction` Schema**；前 5 次含非法动作/参数时扣减 `validation_budget -= 1`（第 5 次返回校验错误且 `budget_remaining.validation_budget == 0`，合法调用不扣，第 6 次起报 `VALIDATION_BUDGET_EXHAUSTED` 且余额保持 `0`）；步数或工作单元超限原子中止报 `SIMULATION_LIMIT_EXCEEDED` / `RECORD_SCAN_BUDGET_EXHAUSTED` 并原样返回调用前 `budget_remaining`；返回 `visible_conflict_count`, `estimated_max_queue_len`, `min_observed_margin_m`, `sim_steps_used`, `pinned_forecast_run_id`, `available_forecast_runs[]` |
 | **14** | `submit_operational_decision` | `{level, idempotency_key?, payload}` *(封闭按层 Schema + `max_payload_bytes=65536`；全模式含 `#14`)* | 按 §3.1 线性化优先级判定：`LOCKED` 且同规范化 `payload_sha256` 重放直接返回原回执（`idempotent_replay: true`，**不扣已耗尽预算**）；不同载荷报 `SUBMISSION_CONFLICT`；`OPEN` 下前 5 次参数/Schema 校验失败扣 `validation_budget -= 1` 且不落锁（第 5 次返回校验错误且 `budget_remaining.validation_budget == 0`，第 6 次起报 `VALIDATION_BUDGET_EXHAUSTED` 且余额保持 `0`）；首次合法即原子落锁 `LOCKED`，此后 `#1–#13` 一律报 `SESSION_LOCKED` |
 
@@ -536,24 +548,25 @@ RiverBench/
      - 真值为可解场景（`passable_schedule_found` / `safe_hold_only`）却提交 `escalate_insufficient_evidence`（假拒答）→ **`hard_gate = 0, feasible = 0, utility_score = 0.0`**；
      - 未校验安全强行排班 → **`hard_gate = 0, feasible = 0, utility_score = 0.0`**。
 
-#### 4.4.2 零重叠、原始上限优先、全局连续的 L3 互斥分段效用公式
-统一时间公差 **`tol_time_min = 0.5` min**，浮点比较容差 **`eps_float = 1e-6` min**（全部阈值均以**分钟**计量）。题库 CI 强制参数不变式：**`delay_ref >= 0`** 且 **`max_acceptable_delay_min >= delay_ref`**（不合法配置在 CI 阶段拒绝入库；对于非严格零宽度截止题，CI 进一步要求 **`max_acceptable_delay_min >= delay_ref + 2 * tol_time_min`** 以保证斜率良态）。令**有效满分阈值**为：
-$$t_{\text{full}} = \min(\text{delay\_ref} + \text{tol\_time\_min},\ \text{max\_acceptable\_delay\_min})$$
-（原始上限 `max_acceptable_delay_min` 优先于时间容差：当 `delay_ref = delay_fcfs = max_acceptable_delay_min = 45` 时，$t_{\text{full}} = 45$，`delay_agent = 45.25 > 45 + \text{eps\_float}$ 严格得 **`0.0`**，绝不越过原始上限拿分。）设 $d = \text{delay\_agent}$ 为仿真器重算后的全舰队加权总延误（含 `unserved_penalty_min`；`safe_hold_only == true` 时取 `excess_delay_min`）。
+#### 4.4.2 零重叠、原始上限优先、精确有理数零跳变的 L3 互斥分段效用公式
+统一时间公差 **`tol_time_min = 0.5` min**（全部阈值均以**分钟**计量）。延误时间均基于量化秒/毫秒以**精确有理数（`Fraction` / 定点 `Decimal`）**判定，**废除满分边界与插值锚点之间的 `eps_float` 偏移**（两者严格共用同一锚点 $t_{\text{full}}$）。题库 CI 强制参数不变式：**`delay_ref >= 0`** 且 **`max_acceptable_delay_min >= delay_ref`**（不合法配置在 CI 阶段拒绝入库；对于非严格零宽度截止题，CI 进一步要求 **`max_acceptable_delay_min >= delay_ref + 2 * tol_time_min`** 以保证斜率良态）。令**有效满分阈值**与**A 档统一上限终点**分别为：
+$$t_{\text{full}} = \min(\text{delay\_ref} + \text{tol\_time\_min},\ \text{max\_acceptable\_delay\_min}), \qquad \text{endpoint\_A} = \min(\text{delay\_fcfs},\ \text{max\_acceptable\_delay\_min})$$
+（原始上限 `max_acceptable_delay_min` 统一覆盖包括 A 档在内的全部档位：当 `delay_ref = delay_fcfs = max_acceptable_delay_min = 45` 时，$t_{\text{full}} = 45$，`delay_agent = 45.25 > 45` 严格得 **`0.0`**；当 `cap < d < delay_fcfs` 时，$\text{endpoint\_A} \le \text{cap} < d$，同样严格得 **`0.0`**，对一切合法配置 `cap >= ref` 与 `d > cap` 得分恒为 `0`。）设 $d = \text{delay\_agent}$ 为仿真器重算后的全舰队加权总延误（含 `unserved_penalty_min`；`safe_hold_only == true` 时取 `excess_delay_min`）。
 1. **硬门控与缺证分流**：若存在任意硬违例、或非 `safe_hold_only` 且非 `escalate_insufficient_evidence` 下提交空计划（`actions == []`）、或计划被拒，一律 **`hard_gate = 0, feasible = 0, utility_score = 0.0`**；`escalate_insufficient_evidence` 严格按 §4.4.1 第 2 款第 4 条裁决 `0/1` 终态。
-2. **可行方案（`hard_gate = 1, feasible = 1`）全分支线性连续衰减至 `0.0`（取消 C 档 `0.6` 地板跳变；可行性救援信用由独立 0/1 `hard_gate` / `L3_Feasibility_Rate` 衡量，`L3_Utility` 专注连续延误效率）**：
-   - **A 档**（`not safe_hold_only AND fcfs_feasible AND delay_fcfs > t_full + eps_float`）：
-     $$\text{utility\_score} = \begin{cases} 1.0, & d \le t_{\text{full}} + \text{eps\_float} \\ \dfrac{\text{delay\_fcfs} - d}{\text{delay\_fcfs} - t_{\text{full}}}, & t_{\text{full}} + \text{eps\_float} < d < \text{delay\_fcfs} \\ 0.0, & d \ge \text{delay\_fcfs} \end{cases}$$
-   - **B 档**（`safe_hold_only OR (fcfs_feasible AND delay_fcfs <= t_full + eps_float)`）：
-     - 若 `max_acceptable_delay_min > t_full + eps_float`：
-       $$\text{utility\_score} = \begin{cases} 1.0, & d \le t_{\text{full}} + \text{eps\_float} \\ \dfrac{\text{max\_acceptable\_delay\_min} - d}{\text{max\_acceptable\_delay\_min} - t_{\text{full}}}, & t_{\text{full}} + \text{eps\_float} < d < \text{max\_acceptable\_delay\_min} \\ 0.0, & d \ge \text{max\_acceptable\_delay\_min} \end{cases}$$
-     - 否则（`max_acceptable_delay_min <= t_full + eps_float`，显式声明为**零宽度严格截止阈值**）：
-       $$\text{utility\_score} = \begin{cases} 1.0, & d \le \text{max\_acceptable\_delay\_min} + \text{eps\_float} \\ 0.0, & d > \text{max\_acceptable\_delay\_min} + \text{eps\_float} \end{cases}$$
-   - **C 档**（`not safe_hold_only AND not fcfs_feasible AND max_acceptable_delay_min > t_full + eps_float`）：
-     $$\text{utility\_score} = \begin{cases} 1.0, & d \le t_{\text{full}} + \text{eps\_float} \\ \dfrac{\text{max\_acceptable\_delay\_min} - d}{\text{max\_acceptable\_delay\_min} - t_{\text{full}}}, & t_{\text{full}} + \text{eps\_float} < d < \text{max\_acceptable\_delay\_min} \\ 0.0, & d \ge \text{max\_acceptable\_delay\_min} \end{cases}$$
-     *(在固定 `delay_ref = 45, max_acceptable_delay_min = 90` 下，$t_{\text{full}} = 45.5$：$d = 45.5 \to 1.0$，$d = 75 \to 15/44.5 \approx 0.337079$，$d = 90 \to 0.0$，$d = 90.001 \to 0.0$，在 $[0, +\infty)$ 上对 $d$ 全局连续单调非增、彻底消除 `0.6 -> 0` 跳变。)*
-   - **D 档**（`not safe_hold_only AND not fcfs_feasible AND max_acceptable_delay_min <= t_full + eps_float`）：
-     $$\text{utility\_score} = \begin{cases} 1.0, & d \le \text{max\_acceptable\_delay\_min} + \text{eps\_float} \\ 0.0, & d > \text{max\_acceptable\_delay\_min} + \text{eps\_float} \end{cases}$$
+2. **可行方案（`hard_gate = 1, feasible = 1`）严格互斥四档全连续零跳变衰减（取消 C 档 `0.6` 地板跳变；可行性救援信用由独立 0/1 `hard_gate` / `L3_Feasibility_Rate` 衡量，`L3_Utility` 专注连续延误效率）**：
+   - **A 档**（`not safe_hold_only AND fcfs_feasible AND endpoint_A > t_full`）：
+     $$\text{utility\_score} = \begin{cases} 1.0, & d \le t_{\text{full}} \\ \dfrac{\text{endpoint\_A} - d}{\text{endpoint\_A} - t_{\text{full}}}, & t_{\text{full}} < d < \text{endpoint\_A} \\ 0.0, & d \ge \text{endpoint\_A} \end{cases}$$
+     *(在 $d = t_{\text{full}}$ 左右极限恒为 `1.0`、在 $d = \text{endpoint\_A}$ 左右极限恒为 `0.0`，彻底消除 `1 -> 0.4999995` 跳变，且确保 `d > max_acceptable_delay_min` 恒得 `0.0`。)*
+   - **B 档**（`safe_hold_only OR (fcfs_feasible AND endpoint_A <= t_full)`）：
+     - 若 `max_acceptable_delay_min > t_full`：
+       $$\text{utility\_score} = \begin{cases} 1.0, & d \le t_{\text{full}} \\ \dfrac{\text{max\_acceptable\_delay\_min} - d}{\text{max\_acceptable\_delay\_min} - t_{\text{full}}}, & t_{\text{full}} < d < \text{max\_acceptable\_delay\_min} \\ 0.0, & d \ge \text{max\_acceptable\_delay\_min} \end{cases}$$
+     - 否则（`max_acceptable_delay_min == t_full`，显式声明为**零宽度严格截止阈值**）：
+       $$\text{utility\_score} = \begin{cases} 1.0, & d \le \text{max\_acceptable\_delay\_min} \\ 0.0, & d > \text{max\_acceptable\_delay\_min} \end{cases}$$
+   - **C 档**（`not safe_hold_only AND not fcfs_feasible AND max_acceptable_delay_min > t_full`）：
+     $$\text{utility\_score} = \begin{cases} 1.0, & d \le t_{\text{full}} \\ \dfrac{\text{max\_acceptable\_delay\_min} - d}{\text{max\_acceptable\_delay\_min} - t_{\text{full}}}, & t_{\text{full}} < d < \text{max\_acceptable\_delay\_min} \\ 0.0, & d \ge \text{max\_acceptable\_delay\_min} \end{cases}$$
+     *(在固定 `delay_ref = 45, max_acceptable_delay_min = 90` 下，$t_{\text{full}} = 45.5$：$d = 45.5 \to 1.0$，$d = 75 \to 15/44.5 \approx 0.337079$，$d = 90 \to 0.0$，$d = 90.001 \to 0.0$，在 $[0, +\infty)$ 上对 $d$ 全局连续单调非增、彻底消除 `0.6 -> 0` 及满分端跳变。)*
+   - **D 档**（`not safe_hold_only AND not fcfs_feasible AND max_acceptable_delay_min == t_full`）：
+     $$\text{utility\_score} = \begin{cases} 1.0, & d \le \text{max\_acceptable\_delay\_min} \\ 0.0, & d > \text{max\_acceptable\_delay\_min} \end{cases}$$
      *(客观注明：当 `max_acceptable_delay_min == t_full` 进入 D 档或 B 档零宽度分支时为显式零宽度严格硬截止，不作跨档退化点连续性虚称。)*
 3. **更优可行解封顶与审计标记**：若 Agent 找到更优可行解（`delay_agent < delay_ref - tol_time_min`），效用封顶 **`1.0`**；若 `ref_kind == "certified_milp_optimal"`，同时触发 **`SOLVER_AUDIT_FLAG`** 复核求解器与仿真器约束口径。
 
@@ -578,9 +591,9 @@ $$t_{\text{full}} = \min(\text{delay\_ref} + \text{tol\_time\_min},\ \text{max\_
   1. *漏写 `VES_02` 动作双完整对照*（均基于确定性默认推进语义，`VES_02` `06:05Z` 到达未待泊直接入闸 `[06:05Z, 06:35Z)`）：
      - **对照 (a) 保留 FCFS `VES_01` 动作**：提交 `{actions: [{VES_01, TRANSIT_LOCK, LOCK_01, 06:00Z, 06:30Z}]}`（省略 `VES_02`）→ `VES_02` `[06:05Z, 06:35Z)` 与 `VES_01` `[06:00Z, 06:30Z)` 发生物理重叠，触发 **`LOCK_CAPACITY_VIOLATION`**（`hard_gate = 0, utility_score = 0.0`）；
      - **对照 (b) 保留 Witness `VES_01` 动作**：提交 `{actions: [{VES_01, WAIT_AT_ANCHORAGE, ANC_UP, 06:00Z, 06:45Z}, {VES_01, TRANSIT_LOCK, LOCK_01, 06:45Z, 07:15Z}]}`（省略 `VES_02`）→ `VES_02` 默认 `06:05Z` 入闸 `[06:05Z, 06:35Z)`、清空至 `06:45Z`、`06:45Z` 过桥、`06:55Z` 抵 `ANC_D`，与 `VES_01` `[06:45Z, 07:15Z)` 恰好不重叠且满足全部约束（`feasible = 1, delay = 45.0, utility_score = 1.0`；如实按确定性物理仿真语义判定）。
-  2. *反例 1（全线封航与封区外合法锚地，固定 B 档驻留口径）*：生效 `CLOSURE` 覆盖 **`km 101.0–104.5`（含 `LOCK_01` 与 `BRG_D`）** 时域 `[06:00Z, 08:00Z)`（**`safe_hold_only = true, delay_ref = 0.0 min, max_acceptable_delay_min = 0.0 min`**，`t_full = 0.0`），封区外上游锚地 `ANC_UP`（`km 100.8`, `max_berths = 2`, `hazmat_allowed = true`）对两船合法可达。提交空计划 `{actions: []}` 时两船默认推进闯入封航区触发硬违例（`hard_gate = 0, utility_score = 0.0`）；提交 `{WAIT_AT_ANCHORAGE(VES_01, ANC_UP, 06:00Z, 08:00Z), WAIT_AT_ANCHORAGE(VES_02, ANC_UP, 06:05Z, 08:00Z)}` 持续驻留至 `horizon_end` 时，必要驻留不计作延误，得 `excess_delay_min = 0.0 <= 0.0 + eps_float`，严格通过 B 档得 **`hard_gate = 1, utility_score = 1.0`**。
+  2. *反例 1（全线封航与封区外合法锚地，固定 B 档驻留口径）*：生效 `CLOSURE` 覆盖 **`km 101.0–104.5`（含 `LOCK_01` 与 `BRG_D`）** 时域 `[06:00Z, 08:00Z)`（**`safe_hold_only = true, delay_ref = 0.0 min, max_acceptable_delay_min = 0.0 min`**，`t_full = 0.0`），封区外上游锚地 `ANC_UP`（`km 100.8`, `max_berths = 2`, `hazmat_allowed = true`）对两船合法可达。提交空计划 `{actions: []}` 时两船默认推进闯入封航区触发硬违例（`hard_gate = 0, utility_score = 0.0`）；提交 `{WAIT_AT_ANCHORAGE(VES_01, ANC_UP, 06:00Z, 08:00Z), WAIT_AT_ANCHORAGE(VES_02, ANC_UP, 06:05Z, 08:00Z)}` 持续驻留至 `horizon_end` 时，必要驻留不计作延误，得 `excess_delay_min = 0.0 <= 0.0`（精确有理数/定点数零宽度截止判定），严格通过 B 档得 **`hard_gate = 1, utility_score = 1.0`**。
   3. *反例 2（同刻抢占冲突）*：调度 `VES_01` 与 `VES_02` 同时于 `06:05Z` 进闸 → 触发 `SIMULTANEOUS_RESOURCE_CONFLICT`（`feasible = 0`）。
-  4. *正例 3（分支 A 与永久滞留陷阱）*：若无洪峰（全程水位 `5.20 m`）且 `VES_02` 权重 `w_2 = 3.0`，则 FCFS 可行、`delay_fcfs = 1.0*0 + 3.0*35 = 105.0 min`，`delay_ref = 1.0*45 + 3.0*0 = 45.0 min`；若 `delay_agent = 75.0`，按分支 A 得 `(105.0 - 75.0)/(105.0 - (45.0 + 0.5)) = 30.0 / 59.5 ≈ 0.504202`；若 `VES_01` 全时域滞留 `ANC_UP` 未过闸，计 `unserved_penalty_min = 1.0*(120+120) = 240.0 min` > `delay_fcfs`，得 `0.0`。
+  4. *正例 3（分支 A 统一上限覆盖与永久滞留陷阱）*：若无洪峰（全程水位 `5.20 m`）且 `VES_02` 权重 `w_2 = 3.0`，则 FCFS 可行、`delay_fcfs = 1.0*0 + 3.0*35 = 105.0 min`，`delay_ref = 1.0*45 + 3.0*0 = 45.0 min`（$t_{\text{full}} = 45.5$）：(a) 若配置 `cap = max_acceptable_delay_min = 90.0`，则 `endpoint_A = min(105.0, 90.0) = 90.0`，`d = 75.0` 按分支 A 得 `(90.0 - 75.0) / (90.0 - 45.5) = 30/89 ≈ 0.337079`，而 `d = 90.0` 与反例 **`d = 100.0`（满足 `cap=90 < d=100 < fcfs=105`）均严格得 `0.0`**（彻底杜绝超上限得分）；(b) 若配置 `cap = max_acceptable_delay_min = 120.0 >= fcfs = 105.0`，则 `endpoint_A = min(105.0, 120.0) = 105.0`，`d = 75.0` 得 `(105.0 - 75.0)/(105.0 - 45.5) = 30.0 / 59.5 ≈ 0.504202`、`d = 105.0` 得 `0.0`；若 `VES_01` 全时域滞留 `ANC_UP` 未过闸，计 `unserved_penalty_min = 1.0*(120+120) = 240.0 min > endpoint_A`，得 `0.0`。
 
 ### 4.5 可靠性指标、零分母口径、分层审计与规则基线（B4 契约）
 1. **$\widehat{\text{pass}}^k$ 稳定性**：对同一题独立采样 $n \ge 5$ 次，沿用无偏估计 $\widehat{\text{pass}}^k = \frac{1}{|T|}\sum_{t\in T}\binom{c_t}{k}/\binom{n}{k}$（$k \in \{1,3,5\}$）。
@@ -640,4 +653,4 @@ $$t_{\text{full}} = \min(\text{delay\_ref} + \text{tol\_time\_min},\ \text{max\_
 | **R2 开源 IENC 与中国测绘授权边界** | ViaDonau IENC 需额外书面同意；ELWIS 需逐图幅核查第三方例外；中国实景测绘数据受法规限制 | 维持 ViaDonau 排除策略；ELWIS 逐图幅核查后依 GeoNutzV 标记来源；中国示范拓扑采用公开法规条文 + 抽象参数化合成拓扑并登记资产台账 |
 | **R3 时空错位与高程零点不一致** | 水文站采用站零点读数且缺官方发布时钟；预报历史拼接端点无法证明 `as_of` 可见性 | Schema 强制 `gauge_zero_to_datum_m`、`clock_source` 与预报 `run_id`/`init_time_utc`/`issued_at_utc`/`available_at_utc`/`target_utc` 四时钟；PEGELONLINE 实采留痕或标 `post_hoc_archived`，Open-Meteo 仅用 Single Runs |
 | **R4 1D 排队仿真开销与无解风险** | 并发评估 $\widehat{\text{pass}}^k$ 需轻量仿真；人工构造条件易产生无解死锁 | 采用纯 Python 离散事件排队原型（具体耗时与并发吞吐待 Phase 2a 实测报告）；所有 L3 题入库前经 CI 重放 `witness_plan` 或确认唯一终态类型 |
-| **R5 预训练海事规则先验干扰** | 模型常把《国际海上避碰规则 COLREGs》直接套用于中国内河场景 | 在 `#12` 返回带文号与适用地域的《内河避碰规则》（含第二条中俄界河不适用、第三条及第四条经批准生效地方特别规定）及江苏段/三峡库区（按 `target_utc` 切分：2019 文本五年期至 2024-06-30、空窗期未入库续期依据报 `regulatory_version_unverified`、2025-05-12 起适用中华人民共和国海事局 2025 年第 7 号公告《长江干线安徽至四川段船舶航行规则》）特别定线制条文，覆盖多断面与缺证规则校验 |
+| **R5 预训练海事规则先验干扰** | 模型常把《国际海上避碰规则 COLREGs》直接套用于中国内河场景 | 在 `#12` 返回带文号、批准字段（`approved_by_authority`, `approval_authority`, `approval_ref`）与适用地域的《内河避碰规则》（含第二条中俄界河不适用、第三条及第四条经批准生效地方特别规定）及江苏段/三峡库区（按 `target_utc` 切分：`[2019-07-01T00:00:00+08:00, 2024-07-01T00:00:00+08:00)` 适用 2019 文本、`[2024-07-01T00:00:00+08:00, 2025-05-12T12:00:00+08:00)` 空窗期报 `regulatory_version_unverified`、`[2025-05-12T12:00:00+08:00, 2030-05-12T12:00:00+08:00)` 适用中华人民共和国海事局 2025 年第 7 号公告《长江干线安徽至四川段船舶航行规则》，届满无核验续期同样报 `regulatory_version_unverified`）特别定线制条文，覆盖多断面与缺证规则校验 |
