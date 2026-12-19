@@ -157,3 +157,14 @@ def witness():
     return [action("VES_01", "WAIT_AT_ANCHORAGE", "ANC_UP", ts(6), ts(6, 45)),
             action("VES_01", "TRANSIT_LOCK", "LOCK_01", ts(6, 45), ts(7, 15)),
             action("VES_02", "TRANSIT_LOCK", "LOCK_01", ts(6, 5), ts(6, 35))]
+
+
+def navigation_context():
+    """Published planning inputs for the synthetic two-vessel lock scenario."""
+    return {"horizon_min": 120, "vessels": [
+        {"vessel_id": "VES_01", "arrival_utc": ts(6), "lock_id": "LOCK_01", "holding_anchorage_id": "ANC_UP",
+         "path": [{"reach_id": REACH, "from_km": 100.8, "to_km": 101}]},
+        {"vessel_id": "VES_02", "arrival_utc": ts(6, 5), "lock_id": "LOCK_01", "holding_anchorage_id": "ANC_UP",
+         "path": [{"reach_id": REACH, "from_km": 100.8, "to_km": 105}],
+         "bridge": {"bridge_id": "BRG_D", "reach_id": REACH, "travel_min": 10}},
+    ]}

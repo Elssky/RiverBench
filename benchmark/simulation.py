@@ -6,9 +6,10 @@ from datetime import timedelta
 from fractions import Fraction
 
 from .contracts import ContractError, minutes, require, stamp, utc, validate_actions
-from .snapshot import forecast_hits, forecast_key, target_bounds
+from .snapshot import forecast_covers, forecast_hits, forecast_key, target_bounds, water_level_in_datum
 
 TOL = Fraction(1, 1_000_000)
+ACTION_TIME_TOL = Fraction(1, 60)
 HAZMAT = {"flammable", "toxic", "explosive"}
 
 
@@ -69,8 +70,22 @@ class QueueSimulation:
         hydro = query.hydro_rows()
         self.available_runs = sorted({row["run_id"] for row in hydro if "run_id" in row})
         end = wall_time(self.origin, self.horizon)
-        self.run_id = self.snapshot.forecast_run(hydro, self.origin, end, forecast_run_id)
-        self.forecast = [row for row in hydro if self.run_id is not None and row.get("run_id") == self.run_id]
+        required_reaches = set()
+        for route in self.snapshot.routes.values():
+            for path in (route["legs"], *route["branches"].values()):
+                query.work.add(len(path))
+                for leg in path:
+                    reach = self.facilities["reach"].get(leg["reach_id"], {})
+                    if leg["kind"] in {"lock", "bridge"} or reach.get("min_reach_ukc_m") is not None:
+                        required_reaches.add(leg["reach_id"])
+        self.run_id = self.snapshot.forecast_run(hydro, self.origin, end, forecast_run_id,
+                                                reach_ids=required_reaches)
+        by_reach = defaultdict(list)
+        for row in hydro:
+            if self.run_id is not None and row.get("run_id") == self.run_id:
+                by_reach[row["reach_id"]].append(row)
+        self.forecast = [row for records in by_reach.values() if forecast_covers(records, self.origin, end)
+                         for row in records]
         self._hydro_cache = {}
         self._legal_cache = {}
 
@@ -94,7 +109,7 @@ class QueueSimulation:
                 if row is None and target == self.origin:
                     row, age = self.query.hydro_at(reach_id, target)
             else:
-                row, age = self.query.hydro_at(reach_id, target)
+                row, age = self.query.hydro_at(reach_id, target) if target == self.origin else (None, None)
             self._hydro_cache[cache_key] = {**row, "data_quality_status": "stale"} if row and age is not None and age > 1800 else row or {}
         return self._hydro_cache[cache_key]
 
@@ -263,13 +278,12 @@ class QueueSimulation:
             self._restrictions(reach, leg, route, profile, target, speed, position=position)
             constraints = kind in {"lock", "bridge"} or reach.get("min_reach_ukc_m") is not None
             hydro = self._hydro(leg["reach_id"], target) if constraints else {}
-            water = hydro.get("water_level_datum_m")
+            water = water_level_in_datum(hydro)
             if constraints and (water is None or hydro.get("datum_name") != self.datum
                                 or hydro.get("data_quality_status") != "good"):
                 self.result.violations.add("PHYSICAL_EVIDENCE_MISSING")
                 good = False
                 continue
-            water = rational(water) if constraints else None
             if reach.get("min_reach_ukc_m") is not None:
                 squat = route.get("dynamic_squat_allowance_m", reach.get("dynamic_squat_allowance_m"))
                 if squat is None or reach.get("maintained_depth_m") is None or reach.get("reference_zero_level_datum_m") is None:
@@ -416,6 +430,8 @@ class QueueSimulation:
                                                                   profile, now, action_end)
                     now = action_end
                     action_index += 1
+                    if now == self.horizon:
+                        break
                     continue
                 elif action_type == "REROUTE_BRANCH":
                     branch = route["branches"].get(action.get("target_branch_id"))
@@ -461,8 +477,11 @@ class QueueSimulation:
             if duration > 0 and now == self.horizon:
                 break
             if speed is not None or explicit_reroute:
-                if wall_time(self.origin, action_end) != wall_time(self.origin, end):
+                if abs(action_end - end) > ACTION_TIME_TOL:
                     self.result.violations.add("ACTION_TIME_OR_ROUTE_VIOLATION")
+                else:
+                    # Snap accepted movements to the submitted clock for chained actions.
+                    end = action_end
                 if initial_speed and "duration_min" in leg:
                     wait += max(Fraction(0), duration - rational(leg["duration_min"]))
             if not self._movement(vid, leg, route, profile, now, end, velocity):
@@ -535,7 +554,16 @@ class QueueSimulation:
                         if capacity == 1 and any(j != i and intervals[j].start == time for j in active):
                             self.result.violations.add("SIMULTANEOUS_RESOURCE_CONFLICT")
                     if kind == "reach" and len({intervals[j].direction for j in active}) > 1:
-                        self.result.violations.add("REACH_DIRECTION_CONFLICT")
+                        target = wall_time(self.origin, time)
+                        notices = self.query.active_notices(target, reach_ids=[facility_id])
+                        self.query.work.add(len(notices) * len(self.snapshot.grants))
+                        one_way = any(row["measure_type"] == "one_way" and not row["applies_to_vessel_classes"]
+                                      and row["spatial_scope"].get("km_start", facility["km_start"]) <= facility["km_start"]
+                                      and row["spatial_scope"].get("km_end", facility["km_end"]) >= facility["km_end"]
+                                      and self.snapshot.authority_scope_valid(row, facility_id) for row in notices)
+                        # Spatially narrower notices are checked at each vessel's actual position.
+                        if facility.get("one_way") or facility.get("alternating_direction") or one_way:
+                            self.result.violations.add("REACH_DIRECTION_CONFLICT")
 
     def run(self, actions, goals=None, safe_hold_only=False):
         actions_by_vessel = defaultdict(list)

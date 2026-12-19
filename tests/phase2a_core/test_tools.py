@@ -12,8 +12,20 @@ from fixtures import (CORRIDOR, REACH, VESSEL, card, event, forecast, golden,
                       hydro, notice, point, profile, regulation, scene, ts, win, witness)
 
 
-def session(data, task=None, run_id="run_sample"):
+def raw_session(data, task=None, run_id="run_sample"):
     return SandboxSession(MappingSource(data), data["scenario_id"], data["snapshot_version"], task or card(), run_id)
+
+
+class ToolAssertions(SandboxSession):
+    """Flatten fields for the original replay assertions while retaining the real payload."""
+
+    def call(self, tool, arguments):
+        result = super().call(tool, arguments)
+        return {**result.get("visible_outputs", {}), **result}
+
+
+def session(data, task=None, run_id="run_sample"):
+    return ToolAssertions(MappingSource(data), data["scenario_id"], data["snapshot_version"], task or card(), run_id)
 
 
 def queue(observed=None, available=None, **extra):
@@ -252,7 +264,8 @@ class SandboxProtocol(unittest.TestCase):
             self.assertEqual(sess.call("#1", {"vessel_id": VESSEL})["status"], "ok")
         receipt = sess.call("#14", args)
         self.assertEqual(receipt["budget_remaining"]["tool_call_budget"], 0)
-        self.assertEqual(sess.call("#14", args), {**receipt, "idempotent_replay": True})
+        self.assertEqual(sess.call("#14", args), {**receipt, "idempotent_replay": True,
+                                                 "visible_outputs": {**receipt["visible_outputs"], "idempotent_replay": True}})
         self.assertEqual(sess.call("#14", {**args, "idempotency_key": "other"})["error_code"], "SUBMISSION_CONFLICT")
         self.assertEqual(sess.call("#13", {})["error_code"], "SESSION_LOCKED")
         separate = session(data, run_id="separate")

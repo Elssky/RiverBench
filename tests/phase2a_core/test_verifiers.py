@@ -14,7 +14,7 @@ from benchmark.snapshot import MappingSource, VisibleSnapshot
 from benchmark.splits import check_splits
 from benchmark.verifier import (PointerError, resolve_pointer, tolerance_pass, utility,
                                 verify_l1, verify_l2, verify_l3)
-from fixtures import (CORRIDOR, REACH, VESSEL, action, card, golden, hydro, notice, point,
+from fixtures import (CORRIDOR, REACH, VESSEL, action, card, golden, hydro, navigation_context, notice, point,
                       regulation, scene, ts, win, witness)
 from test_tools import queue, session
 
@@ -241,7 +241,7 @@ class L3Utility(unittest.TestCase):
             self.assertEqual(sum(checks.values()), 1)
             tier_expected = next(tier for tier in checks if checks[tier])
             endpoint = anchor if tier_expected == "A" else cap
-            values = {F(i, 4) for i in range(int(cap * 4) + 5)}
+            values = {F(i, 10) for i in range(int(cap * 10) + 11)}
             for t in (full, endpoint, cap):
                 values.update((max(F(0), t - tiny), t, t + tiny))
             prior = F(1)
@@ -260,7 +260,7 @@ class L3Utility(unittest.TestCase):
                     self.assertEqual(score, F(delay <= cap))
                 combos += 1
                 prior = score
-        self.assertGreater(combos, 10_000)
+        self.assertEqual(combos, 34_466)
         self.assertEqual(above_cap_positive, 0)
 
     def test_exact_published_examples_and_ci_policy(self):
@@ -426,8 +426,8 @@ class SplitAndPipeline(unittest.TestCase):
                          assertion("#1", "/declared_dest_node", "LOCK_01", entity=VESSEL)])])]}
         l3_data, l3_author = golden()
         l3_author.update(human_pass=True, audit_stratum="L3_feasible")
-        l3_card = {**card("L3", as_of=ts(6)), "task_id": "RB_T_0003"}
-        cases.append({"snapshot": l3_data, "public_task_card": l3_card, "baseline_selectors": {"horizon_min": 120}})
+        l3_card = {**card("L3", as_of=ts(6)), "task_id": "RB_T_0003", "navigation_context": navigation_context()}
+        cases.append({"snapshot": l3_data, "public_task_card": l3_card})
         authors = {"RB_T_0001": l1_author, "RB_T_0002": l2_author, "RB_T_0003": l3_author}
         report = evaluate_slice(cases, authors)
         self.assertEqual([row["passed"] for row in report["results"]], [True, True, True], report["results"])

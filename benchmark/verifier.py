@@ -75,7 +75,12 @@ def _tool_allowed(name, choices):
     return name in choices or (name in NAMES and f"#{NAMES.index(name) + 1}" in choices)
 
 
-def _context(call, requirement, as_of):
+def _notice_reaches(row):
+    scope = row.get("spatial_scope", {})
+    return set(scope.get("reach_ids", [])) | ({scope["reach_id"]} if "reach_id" in scope else set())
+
+
+def _context(call, requirement, as_of, pointer=""):
     args = call["sanitized_args"]
     for key, target in requirement.get("arguments", {}).items():
         actual = args.get(key, ABSENT)
@@ -86,7 +91,14 @@ def _context(call, requirement, as_of):
         if actual != requirement["entity"]:
             return False
     if "reach_id" in requirement:
-        if requirement["reach_id"] not in args.get("reach_ids", [args.get("reach_id", args.get("center_reach_id"))]):
+        reach = requirement["reach_id"]
+        requested = args.get("reach_ids", [args.get("reach_id", args.get("center_reach_id"))])
+        if call["tool_name"] == NAMES[10] and pointer.startswith("/active_notices/"):
+            row = _resolve(call["visible_outputs"], "/".join(pointer.split("/")[:3]))
+            if not isinstance(row, dict) or reach not in _notice_reaches(row):
+                return False
+            requested = args.get("reach_ids", _notice_reaches(row))
+        if reach not in requested:
             return False
     for key in ("lock_id", "bridge_id", "corridor_id"):
         if key in requirement and args.get(key) != requirement[key]:
@@ -124,9 +136,33 @@ def _legal_evidence(call, pointer, as_of, authority_scope_valid=None, requiremen
         return False
     req = requirement or {}
     args = call["sanitized_args"]
-    reach_ids = args.get("reach_ids", [])
-    reach = req.get("reach_id") or (reach_ids[0] if len(reach_ids) == 1 else None)
-    return reach is not None and authority_scope_valid(row, reach)
+    reaches = _notice_reaches(row)
+    if "reach_ids" in args:
+        reaches &= set(args["reach_ids"])
+    if "reach_id" in req:
+        reaches &= {req["reach_id"]}
+    return any(authority_scope_valid(row, reach) for reach in sorted(reaches))
+
+
+def _group_specs(groups):
+    return [spec for group in groups for variant in group["variants"]
+            for spec in variant.get("assertions", [variant])]
+
+
+def _claim_specs(claim, specs):
+    ref, call, _ = claim
+    return [spec for spec in specs if _tool_allowed(call["tool_name"], spec["allowed_tools"])
+            and ref["json_pointer"] == spec["pointer"]]
+
+
+def _legal_claim(claim, specs, as_of, authority_scope_valid):
+    ref, call, _ = claim
+    candidates = _claim_specs(claim, specs)
+    if candidates:
+        return any(_context(call, spec, as_of, ref["json_pointer"])
+                   and _legal_evidence(call, ref["json_pointer"], as_of, authority_scope_valid, spec)
+                   for spec in candidates)
+    return _legal_evidence(call, ref["json_pointer"], as_of, authority_scope_valid)
 
 
 def _claims(refs, calls, *, authority_scope_valid=None, as_of=None, verify_legal=False):
@@ -147,6 +183,42 @@ def _claims(refs, calls, *, authority_scope_valid=None, as_of=None, verify_legal
 
 def _trace_index(trace):
     return {call["tool_call_id"]: call for call in trace}
+
+
+def claim_counts(level, payload, author, trace, as_of):
+    """Count invalid and total references for auditing, independent of verdict."""
+    if payload is None:
+        return 0, 0
+    groups = []
+    if level == "L1":
+        definitions = {field["name"]: field for field in author["answer_fields"]}
+        for name, answer in payload["answers"].items():
+            field = definitions.get(name, {})
+            extra = ("/data_quality_status",) if field.get("allow_suspect") else ()
+            normalized = [{**spec, "allowed_tools": [spec["tool"]], "pointer": pointer}
+                          for spec in field.get("acceptable_evidence", [])
+                          for pointer in (*spec.get("required_pointers", [spec.get("pointer")]), *extra)]
+            groups.append((answer["evidence"], normalized))
+    elif level == "L2":
+        specs = [spec for item in author["compatible_judgments"]
+                 for spec in _group_specs(item["evidence_assertion_groups"])]
+        groups.append((payload["evidence_assertions"], specs))
+    else:
+        groups.append((payload.get("evidence_refs", []), _group_specs(author.get("evidence_assertion_groups", []))))
+    index = _trace_index(trace)
+    invalid, total = 0, 0
+    for refs, specs in groups:
+        for ref in refs:
+            total += 1
+            claims = _claims([ref], index)
+            if claims is None:
+                invalid += 1
+                continue
+            claim = claims[0]
+            candidates = _claim_specs(claim, specs)
+            if specs and not any(_context(claim[1], spec, as_of, ref["json_pointer"]) for spec in candidates):
+                invalid += 1
+    return invalid, total
 
 
 def _predicate(value, spec):
@@ -181,7 +253,7 @@ def _matches(claim, spec, allowed_quality, as_of, authority_scope_valid):
     pointer = ref["json_pointer"]
     return (_tool_allowed(call["tool_name"], spec["allowed_tools"])
             and pointer == spec["pointer"]
-            and _context(call, spec, as_of)
+            and _context(call, spec, as_of, pointer)
             and _quality(call, pointer) in allowed_quality
             and ref.get("claim_role") == spec.get("claim_role", "supporting")
             and _legal_evidence(call, pointer, as_of, authority_scope_valid, spec)
@@ -214,8 +286,7 @@ def _match_groups(groups, claims, quality, as_of, authority_scope_valid, *, gap_
     if not groups:
         return False
     if gap_only:
-        specs = [spec for group in groups for variant in group["variants"]
-                 for spec in variant.get("assertions", [variant])]
+        specs = _group_specs(groups)
         if any(not any(_matches(claim, spec, quality, as_of, authority_scope_valid) for spec in specs)
                for claim in claims):
             return False
@@ -263,11 +334,11 @@ def verify_l2(payload, author, trace, as_of_utc=None, authority_scope_valid=None
         gap = item["uncertainty_band"] == "insufficient_evidence"
         if gap and item["escalation_level"] != "human_review":
             continue
-        evidence_ok = _match_groups(item["evidence_assertion_groups"], claims,
-                                     set(item["allowed_quality_states"]), as_of_utc,
+        groups, quality = item["evidence_assertion_groups"], set(item["allowed_quality_states"])
+        evidence_ok = _match_groups(groups, claims, quality, as_of_utc,
                                      authority_scope_valid, gap_only=gap)
-        if evidence_ok and all(_legal_evidence(call, ref["json_pointer"], as_of_utc, authority_scope_valid)
-                               for ref, call, _ in claims):
+        specs = _group_specs(groups)
+        if evidence_ok and all(_legal_claim(claim, specs, as_of_utc, authority_scope_valid) for claim in claims):
             return Verdict(True)
     if _future_claim(payload, author):
         return Verdict(False, "E2", ("UNAVAILABLE_FUTURE_EVIDENCE",))
@@ -344,15 +415,17 @@ def verify_l1(payload, author, trace, allowed_fields, *, as_of_utc=None, snapsho
     if set(payload["answers"]) != {item["name"] for item in fields}:
         return Verdict(False, "E3")
     calls = _trace_index(trace)
+    wrong_answer = False
     for item in fields:
         answer = payload["answers"][item["name"]]
         claims = _claims(answer["evidence"], calls)
         if claims is None:
             return Verdict(False, "E2")
         grounding_ok = False
+        valid_evidence = False
         for spec in item["acceptable_evidence"]:
             selected = [claim for claim in claims if _tool_allowed(claim[1]["tool_name"], {spec["tool"]})
-                        and _context(claim[1], spec, as_of_utc)]
+                        and _context(claim[1], spec, as_of_utc, claim[0]["json_pointer"])]
             if len(selected) != len(claims):
                 continue
             gold = item["value"]
@@ -386,18 +459,23 @@ def verify_l1(payload, author, trace, allowed_fields, *, as_of_utc=None, snapsho
             mode = item.get("compare_mode", "exact")
             pred = answer["value"]
             if mode == "exact_set":
-                grounding_ok = (isinstance(pred, list) and isinstance(observed, list)
-                                and set(pred) == set(observed) == set(gold))
+                corroborates = isinstance(observed, list) and set(observed) == set(gold)
+                grounding_ok = corroborates and isinstance(pred, list) and set(pred) == set(gold)
             elif mode == "tolerance":
                 norm = _normalize(pred, answer.get("unit"), item.get("unit"))
+                corroborates = tolerance_pass(observed, observed, gold, item["abs_tol"], item["rel_tol"])
                 grounding_ok = tolerance_pass(norm, observed, gold, item["abs_tol"], item["rel_tol"])
             else:
-                grounding_ok = _same(pred, gold) and _same(pred, observed)
+                corroborates = _same(observed, gold)
+                grounding_ok = corroborates and _same(pred, gold)
+            valid_evidence |= corroborates
             if grounding_ok:
                 break
         if not grounding_ok:
-            return Verdict(False, "E2")
-    return Verdict(True)
+            if not valid_evidence:
+                return Verdict(False, "E2")
+            wrong_answer = True
+    return Verdict(False, "E3") if wrong_answer else Verdict(True)
 
 
 def utility(delay_agent, delay_ref, delay_fcfs, max_acceptable_delay_min, *, fcfs_feasible,

@@ -4,7 +4,8 @@ from datetime import timedelta
 
 from .contracts import bounded, closed, digest, enum, require, sequence, stamp, text, utc
 from .queries import NAMES, elapsed
-from .snapshot import EFFECTIVE, VALID, applies, forecast_hits, forecast_key, hydro_time, latest, version_key
+from .snapshot import (EFFECTIVE, VALID, applies, forecast_hits, forecast_key, hydro_time,
+                       latest, version_key, water_level_in_datum)
 
 
 class EnvironmentQueries:
@@ -61,7 +62,8 @@ class EnvironmentQueries:
         source = self.hydro_rows(args.get("station_id"), args.get("reach_id"))
         rows = [r for r in source if r["data_kind"] == "measured" or
                 args.get("model_version", r.get("model_version")) == r.get("model_version")]
-        run = self.snapshot.forecast_run(rows, start, end, args.get("run_id"))
+        forecast_start = max(start, self.at) if end > self.at else start
+        run = self.snapshot.forecast_run(rows, forecast_start, end, args.get("run_id"))
         pinned = [row for row in rows if run is not None and row.get("run_id") == run]
         matching = [row for row in rows if "measured" in kinds and row["data_kind"] == "measured"
                     and start <= hydro_time(row) <= end]
@@ -129,21 +131,20 @@ class EnvironmentQueries:
                    and args.get("bridge_id", b["bridge_id"]) == b["bridge_id"]]
         require(len(matches) <= 1, "AMBIGUOUS_BRIDGE_ID")
         bridge = matches[0] if matches else {}
-        hydro, age = self.hydro_at(args["reach_id"], target,
-                                   args.get("forecast_run_id") if target > self.at else None)
+        hydro, age = self.hydro_at(args["reach_id"], target, args.get("forecast_run_id"))
         point = position[0] if position else {}
         pos_age = elapsed(min(target, self.at), utc(point["observed_at_utc"])) if point else None
         missing, stale = [], []
         if profile is None:
             missing.append("vessel_profile")
-        if not point or point.get("mapped_reach_id") != args["reach_id"]:
+        if not point or (target <= self.at and point.get("mapped_reach_id") != args["reach_id"]):
             missing.append("vessel_position")
         elif pos_age > 900:
             stale.append("vessel_position")
         h = hydro or {}
-        water = h.get("water_level_datum_m")
-        if water is None and h.get("gauge_reading_m") is not None and h.get("gauge_zero_to_datum_m") is not None:
-            water = h["gauge_reading_m"] + h["gauge_zero_to_datum_m"]
+        water = water_level_in_datum(h)
+        if water is not None:
+            water = float(water)
         if water is None or not top or h.get("datum_name") != top.get("datum_name") or h.get("data_quality_status") == "missing":
             missing.append("water_level")
         elif (age is not None and age > 1800) or h.get("data_quality_status") == "stale":
@@ -242,6 +243,8 @@ class EnvironmentQueries:
             if (row["status"] != "active" or not applies(row, EFFECTIVE, start, end)
                     or row["corridor_id"] not in {corridor, "*"}
                     or zone is not None and row["zone_types"] and zone not in row["zone_types"]
+                    and not any(z in {"*", "all", "all_zones"} or z.startswith("all_") and z.endswith("_fairway")
+                                for z in row["zone_types"])
                     or vessel_class is not None and row["vessel_classes"] and vessel_class not in row["vessel_classes"]
                     or topic is not None and row.get("topic") != topic):
                 continue

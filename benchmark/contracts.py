@@ -60,7 +60,9 @@ def require(condition, code="INVALID_ARGUMENT"):
 def utc(value):
     require(isinstance(value, str) and UTC_PATTERN.fullmatch(value))
     try:
-        return datetime.fromisoformat(value[:-1] + "+00:00")
+        whole, separator, fraction = value[:-1].partition(".")
+        normalized = whole + (separator + fraction.ljust(6, "0") if separator else "")
+        return datetime.fromisoformat(normalized + "+00:00")
     except ValueError:
         raise ContractError() from None
 

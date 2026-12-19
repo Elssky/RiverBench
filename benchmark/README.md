@@ -3,7 +3,7 @@
 使用 Python 3.10 或更高版本，从仓库根目录运行。核心只使用标准库。
 
 - 离线评估运行 `python -m benchmark.runner public_slice.json author_records.json`。公开切片为数组，每项含 `snapshot`、`public_task_card` 与可选的 `baseline_selectors`。作者记录按公开题号索引，由离线评估进程单独读取。审计表按层级、预演模式、标签和边界层汇总。有人工复判覆盖各层时，按实际题集分布计算加权误判率。
-- MCP 运行 `python -m benchmark.runner public_case.json --mcp`，每进程承载一个会话。部署时由运行器限制 Agent 容器的挂载，只向 MCP 进程提供通过发布审核的公开快照。调用方可用 `SandboxSession.call(tool, arguments)`，离线评分器使用 `audit()` 中的工具输出解析证据指针。工具信封的 `status` 表示调用状态，`version_status` 表示记录状态。证据文档保留记录的 `status` 字段。
+- MCP 运行 `python -m benchmark.runner public_case.json --mcp`，每进程承载一个会话。部署时由运行器限制 Agent 容器的挂载，只向 MCP 进程提供通过发布审核的公开快照。调用方可用 `SandboxSession.call(tool, arguments)`。证据指针以响应的 `visible_outputs` 为根。MCP 的 `structuredContent` 和离线轨迹的 `visible_outputs` 是同一结构，记录状态以 `/status` 引用。调用状态位于外层信封。
 - 可用 `--baseline no_tools` 和 `--baseline public_card_only` 重放弃权对照。规则基线在 L1 按公开字段映射取数，L2 根据固定规则和可见证据裁决，L3 根据公开航路、到达时刻和净空证据选择闸次顺序。
 
 ## 数据适配
@@ -14,6 +14,10 @@
 - `station_grids[]` 按站点提供 `station_id`、`reach_id`、`start_utc`、`end_utc`、`step_s` 与 `available_at_utc`，供缺测核算。
 - `authority_grants[]` 提供已核验的机构、依据、措施、航段与 `available_at_utc`。三峡版本依据可见且已批准的条目与其半开生效区间解析。自定义三峡走廊 ID 在 `verified_rule_corridors` 登记。
 - `motion_routes[]` 按场景固定船集提供 `available_at_utc`、`arrival_utc`、方向、初速和初始待泊点。每段 `legs[]` 标明 `kind`（`reach`、`lock`、`bridge` 或 `node`）、航段、首末里程及适用的设施、航行时长和合法前置待泊点。`branches` 可按分支 ID 提供同形航路。任务截止时刻和优先权重由离线 `fleet` 提供。
+
+L3 基线的公开题卡可提供 `navigation_context`。它含 `horizon_min` 与 `vessels[]`，后者列出船舶标识、公开计划到达时间、船闸、待泊锚地、计划航段与里程区间，以及可选的下游桥梁和预计航行时间。题卡内容须来自截断时刻可见的公开调度信息，并与评测对象一致。基线从 `#1` 获取船档、`#5` 获取设施与闸次周期、`#12` 获取经授权的通告、`#9` 查询预计到桥时刻的净空。每项查询都进入会话预算和轨迹。
+
+未来净空查询用截断时刻前最新可见船位核验数据是否新鲜，目标航段由请求指定。当查询时刻不晚于截断时刻，船位仍须匹配目标航段。仿真按航段核验预报覆盖。普通双向航段允许相向并发，航段可通过 `one_way` 或 `alternating_direction` 声明方向约束。
 
 ## 判分和测试
 

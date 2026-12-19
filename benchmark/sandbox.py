@@ -6,8 +6,9 @@ import json
 import re
 from threading import Lock
 
-from .contracts import (BUDGETS, MODES, ContractError, bounded, canonical, closed, digest,
-                        require, stamp, text, utc, validate_actions, validate_payload)
+from .contracts import (BUDGETS, MODES, VESSEL_PATTERN, ContractError, bounded, canonical,
+                        closed, digest, require, sequence, stamp, text, utc, validate_actions,
+                        validate_payload)
 from .environment import EnvironmentQueries
 from .queries import NAMES, Queries, WorkMeter
 from .snapshot import VisibleSnapshot, public_value
@@ -34,7 +35,34 @@ ERRORS = {
 }
 ABORTS = {"TOOL_CALL_BUDGET_EXHAUSTED", "RECORD_SCAN_BUDGET_EXHAUSTED", "SIMULATION_LIMIT_EXCEEDED"}
 CARD_FIELDS = ("task_id", "level", "mode", "corridor_id", "as_of_utc", "prompt", "allowed_tools",
-               "budgets", "output_schema_ref", "allowed_answer_fields")
+               "budgets", "output_schema_ref", "allowed_answer_fields", "navigation_context")
+
+
+def _validate_navigation_context(context):
+    closed(context, ("horizon_min", "vessels"))
+    bounded(context["horizon_min"], 1, 360)
+    sequence(context["vessels"], 1, 20)
+    seen = set()
+    for vessel in context["vessels"]:
+        closed(vessel, ("vessel_id", "arrival_utc", "lock_id", "holding_anchorage_id", "path"), ("bridge",))
+        for key in ("vessel_id", "lock_id", "holding_anchorage_id"):
+            text(vessel[key])
+        require(VESSEL_PATTERN.fullmatch(vessel["vessel_id"]) and vessel["vessel_id"] not in seen)
+        seen.add(vessel["vessel_id"])
+        utc(vessel["arrival_utc"])
+        sequence(vessel["path"], 1, 5)
+        for leg in vessel["path"]:
+            closed(leg, ("reach_id", "from_km", "to_km"))
+            text(leg["reach_id"])
+            bounded(leg["from_km"], 0, 1_000_000)
+            bounded(leg["to_km"], 0, 1_000_000)
+        if "bridge" in vessel:
+            bridge = vessel["bridge"]
+            closed(bridge, ("bridge_id", "reach_id", "travel_min"))
+            text(bridge["bridge_id"])
+            text(bridge["reach_id"])
+            bounded(bridge["travel_min"], 0, context["horizon_min"])
+            require(bridge["reach_id"] in {leg["reach_id"] for leg in vessel["path"]})
 
 
 def public_task_card(raw):
@@ -56,6 +84,9 @@ def public_task_card(raw):
         if name in card:
             text(card[name], 10_000 if name == "prompt" else 64)
     require(isinstance(card.get("task_id"), str) and re.fullmatch(r"RB_T_[0-9]{4,}", card["task_id"]))
+    if "navigation_context" in card:
+        require(level == "L3")
+        _validate_navigation_context(card["navigation_context"])
     return public_value(card)
 
 
@@ -134,16 +165,19 @@ class SandboxSession:
                     try:
                         closed(args, ("level", "payload"), ("idempotency_key",))
                         same = (args.get("idempotency_key") == self._key
-                                and self._submission_hash(args) == self._receipt["payload_sha256"])
+                                and self._submission_hash(args) == self._receipt["visible_outputs"]["payload_sha256"])
                     except (TypeError, ValueError, RecursionError, UnicodeError):
                         same = False
                     require(same, "SUBMISSION_CONFLICT")
-                    return deepcopy({**self._receipt, "idempotent_replay": True})
+                    replay = deepcopy(self._receipt)
+                    replay["visible_outputs"]["idempotent_replay"] = True
+                    return replay
                 require(f"#{index}" in self._card["allowed_tools"], "TOOL_DISABLED_BY_MODE")
                 require(self._budget["tool_call_budget"] > 0, "TOOL_CALL_BUDGET_EXHAUSTED")
                 reached_validation = True
                 if index == 14:
                     require(self._budget["validation_budget"] > 0, "VALIDATION_BUDGET_EXHAUSTED")
+                    public_value(args, scan_numeric_ids=True)
                     output = self._submit(args)
                 else:
                     public_value(args)
@@ -153,11 +187,7 @@ class SandboxSession:
                     logged_args = args
                 self._budget["tool_call_budget"] -= 1
                 self._budget["record_scan_budget"] -= work.used
-                public_output = dict(output)
-                if "status" in public_output:
-                    public_output["version_status"] = public_output.pop("status")
-                    public_output["visible_outputs"] = output
-                result = {**public_output, "status": "ok", "tool_call_id": call_id, "work_units": work.used,
+                result = {"visible_outputs": output, "status": "ok", "tool_call_id": call_id, "work_units": work.used,
                           "budget_remaining": dict(self._budget)}
                 if index == 14:
                     self._key = args.get("idempotency_key")
@@ -172,7 +202,7 @@ class SandboxSession:
                         self._budget["validation_budget"] -= 1
                     else:
                         code = "VALIDATION_BUDGET_EXHAUSTED"
-                if index in {8, 9} and code in {"RUN_NOT_VISIBLE_AT_AS_OF", "AMBIGUOUS_BRIDGE_ID"}:
+                if reached_validation and 1 <= index <= 12 and code not in ABORTS:
                     self._budget["tool_call_budget"] -= 1
                     self._budget["record_scan_budget"] -= work.used
                 result = {"status": "error", "error_code": code, "error_message": ERRORS[code],
@@ -220,6 +250,8 @@ def serve_stdio(session, input_stream, output_stream):
                     body = session.call(params.get("name"), params.get("arguments", {}))
                     result = {"content": [{"type": "text", "text": canonical(body).decode()}],
                               "isError": body["status"] == "error"}
+                    if not result["isError"]:
+                        result["structuredContent"] = body["visible_outputs"]
                 case _:
                     raise ContractError()
             response = {"jsonrpc": "2.0", "id": request_id, "result": result}

@@ -4,6 +4,7 @@ from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import date
+from fractions import Fraction
 import math
 import re
 from typing import Mapping, Protocol
@@ -20,7 +21,7 @@ FIELDS = {
     "nodes": "node_id reach_id river_km lat lon",
     "reaches": "reach_id km_start km_end maintained_depth_m reference_zero_level_datum_m "
                "min_reach_ukc_m dynamic_squat_allowance_m corridor_id zone_type max_occupancy "
-               "max_speed_kn min_speed_kn branch_id",
+               "max_speed_kn min_speed_kn branch_id one_way alternating_direction",
     "bridges": "bridge_id reach_id river_km deck_bottom_elev_m required_safety_margin_m "
                "navigable_span_width_m lateral_safety_margin_m",
     "locks": "lock_id reach_id river_km length_m width_m sill_elev_m min_sill_ukc_m cycle_duration_min "
@@ -58,9 +59,9 @@ AUXILIARY_FIELDS = {
 }
 SAFE_STRING = re.compile(
     r"gold[_ -]|witness[_ -]|is_benign_control|benign[_ -]control|"
-    r"delay_fcfs|delay_ref|utility_score|scoring_weight|shortcut_hint|"
+    r"delay_fcfs|delay_ref|utility_score|scoring_weight|shortcut_hint|raw_mmsi|author_eval_record|"
     r"(?:[A-Za-z]:[\\/]|\\\\|/(?:home|Users|tmp|var|mnt)/)|"
-    r"(?<!\d)[1-7]\d{8}(?!\d)|(?:ghp_|github_pat_|sk-)[A-Za-z0-9_-]+|"
+    r"(?<![A-Za-z0-9])[0-9]{9}(?![A-Za-z0-9])|(?:ghp_|github_pat_|sk-)[A-Za-z0-9_-]+|"
     r"BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY|\[(?:内部管制|保密通航管控)原文\]",
     re.IGNORECASE,
 )
@@ -75,20 +76,23 @@ def archive_publication_utc(day):
     return f"{date.fromisoformat(day).isoformat()}T15:59:59Z"
 
 
-def public_value(value):
+def public_value(value, *, scan_numeric_ids=False):
     """Reject marked private values and accept JSON values on projected fields."""
     if isinstance(value, str):
         require(not SAFE_STRING.search(value), "PUBLIC_DATA_REJECTED")
     elif isinstance(value, list):
         for item in value:
-            public_value(item)
+            public_value(item, scan_numeric_ids=scan_numeric_ids)
     elif isinstance(value, dict):
         for key, item in value.items():
+            require(key not in {"ground_truth", "truth", "private_gold", "subtype"}, "PUBLIC_DATA_REJECTED")
             public_value(key)
-            public_value(item)
+            public_value(item, scan_numeric_ids=scan_numeric_ids)
     else:
         require(value is None or type(value) in (bool, int) or
                 (type(value) is float and math.isfinite(value)), "PUBLIC_DATA_REJECTED")
+        if scan_numeric_ids and type(value) in (int, float):
+            require(not (100_000_000 <= value <= 999_999_999 and value == int(value)), "PUBLIC_DATA_REJECTED")
     return value
 
 
@@ -160,11 +164,35 @@ def hydro_time(row):
     return utc(row["observed_at_utc"])
 
 
+def water_level_in_datum(row):
+    level = row.get("water_level_datum_m")
+    if level is not None:
+        return Fraction(str(level))
+    gauge, offset = row.get("gauge_reading_m"), row.get("gauge_zero_to_datum_m")
+    if gauge is not None and offset is not None:
+        return Fraction(str(gauge)) + Fraction(str(offset))
+    return None
+
+
 def forecast_hits(row, start, end=None):
     target, until = target_bounds(row)
     if until is None:
         return target == start if end is None else start <= target <= end
     return interval(target, until, start, end)
+
+
+def forecast_covers(records, start, end):
+    if not any(forecast_hits(row, start, end) for row in records):
+        return False
+    targets = [target_bounds(row) for row in records]
+    segments = sorted((left, right) for left, right in targets if right is not None)
+    if not segments:
+        return min(t for t, _ in targets) <= start and max(t for t, _ in targets) >= end
+    reached = start
+    for left, right in segments:
+        if left <= reached < right:
+            reached = right
+    return reached >= end
 
 
 class SnapshotSource(Protocol):
@@ -365,7 +393,7 @@ class VisibleSnapshot:
                    and bool(grant.get("legal_basis")) and grant.get("reach_id") == reach_id
                    for grant in self.grants)
 
-    def forecast_run(self, rows, start, end=None, run_id=None, *, require_coverage=True):
+    def forecast_run(self, rows, start, end=None, run_id=None, *, require_coverage=True, reach_ids=()):
         candidates = [row for row in rows if row["data_kind"] == "issued_forecast"]
         if run_id is not None:
             require(any(row["run_id"] == run_id for row in candidates), "RUN_NOT_VISIBLE_AT_AS_OF")
@@ -378,16 +406,11 @@ class VisibleSnapshot:
             if not any(forecast_hits(row, start, end) for row in records):
                 continue
             if end is not None and require_coverage:
-                targets = [target_bounds(row) for row in records]
-                segments = sorted((left, right) for left, right in targets if right is not None)
-                if segments:
-                    reached = start
-                    for left, right in segments:
-                        if left <= reached < right:
-                            reached = right
-                    if reached < end:
-                        continue
-                elif min(t for t, _ in targets) > start or max(t for t, _ in targets) < end:
+                by_reach = defaultdict(list)
+                for row in records:
+                    by_reach[row["reach_id"]].append(row)
+                coverage = (by_reach[reach] for reach in sorted(reach_ids)) if reach_ids else (records,)
+                if not all(forecast_covers(part, start, end) for part in coverage):
                     continue
             eligible.append(max(records, key=forecast_key))
         return max(eligible, key=forecast_key)["run_id"] if eligible else None

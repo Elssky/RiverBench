@@ -32,7 +32,7 @@ def check_splits(scenarios):
     edges = []
     for (a, (ab, ae), atop, afam), (b, (bb, be), btop, bfam) in combinations(facts, 2):
         reasons = []
-        if atop and atop == btop:
+        if atop & btop:
             reasons.append("shared_topology")
         if ab < be and bb < ae:
             reasons.append("overlapping_utc_window")

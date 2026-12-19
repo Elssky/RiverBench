@@ -322,10 +322,14 @@ class Queries:
             for vessel_id in sorted(self.snapshot.tracks):
                 self.work.add(1)
                 points = self._last(vessel_id, target)
-                if (points and points[0].get("mapped_reach_id") == reach_id
-                        and points[0].get("river_km") is not None
-                        and elapsed(target, utc(points[0]["observed_at_utc"])) <= 900):
-                    positions[vessel_id] = points[0]["river_km"]
+                if not points or elapsed(target, utc(points[0]["observed_at_utc"])) > 900:
+                    continue
+                point = points[0]
+                mapped, km = point.get("mapped_reach_id"), point.get("river_km")
+                if mapped is None:
+                    mapped, km, _, _ = self._coordinate(top, point["lat"], point["lon"])
+                if mapped == reach_id and km is not None:
+                    positions[vessel_id] = km
             clipped = min(high, center + radius) - max(low, center - radius)
         nearby = [{"vessel_id": vid, "longitudinal_sep_km": km - center}
                   for vid, km in positions.items() if vid != reference and abs(km - center) <= radius]
