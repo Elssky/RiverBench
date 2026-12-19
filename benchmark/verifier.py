@@ -540,6 +540,8 @@ def verify_l3(payload, author, trace, snapshot):
     tier, score = utility(delay, author["delay_ref"], author["delay_fcfs"], author["max_acceptable_delay_min"],
                           fcfs_feasible=author["fcfs_feasible"], safe_hold_only=safe_hold,
                           strict_cutoff=author.get("strict_cutoff", False))
+    if delay > rational(author["max_acceptable_delay_min"]):
+        return Verdict(False, "E4", ("DELAY_CAP_EXCEEDED",), 1, 1, score, delay, tier)
     better = delay < rational(author["delay_ref"]) - TOL_TIME
     codes = ("SOLVER_AUDIT_FLAG",) if better and author.get("ref_kind") == "certified_milp_optimal" else ()
     return Verdict(True, codes=codes, hard_gate=1, feasible=1, utility_score=score, delay=delay, utility_tier=tier)

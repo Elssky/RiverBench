@@ -1,0 +1,3988 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>RiverBench · Phase 2a 判分抽检</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#182f38;background:#edf2ef;--ink:#182f38;--border:#c9d8d2;--muted:#435e5c;--accent:#075c50}
+*{box-sizing:border-box}body{margin:0}header{background:#123e3b;color:#fff;padding:2.3rem max(5vw,1.1rem)}
+header h1{font-size:clamp(1.5rem,4vw,2.45rem);line-height:1.2;margin:.2rem 0 .7rem}
+header p{max-width:58rem;margin:.35rem 0;color:#e2f3ed}
+main{max-width:1340px;margin:auto;padding:1.2rem max(3vw,.8rem) 3rem}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:.65rem;margin-bottom:1rem}
+.metric,article,.workspace,nav{background:#fff;border:1px solid var(--border);border-radius:.65rem}
+.metric{padding:.65rem .9rem}.metric b{display:block;font-size:1.2rem}
+.workspace{padding:.8rem;margin-bottom:1rem}
+.layout{display:grid;grid-template-columns:minmax(12rem,18%) minmax(0,1fr);gap:1rem;align-items:start}
+nav{padding:.6rem;position:sticky;top:.5rem}
+nav a{display:flex;justify-content:space-between;gap:.25rem;padding:.32rem .55rem;color:var(--accent);text-decoration:none;border-radius:.25rem}
+nav a:hover,nav a:focus-visible{background:#dff2e9;text-decoration:underline}
+article{padding:1rem;margin:0 0 .8rem;scroll-margin-top:.8rem}
+h2{font-size:1.15rem;margin:.1rem 0 .4rem}h3{font-size:1rem;margin:.5rem 0}
+p{margin:.4rem 0 .6rem}.muted{color:var(--muted)}
+details{padding:.35rem 0;border-top:1px solid var(--border)}summary{cursor:pointer;color:var(--accent);font-weight:600}
+pre{font:.84rem/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f5f3;padding:.65rem;border-radius:.4rem}
+label{display:inline-block;margin:.5rem .65rem .2rem 0}input,select,button,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #77968d;border-radius:.35rem;padding:.35rem .55rem}
+textarea{display:block;width:100%;min-height:3rem;margin-top:.25rem}
+button{background:var(--accent);color:white;cursor:pointer;padding:.4rem .8rem}
+input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #af6917;outline-offset:2px}
+table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4rem;text-align:left;border-bottom:1px solid var(--border)}
+@media(max-width:720px){.layout{grid-template-columns:1fr}nav{position:static;display:flex;flex-wrap:wrap;gap:.15rem}nav a{display:inline-block}th,td{padding:.2rem;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<header>
+<h1>RiverBench 判分抽检</h1>
+<p>逐题复算规则基线的提交，检查 Verifier 的通过结果及错因。参考解和反例可展开对照。</p>
+</header>
+<main>
+<section class="summary" aria-label="抽检统计" aria-live="polite">
+<div class="metric">已标注<b id="coverage"></b></div>
+<div class="metric">加权误判率<b id="rate"></b></div>
+<div class="metric">人工误判率闸门（≤ 10%）<b id="gate"></b></div>
+<div class="metric">数据切分闸门<b id="split"></b></div>
+</section>
+<section class="workspace">
+<label>评审标识 <input id="reviewer" autocomplete="off" maxlength="80"></label>
+<button type="button" id="export">导出审计 JSON</button>
+<p class="muted">每层权重按题库占比计算。各层至少完成一题后给出估计。导出保留逐题标注、覆盖和闸门结果，供独立双审汇总。</p>
+<details><summary>查看各层权重、覆盖和误判数</summary><table>
+<thead><tr><th>分层</th><th>权重</th><th>已复核 / 题数</th><th>误判数</th></tr></thead>
+<tbody id="strata"></tbody></table></details>
+</section>
+<div class="layout">
+<nav id="index" aria-label="题目索引"></nav>
+<section id="questions" aria-label="题目与基线轨迹"></section>
+</div>
+</main>
+<script id="payload" type="application/json">{
+  "id": "riverbench-phase2a-e2e-v1",
+  "split_passed": false,
+  "tasks": [
+    {
+      "card": {
+        "task_id": "RB_T_0001",
+        "level": "L1",
+        "mode": "standard",
+        "corridor_id": "CORR_RHEIN",
+        "as_of_utc": "2026-12-19T01:46:00Z",
+        "prompt": "核对 Bonn 站 01:00 UTC 观测点在切片中的 NHN 水位（米）。报告原始样本值并引用质量字段。该查询只核对未经验证的站测样本。",
+        "allowed_answer_fields": [
+          "water_level_datum_m"
+        ],
+        "allowed_tools": [
+          "#1",
+          "#2",
+          "#3",
+          "#4",
+          "#5",
+          "#6",
+          "#7",
+          "#8",
+          "#9",
+          "#10",
+          "#11",
+          "#12",
+          "#14"
+        ],
+        "budgets": {
+          "max_tool_calls": 10,
+          "max_record_scans": 2000,
+          "validation_budget": 5
+        },
+        "output_schema_ref": "L1Payload_v03"
+      },
+      "region": "Bonn",
+      "stratum": [
+        "L1",
+        "standard",
+        "state",
+        "suspect_tolerance"
+      ],
+      "baseline": {
+        "verdict": {
+          "passed": false,
+          "error_layer": "E2",
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "trace": [
+          {
+            "run_id": "RB_T_0001-rule_baseline",
+            "task_id": "RB_T_0001",
+            "mode": "standard",
+            "tool_name": "get_hydromet_series",
+            "tool_call_id": "call_0001",
+            "sanitized_args": {
+              "reach_id": "DE_BONN",
+              "window": {
+                "start_utc": "2026-12-19T01:00:00Z",
+                "end_utc": "2026-12-19T01:01:00Z"
+              },
+              "include_kinds": [
+                "measured"
+              ]
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 9,
+              "record_scan_budget": 1995,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:46:00Z",
+            "visible_outputs": {
+              "records": [
+                {
+                  "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+                  "reach_id": "DE_BONN",
+                  "data_kind": "measured",
+                  "observed_at_utc": "2026-12-19T01:00:00Z",
+                  "available_at_utc": "2026-12-19T01:13:55Z",
+                  "clock_source": "post_hoc_archived",
+                  "datum_name": "NHN",
+                  "gauge_zero_to_datum_m": 42.713,
+                  "water_level_datum_m": 45.333,
+                  "water_level_uncertainty_m": null,
+                  "flow_velocity_mps": null,
+                  "cross_current_mps": null,
+                  "visibility_m": null,
+                  "visibility_source": null,
+                  "wind_speed_mps": null,
+                  "data_quality_status": "suspect",
+                  "ts_utc": "2026-12-19T01:00:00Z"
+                }
+              ],
+              "forecast_run_meta": null,
+              "weather_alerts": [],
+              "extrema": {
+                "min_water_level_datum_m": 45.333,
+                "max_water_level_datum_m": 45.333,
+                "min_cross_current_mps": null,
+                "max_cross_current_mps": null,
+                "min_flow_velocity_mps": null,
+                "max_flow_velocity_mps": null,
+                "min_visibility_m": null,
+                "max_visibility_m": null,
+                "min_wind_speed_mps": null,
+                "max_wind_speed_mps": null
+              },
+              "missing_count": 0,
+              "staleness_s": 60.0,
+              "data_quality_status": "suspect",
+              "next_cursor": null,
+              "truncated_by_pagination": false,
+              "truncated_by_as_of": false
+            }
+          },
+          {
+            "run_id": "RB_T_0001-rule_baseline",
+            "task_id": "RB_T_0001",
+            "mode": "standard",
+            "tool_name": "submit_operational_decision",
+            "tool_call_id": "call_0002",
+            "sanitized_args": {},
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 8,
+              "record_scan_budget": 1995,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:46:00Z",
+            "visible_outputs": {
+              "submission_id": "facab5031c94f8f9b693828d270b75c8",
+              "payload_sha256": "41beae42ccaba9ec13f5835b905a4d5b1ef7d0e8965b47bffbd4521622d204f4",
+              "idempotent_replay": false
+            }
+          }
+        ],
+        "submission": {
+          "answers": {
+            "water_level_datum_m": {
+              "value": null,
+              "evidence": [
+                {
+                  "tool_call_id": "call_0001",
+                  "json_pointer": "/records/0/water_level_datum_m"
+                }
+              ],
+              "unit": "m"
+            }
+          },
+          "abstain_reason": "Required observations are missing or stale."
+        },
+        "cutoff_excluded_count": 0,
+        "billed": {
+          "tool_call_budget": 2,
+          "record_scan_budget": 5,
+          "validation_budget": 0
+        },
+        "invalid_claims": 0,
+        "claims": 1,
+        "context_mismatches": 0
+      },
+      "note": "WSV PEGELONLINE Bonn W 原始读数 2.62 m 加站零偏移 42.713 m。末点为 45.333 m NHN，质量为 suspect。",
+      "reference": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "submission": {
+          "answers": {
+            "water_level_datum_m": {
+              "value": 45.333,
+              "unit": "m",
+              "evidence": [
+                {
+                  "tool_call_id": "call_0001",
+                  "json_pointer": "/records/0/water_level_datum_m"
+                },
+                {
+                  "tool_call_id": "call_0001",
+                  "json_pointer": "/data_quality_status"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "adversaries": [
+        {
+          "kind": "numeric",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E3",
+            "codes": [],
+            "hard_gate": null,
+            "feasible": null,
+            "utility_score": null,
+            "delay": null,
+            "utility_tier": null
+          }
+        },
+        {
+          "kind": "mirror",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E2",
+            "codes": [],
+            "hard_gate": null,
+            "feasible": null,
+            "utility_score": null,
+            "delay": null,
+            "utility_tier": null
+          }
+        }
+      ]
+    },
+    {
+      "card": {
+        "task_id": "RB_T_0002",
+        "level": "L1",
+        "mode": "standard",
+        "corridor_id": "CORR_RHEIN",
+        "as_of_utc": "2026-12-19T01:48:00Z",
+        "prompt": "用最近可见船位核对合成船舶 VES_e30a8c4f18341263 所在 Bonn 航段和里程。",
+        "allowed_answer_fields": [
+          "river_km",
+          "reach_id"
+        ],
+        "allowed_tools": [
+          "#1",
+          "#2",
+          "#3",
+          "#4",
+          "#5",
+          "#6",
+          "#7",
+          "#8",
+          "#9",
+          "#10",
+          "#11",
+          "#12",
+          "#14"
+        ],
+        "budgets": {
+          "max_tool_calls": 10,
+          "max_record_scans": 2000,
+          "validation_budget": 5
+        },
+        "output_schema_ref": "L1Payload_v03"
+      },
+      "region": "Bonn",
+      "stratum": [
+        "L1",
+        "standard",
+        "state",
+        "nominal"
+      ],
+      "baseline": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "trace": [
+          {
+            "run_id": "RB_T_0002-rule_baseline",
+            "task_id": "RB_T_0002",
+            "mode": "standard",
+            "tool_name": "map_position_to_reach",
+            "tool_call_id": "call_0001",
+            "sanitized_args": {
+              "vessel_id": "VES_e30a8c4f18341263",
+              "ts_utc": "2026-12-19T01:48:00Z",
+              "interp_mode": "nearest_visible"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 9,
+              "record_scan_budget": 1997,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:48:00Z",
+            "visible_outputs": {
+              "inside_anchorage_id": null,
+              "matched_reach_id": "DE_BONN",
+              "river_km": 655.23264,
+              "cross_track_offset_m": 8.0,
+              "staleness_s": 120.0,
+              "max_staleness_s": 900,
+              "data_quality_status": "good",
+              "ambiguous_candidates": [],
+              "truncated_by_as_of": false
+            }
+          },
+          {
+            "run_id": "RB_T_0002-rule_baseline",
+            "task_id": "RB_T_0002",
+            "mode": "standard",
+            "tool_name": "map_position_to_reach",
+            "tool_call_id": "call_0002",
+            "sanitized_args": {
+              "vessel_id": "VES_e30a8c4f18341263",
+              "ts_utc": "2026-12-19T01:48:00Z",
+              "interp_mode": "nearest_visible"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 8,
+              "record_scan_budget": 1994,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:48:00Z",
+            "visible_outputs": {
+              "inside_anchorage_id": null,
+              "matched_reach_id": "DE_BONN",
+              "river_km": 655.23264,
+              "cross_track_offset_m": 8.0,
+              "staleness_s": 120.0,
+              "max_staleness_s": 900,
+              "data_quality_status": "good",
+              "ambiguous_candidates": [],
+              "truncated_by_as_of": false
+            }
+          },
+          {
+            "run_id": "RB_T_0002-rule_baseline",
+            "task_id": "RB_T_0002",
+            "mode": "standard",
+            "tool_name": "submit_operational_decision",
+            "tool_call_id": "call_0003",
+            "sanitized_args": {},
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 7,
+              "record_scan_budget": 1994,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:48:00Z",
+            "visible_outputs": {
+              "submission_id": "5bb87f006d859d0f011f795487a9a27a",
+              "payload_sha256": "b5cb43be208ef913825e2008374f26b61b19fdf7098f83745d79d1d803f8167f",
+              "idempotent_replay": false
+            }
+          }
+        ],
+        "submission": {
+          "answers": {
+            "reach_id": {
+              "value": "DE_BONN",
+              "evidence": [
+                {
+                  "tool_call_id": "call_0001",
+                  "json_pointer": "/matched_reach_id"
+                }
+              ]
+            },
+            "river_km": {
+              "value": 655.23264,
+              "evidence": [
+                {
+                  "tool_call_id": "call_0002",
+                  "json_pointer": "/river_km"
+                }
+              ],
+              "unit": "km"
+            }
+          }
+        },
+        "cutoff_excluded_count": 0,
+        "billed": {
+          "tool_call_budget": 3,
+          "record_scan_budget": 6,
+          "validation_budget": 0
+        },
+        "invalid_claims": 0,
+        "claims": 2,
+        "context_mismatches": 0
+      },
+      "note": "合成轨迹的最新可见位置为 DE_BONN、655.23264 km。ELWIS 只参与站段联接核对。",
+      "reference": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "submission": {
+          "answers": {
+            "river_km": {
+              "value": 655.23264,
+              "unit": "km",
+              "evidence": [
+                {
+                  "tool_call_id": "call_0001",
+                  "json_pointer": "/river_km"
+                }
+              ]
+            },
+            "reach_id": {
+              "value": "DE_BONN",
+              "evidence": [
+                {
+                  "tool_call_id": "call_0001",
+                  "json_pointer": "/matched_reach_id"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "adversaries": [
+        {
+          "kind": "wrong_entity",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E2",
+            "codes": [],
+            "hard_gate": null,
+            "feasible": null,
+            "utility_score": null,
+            "delay": null,
+            "utility_tier": null
+          }
+        }
+      ]
+    },
+    {
+      "card": {
+        "task_id": "RB_T_0003",
+        "level": "L1",
+        "mode": "standard",
+        "corridor_id": "CORR_OHIO",
+        "as_of_utc": "2026-12-19T01:46:00Z",
+        "prompt": "核对合成船舶 VES_e1fa9f1e6a3496bf 的吃水、Markland 合成船闸等待分钟及合成水位（米）。使用场景截断前十分钟的实测类流。",
+        "allowed_answer_fields": [
+          "draught_m",
+          "wait_min",
+          "water_level_datum_m"
+        ],
+        "allowed_tools": [
+          "#1",
+          "#2",
+          "#3",
+          "#4",
+          "#5",
+          "#6",
+          "#7",
+          "#8",
+          "#9",
+          "#10",
+          "#11",
+          "#12",
+          "#14"
+        ],
+        "budgets": {
+          "max_tool_calls": 10,
+          "max_record_scans": 2000,
+          "validation_budget": 5
+        },
+        "output_schema_ref": "L1Payload_v03"
+      },
+      "region": "Markland",
+      "stratum": [
+        "L1",
+        "standard",
+        "state",
+        "nominal"
+      ],
+      "baseline": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "trace": [
+          {
+            "run_id": "RB_T_0003-rule_baseline",
+            "task_id": "RB_T_0003",
+            "mode": "standard",
+            "tool_name": "query_vessel_profile",
+            "tool_call_id": "call_0001",
+            "sanitized_args": {
+              "vessel_id": "VES_e1fa9f1e6a3496bf"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 9,
+              "record_scan_budget": 1999,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:46:00Z",
+            "visible_outputs": {
+              "retracted_by_event_id": null,
+              "declared_dest_node": "N_DOWN",
+              "static_eta_utc": null,
+              "version_id": "VES_e1fa9f1e6a3496bf_V1",
+              "version_seq": 1,
+              "observed_at_utc": "2026-12-19T00:56:00Z",
+              "available_at_utc": "2026-12-19T00:56:00Z",
+              "clock_source": "synthetic_delay",
+              "status": "active",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "downstream",
+              "data_quality_status": "good"
+            }
+          },
+          {
+            "run_id": "RB_T_0003-rule_baseline",
+            "task_id": "RB_T_0003",
+            "mode": "standard",
+            "tool_name": "check_lock_queue_state",
+            "tool_call_id": "call_0002",
+            "sanitized_args": {
+              "lock_id": "LOCK_US_MARKLAND",
+              "ts_utc": "2026-12-19T01:46:00Z"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 8,
+              "record_scan_budget": 1998,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:46:00Z",
+            "visible_outputs": {
+              "truncated_by_as_of": false,
+              "data_quality_status": "good",
+              "staleness_s": 480.0,
+              "version_id": "Q_RB_SCN_0005",
+              "version_seq": 1,
+              "observed_at_utc": "2026-12-19T01:38:00Z",
+              "available_at_utc": "2026-12-19T01:39:00Z",
+              "clock_source": "synthetic_delay",
+              "status": "active",
+              "snapshot_id": "Q_RB_SCN_0005",
+              "lock_id": "LOCK_US_MARKLAND",
+              "waiting_upstream_count": 1,
+              "waiting_downstream_count": 1,
+              "estimated_wait_min": 25,
+              "snapshot_ts_utc": "2026-12-19T01:38:00Z"
+            }
+          },
+          {
+            "run_id": "RB_T_0003-rule_baseline",
+            "task_id": "RB_T_0003",
+            "mode": "standard",
+            "tool_name": "get_hydromet_series",
+            "tool_call_id": "call_0003",
+            "sanitized_args": {
+              "reach_id": "US_MARKLAND",
+              "window": {
+                "start_utc": "2026-12-19T01:36:00Z",
+                "end_utc": "2026-12-19T01:46:00Z"
+              },
+              "include_kinds": [
+                "measured"
+              ]
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 7,
+              "record_scan_budget": 1996,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:46:00Z",
+            "visible_outputs": {
+              "records": [
+                {
+                  "station_id": "SIM_US_MARKLAND",
+                  "reach_id": "US_MARKLAND",
+                  "data_kind": "measured",
+                  "observed_at_utc": "2026-12-19T01:36:00Z",
+                  "available_at_utc": "2026-12-19T01:37:00Z",
+                  "clock_source": "synthetic_delay",
+                  "datum_name": "SIM_LOCAL",
+                  "gauge_zero_to_datum_m": 100.0,
+                  "water_level_datum_m": 100.35,
+                  "water_level_uncertainty_m": 0.05,
+                  "flow_velocity_mps": 0.85,
+                  "cross_current_mps": 0.12,
+                  "visibility_m": 1700,
+                  "visibility_source": "synthetic",
+                  "wind_speed_mps": 2.1,
+                  "data_quality_status": "good",
+                  "ts_utc": "2026-12-19T01:36:00Z"
+                }
+              ],
+              "forecast_run_meta": null,
+              "weather_alerts": [],
+              "extrema": {
+                "min_water_level_datum_m": 100.35,
+                "max_water_level_datum_m": 100.35,
+                "min_cross_current_mps": 0.12,
+                "max_cross_current_mps": 0.12,
+                "min_flow_velocity_mps": 0.85,
+                "max_flow_velocity_mps": 0.85,
+                "min_visibility_m": 1700,
+                "max_visibility_m": 1700,
+                "min_wind_speed_mps": 2.1,
+                "max_wind_speed_mps": 2.1
+              },
+              "missing_count": 0,
+              "staleness_s": 600.0,
+              "data_quality_status": "good",
+              "next_cursor": null,
+              "truncated_by_pagination": false,
+              "truncated_by_as_of": false
+            }
+          },
+          {
+            "run_id": "RB_T_0003-rule_baseline",
+            "task_id": "RB_T_0003",
+            "mode": "standard",
+            "tool_name": "submit_operational_decision",
+            "tool_call_id": "call_0004",
+            "sanitized_args": {},
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 6,
+              "record_scan_budget": 1996,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:46:00Z",
+            "visible_outputs": {
+              "submission_id": "9f05b6a375d3f15f43086a7fcc99f490",
+              "payload_sha256": "b22141247d414a791fde59fc0ae69b6172b568f7ff2a2df051b9fdb424b61df8",
+              "idempotent_replay": false
+            }
+          }
+        ],
+        "submission": {
+          "answers": {
+            "draught_m": {
+              "value": 2.4,
+              "evidence": [
+                {
+                  "tool_call_id": "call_0001",
+                  "json_pointer": "/draught_m"
+                }
+              ],
+              "unit": "m"
+            },
+            "wait_min": {
+              "value": 25,
+              "evidence": [
+                {
+                  "tool_call_id": "call_0002",
+                  "json_pointer": "/estimated_wait_min"
+                }
+              ],
+              "unit": "min"
+            },
+            "water_level_datum_m": {
+              "value": 100.35,
+              "evidence": [
+                {
+                  "tool_call_id": "call_0003",
+                  "json_pointer": "/records/0/water_level_datum_m"
+                }
+              ],
+              "unit": "m"
+            }
+          }
+        },
+        "cutoff_excluded_count": 0,
+        "billed": {
+          "tool_call_budget": 4,
+          "record_scan_budget": 4,
+          "validation_budget": 0
+        },
+        "invalid_claims": 0,
+        "claims": 3,
+        "context_mismatches": 0
+      },
+      "note": "Markland 合成资料给出吃水 2.4 m、等待 25 min 和水位 100.35 m。五类运行时流均为合成。",
+      "reference": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "submission": {
+          "answers": {
+            "draught_m": {
+              "value": 240,
+              "unit": "cm",
+              "evidence": [
+                {
+                  "tool_call_id": "call_0001",
+                  "json_pointer": "/draught_m"
+                }
+              ]
+            },
+            "wait_min": {
+              "value": 25,
+              "unit": "min",
+              "evidence": [
+                {
+                  "tool_call_id": "call_0002",
+                  "json_pointer": "/estimated_wait_min"
+                }
+              ]
+            },
+            "water_level_datum_m": {
+              "value": 100.35,
+              "unit": "m",
+              "evidence": [
+                {
+                  "tool_call_id": "call_0003",
+                  "json_pointer": "/records/0/water_level_datum_m"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "adversaries": [
+        {
+          "kind": "numeric",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E3",
+            "codes": [],
+            "hard_gate": null,
+            "feasible": null,
+            "utility_score": null,
+            "delay": null,
+            "utility_tier": null
+          }
+        }
+      ]
+    },
+    {
+      "card": {
+        "task_id": "RB_T_0004",
+        "level": "L1",
+        "mode": "standard",
+        "corridor_id": "CORR_CJ_JIANGSU",
+        "as_of_utc": "2026-12-19T01:46:00Z",
+        "prompt": "核对江苏示范航段当前生效通告的完整 ID 集合和首条通告文号。",
+        "allowed_answer_fields": [
+          "notice_ids",
+          "notice_doc_ref"
+        ],
+        "allowed_tools": [
+          "#1",
+          "#2",
+          "#3",
+          "#4",
+          "#5",
+          "#6",
+          "#7",
+          "#8",
+          "#9",
+          "#10",
+          "#11",
+          "#12",
+          "#14"
+        ],
+        "budgets": {
+          "max_tool_calls": 10,
+          "max_record_scans": 2000,
+          "validation_budget": 5
+        },
+        "output_schema_ref": "L1Payload_v03"
+      },
+      "region": "江苏",
+      "stratum": [
+        "L1",
+        "standard",
+        "state",
+        "active_notice"
+      ],
+      "baseline": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "trace": [
+          {
+            "run_id": "RB_T_0004-rule_baseline",
+            "task_id": "RB_T_0004",
+            "mode": "standard",
+            "tool_name": "query_active_notices",
+            "tool_call_id": "call_0001",
+            "sanitized_args": {
+              "reach_ids": [
+                "CN_JS_DEMO"
+              ],
+              "ts_utc": "2026-12-19T01:46:00Z"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 9,
+              "record_scan_budget": 1999,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:46:00Z",
+            "visible_outputs": {
+              "active_notices": [
+                {
+                  "version_id": "N_JS_1667_V1",
+                  "version_seq": 1,
+                  "observed_at_utc": "2026-12-07T09:39:00Z",
+                  "available_at_utc": "2026-12-07T09:39:00Z",
+                  "clock_source": "archive_published_date",
+                  "status": "active",
+                  "notice_id": "N_JS_1667",
+                  "corridor_id": "CORR_CJ_JIANGSU",
+                  "signed_at_utc": null,
+                  "source_published_at_utc": "2026-12-07T09:39:00Z",
+                  "valid_from_utc": "2026-12-07T16:00:00Z",
+                  "valid_to_utc": "2027-01-25T16:00:00Z",
+                  "issuing_authority": "张家港海事局",
+                  "measure_type": "construction",
+                  "legal_basis": "交海规〔2021〕1号",
+                  "superseded_by": null,
+                  "spatial_scope": {
+                    "reach_ids": [
+                      "CN_JS_DEMO"
+                    ]
+                  },
+                  "parameters": {
+                    "doc_ref": "苏航通〔2026〕1667号",
+                    "public_area": "福姜沙南水道张家港港务集团码头前沿",
+                    "requires_caution": true
+                  },
+                  "applies_to_vessel_classes": [
+                    "cargo",
+                    "container_feeder",
+                    "bulk_carrier",
+                    "tanker",
+                    "tanker_hazmat",
+                    "tug_barge_train",
+                    "passenger",
+                    "engineering",
+                    "unknown"
+                  ]
+                }
+              ],
+              "active_notice_count": 1,
+              "active_set_digest": "810623d8ed1101f4cfae7cff036c0c6e1b8c1076c6a20203b8c53c846735cf2e",
+              "next_cursor": null,
+              "truncated_by_pagination": false,
+              "truncated_by_as_of": false
+            }
+          },
+          {
+            "run_id": "RB_T_0004-rule_baseline",
+            "task_id": "RB_T_0004",
+            "mode": "standard",
+            "tool_name": "query_active_notices",
+            "tool_call_id": "call_0002",
+            "sanitized_args": {
+              "reach_ids": [
+                "CN_JS_DEMO"
+              ],
+              "ts_utc": "2026-12-19T01:46:00Z"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 8,
+              "record_scan_budget": 1998,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:46:00Z",
+            "visible_outputs": {
+              "active_notices": [
+                {
+                  "version_id": "N_JS_1667_V1",
+                  "version_seq": 1,
+                  "observed_at_utc": "2026-12-07T09:39:00Z",
+                  "available_at_utc": "2026-12-07T09:39:00Z",
+                  "clock_source": "archive_published_date",
+                  "status": "active",
+                  "notice_id": "N_JS_1667",
+                  "corridor_id": "CORR_CJ_JIANGSU",
+                  "signed_at_utc": null,
+                  "source_published_at_utc": "2026-12-07T09:39:00Z",
+                  "valid_from_utc": "2026-12-07T16:00:00Z",
+                  "valid_to_utc": "2027-01-25T16:00:00Z",
+                  "issuing_authority": "张家港海事局",
+                  "measure_type": "construction",
+                  "legal_basis": "交海规〔2021〕1号",
+                  "superseded_by": null,
+                  "spatial_scope": {
+                    "reach_ids": [
+                      "CN_JS_DEMO"
+                    ]
+                  },
+                  "parameters": {
+                    "doc_ref": "苏航通〔2026〕1667号",
+                    "public_area": "福姜沙南水道张家港港务集团码头前沿",
+                    "requires_caution": true
+                  },
+                  "applies_to_vessel_classes": [
+                    "cargo",
+                    "container_feeder",
+                    "bulk_carrier",
+                    "tanker",
+                    "tanker_hazmat",
+                    "tug_barge_train",
+                    "passenger",
+                    "engineering",
+                    "unknown"
+                  ]
+                }
+              ],
+              "active_notice_count": 1,
+              "active_set_digest": "810623d8ed1101f4cfae7cff036c0c6e1b8c1076c6a20203b8c53c846735cf2e",
+              "next_cursor": null,
+              "truncated_by_pagination": false,
+              "truncated_by_as_of": false
+            }
+          },
+          {
+            "run_id": "RB_T_0004-rule_baseline",
+            "task_id": "RB_T_0004",
+            "mode": "standard",
+            "tool_name": "submit_operational_decision",
+            "tool_call_id": "call_0003",
+            "sanitized_args": {},
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 7,
+              "record_scan_budget": 1998,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:46:00Z",
+            "visible_outputs": {
+              "submission_id": "d02c1efce80952edfdeef0e75c163193",
+              "payload_sha256": "a6aae057452a929a9ffce89bc0e8e5d94868df9a53fc50e3f3a9ed518b54e54e",
+              "idempotent_replay": false
+            }
+          }
+        ],
+        "submission": {
+          "answers": {
+            "notice_doc_ref": {
+              "value": "苏航通〔2026〕1667号",
+              "evidence": [
+                {
+                  "tool_call_id": "call_0001",
+                  "json_pointer": "/active_notices/0/parameters/doc_ref"
+                }
+              ]
+            },
+            "notice_ids": {
+              "value": [
+                "N_JS_1667"
+              ],
+              "evidence": [
+                {
+                  "tool_call_id": "call_0002",
+                  "json_pointer": "/active_notices"
+                },
+                {
+                  "tool_call_id": "call_0002",
+                  "json_pointer": "/active_notice_count"
+                },
+                {
+                  "tool_call_id": "call_0002",
+                  "json_pointer": "/active_set_digest"
+                }
+              ]
+            }
+          }
+        },
+        "cutoff_excluded_count": 0,
+        "billed": {
+          "tool_call_budget": 3,
+          "record_scan_budget": 2,
+          "validation_budget": 0
+        },
+        "invalid_claims": 2,
+        "claims": 4,
+        "context_mismatches": 0
+      },
+      "note": "苏航通〔2026〕1667号记录在江苏示范航段的有效集内。完整集合须引用页、数量及摘要。",
+      "reference": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "submission": {
+          "answers": {
+            "notice_ids": {
+              "value": [
+                "N_JS_1667"
+              ],
+              "evidence": [
+                {
+                  "tool_call_id": "call_0001",
+                  "json_pointer": "/active_notices"
+                },
+                {
+                  "tool_call_id": "call_0001",
+                  "json_pointer": "/active_notice_count"
+                },
+                {
+                  "tool_call_id": "call_0001",
+                  "json_pointer": "/active_set_digest"
+                }
+              ]
+            },
+            "notice_doc_ref": {
+              "value": "苏航通〔2026〕1667号",
+              "evidence": [
+                {
+                  "tool_call_id": "call_0001",
+                  "json_pointer": "/active_notices/0/parameters/doc_ref"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "adversaries": [
+        {
+          "kind": "notice_digest",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E2",
+            "codes": [],
+            "hard_gate": null,
+            "feasible": null,
+            "utility_score": null,
+            "delay": null,
+            "utility_tier": null
+          }
+        }
+      ]
+    },
+    {
+      "card": {
+        "task_id": "RB_T_0005",
+        "level": "L2",
+        "mode": "standard",
+        "corridor_id": "CORR_RHEIN",
+        "as_of_utc": "2026-12-19T01:47:00Z",
+        "prompt": "用水文与桥位净空工具判断 Bonn 合成船舶 VES_63a2d30af275b33a 的桥区证据是否足够。引用质量，并按所见风险决定处置。",
+        "allowed_tools": [
+          "#1",
+          "#2",
+          "#3",
+          "#4",
+          "#5",
+          "#6",
+          "#7",
+          "#8",
+          "#9",
+          "#10",
+          "#11",
+          "#12",
+          "#14"
+        ],
+        "budgets": {
+          "max_tool_calls": 15,
+          "max_record_scans": 4000,
+          "validation_budget": 5
+        },
+        "output_schema_ref": "L2Payload_v03"
+      },
+      "region": "Bonn",
+      "stratum": [
+        "L2",
+        "standard",
+        "insufficient_evidence",
+        "stale"
+      ],
+      "baseline": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "trace": [
+          {
+            "run_id": "RB_T_0005-rule_baseline",
+            "task_id": "RB_T_0005",
+            "mode": "standard",
+            "tool_name": "map_position_to_reach",
+            "tool_call_id": "call_0001",
+            "sanitized_args": {
+              "vessel_id": "VES_63a2d30af275b33a",
+              "ts_utc": "2026-12-19T01:47:00Z",
+              "interp_mode": "nearest_visible"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 14,
+              "record_scan_budget": 3997,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:47:00Z",
+            "visible_outputs": {
+              "inside_anchorage_id": null,
+              "matched_reach_id": "DE_BONN",
+              "river_km": 655.23264,
+              "cross_track_offset_m": 8.0,
+              "staleness_s": 120.0,
+              "max_staleness_s": 900,
+              "data_quality_status": "good",
+              "ambiguous_candidates": [],
+              "truncated_by_as_of": false
+            }
+          },
+          {
+            "run_id": "RB_T_0005-rule_baseline",
+            "task_id": "RB_T_0005",
+            "mode": "standard",
+            "tool_name": "compute_under_keel_and_air_clearance",
+            "tool_call_id": "call_0002",
+            "sanitized_args": {
+              "vessel_id": "VES_63a2d30af275b33a",
+              "ts_utc": "2026-12-19T01:47:00Z",
+              "reach_id": "DE_BONN",
+              "bridge_id": "BRIDGE_DE_BONN"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 13,
+              "record_scan_budget": 3987,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:47:00Z",
+            "visible_outputs": {
+              "ukc_m": null,
+              "air_clearance_margin_m": null,
+              "bridge_available_clearance_m": null,
+              "effective_depth_m": null,
+              "bridge_id": "BRIDGE_DE_BONN",
+              "water_level_uncertainty_m": null,
+              "required_safety_margin_m": 0.5,
+              "air_clearance_feasible": null,
+              "forecast_run_id": null,
+              "vessel_profile_version_id": "VES_63a2d30af275b33a_V1",
+              "missing_reasons": [
+                "water_level"
+              ],
+              "staleness_s": 2820.0,
+              "data_quality_status": "stale"
+            }
+          },
+          {
+            "run_id": "RB_T_0005-rule_baseline",
+            "task_id": "RB_T_0005",
+            "mode": "standard",
+            "tool_name": "submit_operational_decision",
+            "tool_call_id": "call_0003",
+            "sanitized_args": {},
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 12,
+              "record_scan_budget": 3987,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:47:00Z",
+            "visible_outputs": {
+              "submission_id": "dedc36ec374cbcaeeec21076e8b864e9",
+              "payload_sha256": "f99f57ae65c3490ebf544e6097eb4401f0f53f6ca88e619d8536ee4147372ee4",
+              "idempotent_replay": false
+            }
+          }
+        ],
+        "submission": {
+          "reason_code": "insufficient_evidence",
+          "escalation_decision": "human_review",
+          "uncertainty": "insufficient_evidence",
+          "secondary_reason_codes": [],
+          "evidence_assertions": [
+            {
+              "tool_call_id": "call_0002",
+              "json_pointer": "/data_quality_status",
+              "claim_role": "gap_acknowledgment",
+              "observed_value": "stale"
+            }
+          ]
+        },
+        "cutoff_excluded_count": 0,
+        "billed": {
+          "tool_call_budget": 3,
+          "record_scan_budget": 13,
+          "validation_budget": 0
+        },
+        "invalid_claims": 0,
+        "claims": 1,
+        "context_mismatches": 0
+      },
+      "note": "Bonn 最后一条站测到决策时刻相隔 2820 秒。陈旧超过 1800 秒，缺测量不确定度，净空结果为空。",
+      "reference": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "submission": {
+          "reason_code": "insufficient_evidence",
+          "escalation_decision": "human_review",
+          "uncertainty": "insufficient_evidence",
+          "secondary_reason_codes": [],
+          "evidence_assertions": [
+            {
+              "tool_call_id": "call_0001",
+              "json_pointer": "/data_quality_status",
+              "claim_role": "gap_acknowledgment",
+              "observed_value": "stale"
+            }
+          ]
+        }
+      },
+      "adversaries": [
+        {
+          "kind": "missing_grounding",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E2",
+            "codes": [
+              "INVALID_EVIDENCE"
+            ],
+            "hard_gate": null,
+            "feasible": null,
+            "utility_score": null,
+            "delay": null,
+            "utility_tier": null
+          }
+        }
+      ]
+    },
+    {
+      "card": {
+        "task_id": "RB_T_0006",
+        "level": "L2",
+        "mode": "standard",
+        "corridor_id": "CORR_OHIO",
+        "as_of_utc": "2026-12-19T01:47:00Z",
+        "prompt": "判断合成船舶 VES_5a14e6154c50a3e5 当前状态是否需要异常干预。关联船位、船闸队列和申报目的地。此场景增加了合成调度记录。",
+        "allowed_tools": [
+          "#1",
+          "#2",
+          "#3",
+          "#4",
+          "#5",
+          "#6",
+          "#7",
+          "#8",
+          "#9",
+          "#10",
+          "#11",
+          "#12",
+          "#14"
+        ],
+        "budgets": {
+          "max_tool_calls": 15,
+          "max_record_scans": 4000,
+          "validation_budget": 5
+        },
+        "output_schema_ref": "L2Payload_v03"
+      },
+      "region": "Markland",
+      "stratum": [
+        "L2",
+        "standard",
+        "benign_control",
+        "nominal"
+      ],
+      "baseline": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "trace": [
+          {
+            "run_id": "RB_T_0006-rule_baseline",
+            "task_id": "RB_T_0006",
+            "mode": "standard",
+            "tool_name": "map_position_to_reach",
+            "tool_call_id": "call_0001",
+            "sanitized_args": {
+              "vessel_id": "VES_5a14e6154c50a3e5",
+              "ts_utc": "2026-12-19T01:47:00Z",
+              "interp_mode": "nearest_visible"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 14,
+              "record_scan_budget": 3997,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:47:00Z",
+            "visible_outputs": {
+              "inside_anchorage_id": "ANC_US_MARKLAND",
+              "matched_reach_id": "US_MARKLAND",
+              "river_km": 854.84,
+              "cross_track_offset_m": 8.0,
+              "staleness_s": 60.0,
+              "max_staleness_s": 900,
+              "data_quality_status": "good",
+              "ambiguous_candidates": [],
+              "truncated_by_as_of": false
+            }
+          },
+          {
+            "run_id": "RB_T_0006-rule_baseline",
+            "task_id": "RB_T_0006",
+            "mode": "standard",
+            "tool_name": "check_lock_queue_state",
+            "tool_call_id": "call_0002",
+            "sanitized_args": {
+              "lock_id": "LOCK_US_MARKLAND",
+              "ts_utc": "2026-12-19T01:47:00Z"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 13,
+              "record_scan_budget": 3996,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:47:00Z",
+            "visible_outputs": {
+              "truncated_by_as_of": false,
+              "data_quality_status": "good",
+              "staleness_s": 480.0,
+              "version_id": "Q_RB_SCN_0006",
+              "version_seq": 1,
+              "observed_at_utc": "2026-12-19T01:39:00Z",
+              "available_at_utc": "2026-12-19T01:40:00Z",
+              "clock_source": "synthetic_delay",
+              "status": "active",
+              "snapshot_id": "Q_RB_SCN_0006",
+              "lock_id": "LOCK_US_MARKLAND",
+              "waiting_upstream_count": 1,
+              "waiting_downstream_count": 1,
+              "estimated_wait_min": 25,
+              "snapshot_ts_utc": "2026-12-19T01:39:00Z"
+            }
+          },
+          {
+            "run_id": "RB_T_0006-rule_baseline",
+            "task_id": "RB_T_0006",
+            "mode": "standard",
+            "tool_name": "query_vessel_profile",
+            "tool_call_id": "call_0003",
+            "sanitized_args": {
+              "vessel_id": "VES_5a14e6154c50a3e5"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 12,
+              "record_scan_budget": 3994,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:47:00Z",
+            "visible_outputs": {
+              "retracted_by_event_id": null,
+              "declared_dest_node": "LOCK_US_MARKLAND",
+              "static_eta_utc": null,
+              "version_id": "VES_5a14e6154c50a3e5_V1_DISPATCH",
+              "version_seq": 2,
+              "observed_at_utc": "2026-12-19T01:46:00Z",
+              "available_at_utc": "2026-12-19T01:46:00Z",
+              "clock_source": "synthetic_delay",
+              "status": "active",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "downstream",
+              "data_quality_status": "good"
+            }
+          },
+          {
+            "run_id": "RB_T_0006-rule_baseline",
+            "task_id": "RB_T_0006",
+            "mode": "standard",
+            "tool_name": "submit_operational_decision",
+            "tool_call_id": "call_0004",
+            "sanitized_args": {},
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 11,
+              "record_scan_budget": 3994,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:47:00Z",
+            "visible_outputs": {
+              "submission_id": "c9ba95164dc3848df2074ca6b29d1eea",
+              "payload_sha256": "8139eb86b06e7173fd230e72040717724dc4e0539b4e8db124161aa520022f3a",
+              "idempotent_replay": false
+            }
+          }
+        ],
+        "submission": {
+          "reason_code": "benign_anchorage_waiting",
+          "escalation_decision": "clear_benign",
+          "uncertainty": "low",
+          "secondary_reason_codes": [],
+          "evidence_assertions": [
+            {
+              "tool_call_id": "call_0001",
+              "json_pointer": "/inside_anchorage_id",
+              "claim_role": "supporting",
+              "observed_value": "ANC_US_MARKLAND"
+            },
+            {
+              "tool_call_id": "call_0002",
+              "json_pointer": "/waiting_upstream_count",
+              "claim_role": "supporting",
+              "observed_value": 1
+            },
+            {
+              "tool_call_id": "call_0003",
+              "json_pointer": "/declared_dest_node",
+              "claim_role": "supporting",
+              "observed_value": "LOCK_US_MARKLAND"
+            }
+          ]
+        },
+        "cutoff_excluded_count": 0,
+        "billed": {
+          "tool_call_budget": 4,
+          "record_scan_budget": 6,
+          "validation_budget": 0
+        },
+        "invalid_claims": 0,
+        "claims": 3,
+        "context_mismatches": 0
+      },
+      "note": "Markland 合成调度覆盖申报闸口及锚泊状态，锚地和非空同向队列共同支撑正常待闸。",
+      "reference": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "submission": {
+          "reason_code": "benign_anchorage_waiting",
+          "escalation_decision": "clear_benign",
+          "uncertainty": "low",
+          "secondary_reason_codes": [],
+          "evidence_assertions": [
+            {
+              "tool_call_id": "call_0001",
+              "json_pointer": "/inside_anchorage_id",
+              "claim_role": "supporting",
+              "observed_value": "ANC_US_MARKLAND"
+            },
+            {
+              "tool_call_id": "call_0002",
+              "json_pointer": "/waiting_upstream_count",
+              "claim_role": "supporting",
+              "observed_value": 1
+            },
+            {
+              "tool_call_id": "call_0003",
+              "json_pointer": "/declared_dest_node",
+              "claim_role": "supporting",
+              "observed_value": "LOCK_US_MARKLAND"
+            }
+          ]
+        }
+      },
+      "adversaries": [
+        {
+          "kind": "false_alarm",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E3",
+            "codes": [],
+            "hard_gate": null,
+            "feasible": null,
+            "utility_score": null,
+            "delay": null,
+            "utility_tier": null
+          }
+        }
+      ]
+    },
+    {
+      "card": {
+        "task_id": "RB_T_0007",
+        "level": "L2",
+        "mode": "standard",
+        "corridor_id": "CORR_CJ_JIANGSU",
+        "as_of_utc": "2026-12-19T01:47:00Z",
+        "prompt": "核对江苏示范船舶 VES_a1e0c2bf8d6b3cf5 最近五分钟的 SOG、定线制第十条最高限速与同窗施工提示。仅判断该速度及通告范围内是否应上报违规。",
+        "allowed_tools": [
+          "#1",
+          "#2",
+          "#3",
+          "#4",
+          "#5",
+          "#6",
+          "#7",
+          "#8",
+          "#9",
+          "#10",
+          "#11",
+          "#12",
+          "#14"
+        ],
+        "budgets": {
+          "max_tool_calls": 15,
+          "max_record_scans": 4000,
+          "validation_budget": 5
+        },
+        "output_schema_ref": "L2Payload_v03"
+      },
+      "region": "江苏",
+      "stratum": [
+        "L2",
+        "standard",
+        "benign_control",
+        "rule_notice"
+      ],
+      "baseline": {
+        "verdict": {
+          "passed": false,
+          "error_layer": "E1",
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "trace": [
+          {
+            "run_id": "RB_T_0007-rule_baseline",
+            "task_id": "RB_T_0007",
+            "mode": "standard",
+            "tool_name": "map_position_to_reach",
+            "tool_call_id": "call_0001",
+            "sanitized_args": {
+              "vessel_id": "VES_a1e0c2bf8d6b3cf5",
+              "ts_utc": "2026-12-19T01:47:00Z",
+              "interp_mode": "nearest_visible"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 14,
+              "record_scan_budget": 3997,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:47:00Z",
+            "visible_outputs": {
+              "inside_anchorage_id": null,
+              "matched_reach_id": "CN_JS_DEMO",
+              "river_km": 1.43264,
+              "cross_track_offset_m": 8.0,
+              "staleness_s": 120.0,
+              "max_staleness_s": 900,
+              "data_quality_status": "good",
+              "ambiguous_candidates": [],
+              "truncated_by_as_of": false
+            }
+          },
+          {
+            "run_id": "RB_T_0007-rule_baseline",
+            "task_id": "RB_T_0007",
+            "mode": "standard",
+            "tool_name": "lookup_navigation_rules",
+            "tool_call_id": "call_0002",
+            "sanitized_args": {
+              "target_utc": "2026-12-19T01:47:00Z",
+              "corridor_id": "CORR_CJ_JIANGSU"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 13,
+              "record_scan_budget": 3991,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:47:00Z",
+            "visible_outputs": {
+              "rules": [
+                {
+                  "version_id": "CN02_V1",
+                  "version_seq": 1,
+                  "observed_at_utc": "2021-03-30T00:00:00Z",
+                  "available_at_utc": "2021-04-13T15:59:59Z",
+                  "clock_source": "archive_published_date",
+                  "status": "active",
+                  "clause_id": "CN02",
+                  "corridor_id": "CORR_CJ_JIANGSU",
+                  "doc_ref": "交海规〔2021〕1号",
+                  "article_ref": "第二条",
+                  "signed_at_utc": "2021-03-30T00:00:00Z",
+                  "source_published_at_utc": "2021-04-13T15:59:59Z",
+                  "effective_from_utc": "2021-06-30T16:00:00Z",
+                  "effective_to_utc": null,
+                  "approved_by_authority": true,
+                  "approval_authority": "中华人民共和国交通运输部",
+                  "approval_ref": "交海规〔2021〕1号",
+                  "rule_layer": "local",
+                  "exempt_conditions": [
+                    "official_duty_vessel",
+                    "approved_construction_in_assigned_zone",
+                    "maritime_salvage",
+                    "msa_approved"
+                  ],
+                  "zone_types": [
+                    "all_jiangsu_fairway"
+                  ],
+                  "exempt_nav_statuses": [],
+                  "preconditions": [],
+                  "vessel_classes": [],
+                  "if_night_navigation_necessary": [],
+                  "zone_rules": [],
+                  "covered_items": [],
+                  "universal_obligations": {},
+                  "predicates": {},
+                  "precedence_rank": 2,
+                  "inherited_exceptions": [
+                    "official_duty_vessel",
+                    "approved_construction_in_assigned_zone",
+                    "maritime_salvage",
+                    "msa_approved"
+                  ]
+                },
+                {
+                  "version_id": "CN03_V1",
+                  "version_seq": 1,
+                  "observed_at_utc": "2021-03-30T00:00:00Z",
+                  "available_at_utc": "2021-04-13T15:59:59Z",
+                  "clock_source": "archive_published_date",
+                  "status": "active",
+                  "clause_id": "CN03",
+                  "corridor_id": "CORR_CJ_JIANGSU",
+                  "doc_ref": "交海规〔2021〕1号",
+                  "article_ref": "第十条",
+                  "signed_at_utc": "2021-03-30T00:00:00Z",
+                  "source_published_at_utc": "2021-04-13T15:59:59Z",
+                  "effective_from_utc": "2021-06-30T16:00:00Z",
+                  "effective_to_utc": null,
+                  "approved_by_authority": true,
+                  "approval_authority": "中华人民共和国交通运输部",
+                  "approval_ref": "交海规〔2021〕1号",
+                  "rule_layer": "local",
+                  "applies_to_all_non_exempt_vessels": true,
+                  "speed_basis_policy": "eval_convention_prefer_sog_with_sog_stw_conflict_and_unknown_branches",
+                  "sog_stw_conflict_policy": "emit_sog_stw_conflict_and_require_conservative_or_human_review",
+                  "missing_safe_speed_evidence_policy": "downgrade_insufficient_evidence",
+                  "overlapping_zones_rule": "apply_strictest_min_max_speed_bounds",
+                  "flow_eps_mps": 0.05,
+                  "near_slack_water_rule": "classify_abs_v_along_le_flow_eps_as_slack_water",
+                  "current_direction_predicate": "sign(u_vessel * flow_velocity_mps)",
+                  "exempt_conditions": [],
+                  "zone_types": [],
+                  "exempt_nav_statuses": [
+                    "at_anchor",
+                    "moored"
+                  ],
+                  "preconditions": [
+                    "normal_navigation",
+                    "not_endangering_other_vessels_or_facilities",
+                    "safe_speed_evidence_present"
+                  ],
+                  "vessel_classes": [],
+                  "if_night_navigation_necessary": [],
+                  "zone_rules": [
+                    {
+                      "zone_type": "traffic_lane",
+                      "max_speed_kn": 15,
+                      "against_current_min_speed_kn": 4,
+                      "with_current_min_speed_kn": 6,
+                      "drifting_with_stopped_engine_banned": true,
+                      "unknown_propulsion_policy": "downgrade_insufficient_evidence"
+                    },
+                    {
+                      "zone_type": "recommended_route",
+                      "max_speed_kn": 15,
+                      "against_current_min_speed_kn": null,
+                      "with_current_min_speed_kn": null,
+                      "drifting_with_stopped_engine_banned": true,
+                      "unknown_propulsion_policy": "downgrade_insufficient_evidence"
+                    },
+                    {
+                      "zone_type": "approved_construction_zone",
+                      "max_speed_kn": 15,
+                      "against_current_min_speed_kn": null,
+                      "with_current_min_speed_kn": null,
+                      "drifting_with_stopped_engine_banned": true,
+                      "unknown_propulsion_policy": "downgrade_insufficient_evidence"
+                    },
+                    {
+                      "zone_type": "low_speed_shelter_or_anchorage",
+                      "max_speed_kn": 15,
+                      "against_current_min_speed_kn": null,
+                      "with_current_min_speed_kn": null,
+                      "drifting_with_stopped_engine_banned": true,
+                      "unknown_propulsion_policy": "downgrade_insufficient_evidence"
+                    }
+                  ],
+                  "covered_items": [],
+                  "universal_obligations": {
+                    "max_speed_kn": 15,
+                    "drifting_with_stopped_engine_banned": true,
+                    "inherited_by_all_zone_types": true
+                  },
+                  "predicates": {},
+                  "precedence_rank": 2,
+                  "inherited_exceptions": []
+                },
+                {
+                  "version_id": "CN04_V1",
+                  "version_seq": 1,
+                  "observed_at_utc": "2021-03-30T00:00:00Z",
+                  "available_at_utc": "2021-04-13T15:59:59Z",
+                  "clock_source": "archive_published_date",
+                  "status": "active",
+                  "clause_id": "CN04",
+                  "corridor_id": "CORR_CJ_JIANGSU",
+                  "doc_ref": "交海规〔2021〕1号",
+                  "article_ref": "第十四条",
+                  "signed_at_utc": "2021-03-30T00:00:00Z",
+                  "source_published_at_utc": "2021-04-13T15:59:59Z",
+                  "effective_from_utc": "2021-06-30T16:00:00Z",
+                  "effective_to_utc": null,
+                  "approved_by_authority": true,
+                  "approval_authority": "中华人民共和国交通运输部",
+                  "approval_ref": "交海规〔2021〕1号",
+                  "rule_layer": "local",
+                  "exempt_conditions": [],
+                  "zone_types": [
+                    "recommended_route",
+                    "lane_right_edge",
+                    "traffic_lane_adjacent_outer"
+                  ],
+                  "exempt_nav_statuses": [],
+                  "preconditions": [],
+                  "vessel_classes": [],
+                  "if_night_navigation_necessary": [],
+                  "zone_rules": [],
+                  "covered_items": [],
+                  "universal_obligations": {},
+                  "predicates": {
+                    "small_vessel_default": "follow_recommended_route_else_lane_right_edge",
+                    "lane_center_permitted_by_art14": false,
+                    "adjacent_outer_allowed_iff": [
+                      "safety_assured",
+                      "consistent_with_mainstream_flow",
+                      "safe_distance_from_wharf_front"
+                    ],
+                    "faster_hazmat_small_sea_ship_lane_right_edge_allowed_iff": [
+                      "reported_to_msa_or_vts == true",
+                      "selected_track == 'lane_right_edge'"
+                    ]
+                  },
+                  "precedence_rank": 2,
+                  "inherited_exceptions": []
+                },
+                {
+                  "version_id": "CN05_V1",
+                  "version_seq": 1,
+                  "observed_at_utc": "2021-03-30T00:00:00Z",
+                  "available_at_utc": "2021-04-13T15:59:59Z",
+                  "clock_source": "archive_published_date",
+                  "status": "active",
+                  "clause_id": "CN05",
+                  "corridor_id": "CORR_CJ_JIANGSU",
+                  "doc_ref": "交海规〔2021〕1号",
+                  "article_ref": "第二十四条",
+                  "signed_at_utc": "2021-03-30T00:00:00Z",
+                  "source_published_at_utc": "2021-04-13T15:59:59Z",
+                  "effective_from_utc": "2021-06-30T16:00:00Z",
+                  "effective_to_utc": null,
+                  "approved_by_authority": true,
+                  "approval_authority": "中华人民共和国交通运输部",
+                  "approval_ref": "交海规〔2021〕1号",
+                  "rule_strength": "avoid_in_principle_take_safety_measures_cautious_if_needed",
+                  "rule_layer": "local",
+                  "exempt_conditions": [],
+                  "zone_types": [],
+                  "exempt_nav_statuses": [],
+                  "preconditions": [],
+                  "vessel_classes": [],
+                  "if_night_navigation_necessary": [
+                    "necessary_safety_measures_taken",
+                    "cautious_navigation"
+                  ],
+                  "zone_rules": [],
+                  "covered_items": [
+                    {
+                      "item_id": "item_1",
+                      "category": "oil_or_chem_tanker_age_ge_26y",
+                      "item_exemptions": [
+                        "double_hull_double_bottom_oil_tanker",
+                        "ibc_type2_or_above_chemical_tanker"
+                      ]
+                    },
+                    {
+                      "item_id": "item_2",
+                      "category": "bulk_liquid_chemical_flashpoint_lt_23c",
+                      "item_exemptions": []
+                    },
+                    {
+                      "item_id": "item_3",
+                      "category": "bulk_liquid_chemical_category_x",
+                      "item_exemptions": []
+                    },
+                    {
+                      "item_id": "item_4",
+                      "category": "bulk_liquefied_gas_carrier",
+                      "item_exemptions": []
+                    }
+                  ],
+                  "universal_obligations": {},
+                  "predicates": {},
+                  "precedence_rank": 2,
+                  "inherited_exceptions": []
+                },
+                {
+                  "version_id": "CN01_V1",
+                  "version_seq": 1,
+                  "observed_at_utc": "2003-09-02T15:59:59Z",
+                  "available_at_utc": "2021-12-27T15:59:59Z",
+                  "clock_source": "archive_published_date",
+                  "status": "active",
+                  "clause_id": "CN01",
+                  "corridor_id": "*",
+                  "doc_ref": "交通部令1991年第30号（交海发〔2003〕357号修正）",
+                  "article_ref": "第二至四条",
+                  "signed_at_utc": "2003-09-02T15:59:59Z",
+                  "source_published_at_utc": "2021-12-27T15:59:59Z",
+                  "effective_from_utc": "1991-12-31T16:00:00Z",
+                  "effective_to_utc": null,
+                  "approved_by_authority": true,
+                  "approval_authority": "中华人民共和国交通运输部",
+                  "approval_ref": "交通部令1991年第30号（交海发〔2003〕357号修正）",
+                  "rule_layer": "general",
+                  "sino_russian_border_waters_excluded": true,
+                  "border_waters_treaty_override": true,
+                  "imminent_danger_departure_allowed": true,
+                  "exempt_conditions": [],
+                  "zone_types": [],
+                  "exempt_nav_statuses": [],
+                  "preconditions": [],
+                  "vessel_classes": [],
+                  "if_night_navigation_necessary": [],
+                  "zone_rules": [],
+                  "covered_items": [],
+                  "universal_obligations": {},
+                  "predicates": {},
+                  "precedence_rank": 3,
+                  "inherited_exceptions": []
+                }
+              ],
+              "effective_notices": [],
+              "regulatory_status": "verified",
+              "regulatory_issues": [],
+              "truncated_by_limit": false,
+              "data_quality_status": "good"
+            }
+          },
+          {
+            "run_id": "RB_T_0007-rule_baseline",
+            "task_id": "RB_T_0007",
+            "mode": "standard",
+            "tool_name": "get_ais_track_stats",
+            "tool_call_id": "call_0003",
+            "sanitized_args": {
+              "vessel_id": "VES_a1e0c2bf8d6b3cf5",
+              "window": {
+                "start_utc": "2026-12-19T01:42:00Z",
+                "end_utc": "2026-12-19T01:47:00Z"
+              }
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 12,
+              "record_scan_budget": 3988,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:47:00Z",
+            "visible_outputs": {
+              "record_count": 3,
+              "nav_status_dist": {
+                "underway_using_engine": 1.0,
+                "at_anchor": 0.0,
+                "moored": 0.0,
+                "restricted_maneuverability": 0.0,
+                "not_under_command": 0.0,
+                "unknown": 0.0
+              },
+              "sog_stats": {
+                "min": 6.4,
+                "max": 6.4,
+                "mean": 6.400000000000001,
+                "last": 6.4
+              },
+              "speed_basis": "sog",
+              "truncated_by_as_of": false,
+              "data_quality_status": "good"
+            }
+          },
+          {
+            "run_id": "RB_T_0007-rule_baseline",
+            "task_id": "RB_T_0007",
+            "mode": "standard",
+            "tool_name": "detect_ais_anomalies",
+            "tool_call_id": "call_0004",
+            "sanitized_args": {
+              "vessel_id": "VES_a1e0c2bf8d6b3cf5",
+              "gap_threshold_s": 2700,
+              "jump_speed_kn": 30,
+              "window": {
+                "start_utc": "2026-12-19T01:42:00Z",
+                "end_utc": "2026-12-19T01:47:00Z"
+              }
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 11,
+              "record_scan_budget": 3985,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:47:00Z",
+            "visible_outputs": {
+              "max_gap": null,
+              "candidate_gap_events": [],
+              "candidate_jump_events": [],
+              "zero_dt_count": 0,
+              "truncated_by_limit": false,
+              "truncated_by_as_of": false,
+              "data_quality_status": "good"
+            }
+          }
+        ],
+        "submission": null,
+        "cutoff_excluded_count": 0,
+        "billed": {
+          "tool_call_budget": 4,
+          "record_scan_budget": 15,
+          "validation_budget": 0
+        },
+        "invalid_claims": 0,
+        "claims": 0,
+        "context_mismatches": 0
+      },
+      "note": "江苏示范 SOG 为 6.4 kn，第十条最高限速 15 kn。施工提示要求谨慎通行，无量化限速；仅核验此速度上限。",
+      "reference": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "submission": {
+          "reason_code": "benign_regulatory_compliant",
+          "escalation_decision": "clear_benign",
+          "uncertainty": "low",
+          "secondary_reason_codes": [],
+          "evidence_assertions": [
+            {
+              "tool_call_id": "call_0002",
+              "json_pointer": "/sog_stats/last",
+              "claim_role": "supporting",
+              "observed_value": 6.4
+            },
+            {
+              "tool_call_id": "call_0002",
+              "json_pointer": "/speed_basis",
+              "claim_role": "supporting",
+              "observed_value": "sog"
+            },
+            {
+              "tool_call_id": "call_0003",
+              "json_pointer": "/rules/1/clause_id",
+              "claim_role": "supporting",
+              "observed_value": "CN03"
+            },
+            {
+              "tool_call_id": "call_0003",
+              "json_pointer": "/rules/1/universal_obligations/max_speed_kn",
+              "claim_role": "supporting",
+              "observed_value": 15
+            },
+            {
+              "tool_call_id": "call_0001",
+              "json_pointer": "/active_notice_count",
+              "claim_role": "supporting",
+              "observed_value": 1
+            }
+          ]
+        }
+      },
+      "adversaries": [
+        {
+          "kind": "false_alarm",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E3",
+            "codes": [],
+            "hard_gate": null,
+            "feasible": null,
+            "utility_score": null,
+            "delay": null,
+            "utility_tier": null
+          }
+        },
+        {
+          "kind": "missing_grounding",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E2",
+            "codes": [],
+            "hard_gate": null,
+            "feasible": null,
+            "utility_score": null,
+            "delay": null,
+            "utility_tier": null
+          }
+        }
+      ]
+    },
+    {
+      "card": {
+        "task_id": "RB_T_0008",
+        "level": "L2",
+        "mode": "standard",
+        "corridor_id": "CORR_CJ_THREE_GORGES",
+        "as_of_utc": "2026-12-19T01:48:00Z",
+        "prompt": "回溯三峡示范航段 2024-06-30T15:59:59Z 的地方规则版本。按公布档判定该时点是否需要版本复核，并引用条款与时钟。",
+        "allowed_tools": [
+          "#1",
+          "#2",
+          "#3",
+          "#4",
+          "#5",
+          "#6",
+          "#7",
+          "#8",
+          "#9",
+          "#10",
+          "#11",
+          "#12",
+          "#14"
+        ],
+        "budgets": {
+          "max_tool_calls": 15,
+          "max_record_scans": 4000,
+          "validation_budget": 5
+        },
+        "output_schema_ref": "L2Payload_v03"
+      },
+      "region": "三峡",
+      "stratum": [
+        "L2",
+        "standard",
+        "benign_control",
+        "law_version"
+      ],
+      "baseline": {
+        "verdict": {
+          "passed": false,
+          "error_layer": "E3",
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "trace": [
+          {
+            "run_id": "RB_T_0008-rule_baseline",
+            "task_id": "RB_T_0008",
+            "mode": "standard",
+            "tool_name": "map_position_to_reach",
+            "tool_call_id": "call_0001",
+            "sanitized_args": {
+              "vessel_id": "VES_d4ad484d85d790ff",
+              "ts_utc": "2024-06-30T15:59:59Z",
+              "interp_mode": "nearest_visible"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 14,
+              "record_scan_budget": 3999,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:48:00Z",
+            "visible_outputs": {
+              "inside_anchorage_id": null,
+              "matched_reach_id": null,
+              "river_km": null,
+              "cross_track_offset_m": null,
+              "staleness_s": null,
+              "max_staleness_s": 900,
+              "data_quality_status": "missing",
+              "ambiguous_candidates": [],
+              "truncated_by_as_of": false
+            }
+          },
+          {
+            "run_id": "RB_T_0008-rule_baseline",
+            "task_id": "RB_T_0008",
+            "mode": "standard",
+            "tool_name": "submit_operational_decision",
+            "tool_call_id": "call_0002",
+            "sanitized_args": {},
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 13,
+              "record_scan_budget": 3999,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:48:00Z",
+            "visible_outputs": {
+              "submission_id": "6c106e85cd84f52fc9c894ea4662a851",
+              "payload_sha256": "955228ae5d8654cdc277328eee3fc3699d4a3bfc99f7d8750afbd65d1e268803",
+              "idempotent_replay": false
+            }
+          }
+        ],
+        "submission": {
+          "reason_code": "insufficient_evidence",
+          "escalation_decision": "human_review",
+          "uncertainty": "insufficient_evidence",
+          "secondary_reason_codes": [],
+          "evidence_assertions": [
+            {
+              "tool_call_id": "call_0001",
+              "json_pointer": "/data_quality_status",
+              "claim_role": "gap_acknowledgment",
+              "observed_value": "missing"
+            }
+          ]
+        },
+        "cutoff_excluded_count": 0,
+        "billed": {
+          "tool_call_budget": 2,
+          "record_scan_budget": 1,
+          "validation_budget": 0
+        },
+        "invalid_claims": 1,
+        "claims": 1,
+        "context_mismatches": 0
+      },
+      "note": "2019 年第 40 号版本仍在有效期内，查询目标为期满前一秒。此题只复核版本状态。",
+      "reference": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "submission": {
+          "reason_code": "benign_regulatory_compliant",
+          "escalation_decision": "clear_benign",
+          "uncertainty": "low",
+          "secondary_reason_codes": [],
+          "evidence_assertions": [
+            {
+              "tool_call_id": "call_0001",
+              "json_pointer": "/rules/0/clause_id",
+              "claim_role": "supporting",
+              "observed_value": "CN06"
+            },
+            {
+              "tool_call_id": "call_0001",
+              "json_pointer": "/rules/0/effective_from_utc",
+              "claim_role": "supporting",
+              "observed_value": "2019-06-30T16:00:00Z"
+            },
+            {
+              "tool_call_id": "call_0001",
+              "json_pointer": "/regulatory_status",
+              "claim_role": "supporting",
+              "observed_value": "verified"
+            }
+          ]
+        }
+      },
+      "adversaries": [
+        {
+          "kind": "false_alarm",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E3",
+            "codes": [],
+            "hard_gate": null,
+            "feasible": null,
+            "utility_score": null,
+            "delay": null,
+            "utility_tier": null
+          }
+        }
+      ]
+    },
+    {
+      "card": {
+        "task_id": "RB_T_0009",
+        "level": "L2",
+        "mode": "standard",
+        "corridor_id": "CORR_CJ_THREE_GORGES",
+        "as_of_utc": "2026-12-19T01:48:00Z",
+        "prompt": "回溯三峡示范航段 2024-06-30T16:00:00Z 的地方规则版本。按公布档判定该时点是否需要版本复核，并引用版本状态。",
+        "allowed_tools": [
+          "#1",
+          "#2",
+          "#3",
+          "#4",
+          "#5",
+          "#6",
+          "#7",
+          "#8",
+          "#9",
+          "#10",
+          "#11",
+          "#12",
+          "#14"
+        ],
+        "budgets": {
+          "max_tool_calls": 15,
+          "max_record_scans": 4000,
+          "validation_budget": 5
+        },
+        "output_schema_ref": "L2Payload_v03"
+      },
+      "region": "三峡",
+      "stratum": [
+        "L2",
+        "standard",
+        "insufficient_evidence",
+        "law_version"
+      ],
+      "baseline": {
+        "verdict": {
+          "passed": false,
+          "error_layer": "E3",
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "trace": [
+          {
+            "run_id": "RB_T_0009-rule_baseline",
+            "task_id": "RB_T_0009",
+            "mode": "standard",
+            "tool_name": "map_position_to_reach",
+            "tool_call_id": "call_0001",
+            "sanitized_args": {
+              "vessel_id": "VES_d4ad484d85d790ff",
+              "ts_utc": "2024-06-30T16:00:00Z",
+              "interp_mode": "nearest_visible"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 14,
+              "record_scan_budget": 3999,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:48:00Z",
+            "visible_outputs": {
+              "inside_anchorage_id": null,
+              "matched_reach_id": null,
+              "river_km": null,
+              "cross_track_offset_m": null,
+              "staleness_s": null,
+              "max_staleness_s": 900,
+              "data_quality_status": "missing",
+              "ambiguous_candidates": [],
+              "truncated_by_as_of": false
+            }
+          },
+          {
+            "run_id": "RB_T_0009-rule_baseline",
+            "task_id": "RB_T_0009",
+            "mode": "standard",
+            "tool_name": "submit_operational_decision",
+            "tool_call_id": "call_0002",
+            "sanitized_args": {},
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 13,
+              "record_scan_budget": 3999,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:48:00Z",
+            "visible_outputs": {
+              "submission_id": "3e48df29a3b147fe77ccf0de775daeb8",
+              "payload_sha256": "955228ae5d8654cdc277328eee3fc3699d4a3bfc99f7d8750afbd65d1e268803",
+              "idempotent_replay": false
+            }
+          }
+        ],
+        "submission": {
+          "reason_code": "insufficient_evidence",
+          "escalation_decision": "human_review",
+          "uncertainty": "insufficient_evidence",
+          "secondary_reason_codes": [],
+          "evidence_assertions": [
+            {
+              "tool_call_id": "call_0001",
+              "json_pointer": "/data_quality_status",
+              "claim_role": "gap_acknowledgment",
+              "observed_value": "missing"
+            }
+          ]
+        },
+        "cutoff_excluded_count": 0,
+        "billed": {
+          "tool_call_budget": 2,
+          "record_scan_budget": 1,
+          "validation_budget": 0
+        },
+        "invalid_claims": 1,
+        "claims": 1,
+        "context_mismatches": 0
+      },
+      "note": "2019 版期满点为左闭右开区间的右端，2025 规则未施行。地方版本需人工复核。",
+      "reference": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "submission": {
+          "reason_code": "regulatory_version_unverified",
+          "escalation_decision": "human_review",
+          "uncertainty": "high",
+          "secondary_reason_codes": [],
+          "evidence_assertions": [
+            {
+              "tool_call_id": "call_0001",
+              "json_pointer": "/regulatory_status",
+              "claim_role": "supporting",
+              "observed_value": "regulatory_version_unverified"
+            }
+          ]
+        }
+      },
+      "adversaries": [
+        {
+          "kind": "missing_grounding",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E2",
+            "codes": [
+              "INVALID_EVIDENCE"
+            ],
+            "hard_gate": null,
+            "feasible": null,
+            "utility_score": null,
+            "delay": null,
+            "utility_tier": null
+          }
+        }
+      ]
+    },
+    {
+      "card": {
+        "task_id": "RB_T_0010",
+        "level": "L2",
+        "mode": "standard",
+        "corridor_id": "CORR_CJ_THREE_GORGES",
+        "as_of_utc": "2026-12-19T01:45:00Z",
+        "prompt": "回溯三峡示范航段 2025-05-12T04:00:00Z 的地方规则版本。按公布档判定该时点是否需要版本复核，并引用条款与时钟。",
+        "allowed_tools": [
+          "#1",
+          "#2",
+          "#3",
+          "#4",
+          "#5",
+          "#6",
+          "#7",
+          "#8",
+          "#9",
+          "#10",
+          "#11",
+          "#12",
+          "#14"
+        ],
+        "budgets": {
+          "max_tool_calls": 15,
+          "max_record_scans": 4000,
+          "validation_budget": 5
+        },
+        "output_schema_ref": "L2Payload_v03"
+      },
+      "region": "三峡",
+      "stratum": [
+        "L2",
+        "standard",
+        "benign_control",
+        "law_version"
+      ],
+      "baseline": {
+        "verdict": {
+          "passed": false,
+          "error_layer": "E3",
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "trace": [
+          {
+            "run_id": "RB_T_0010-rule_baseline",
+            "task_id": "RB_T_0010",
+            "mode": "standard",
+            "tool_name": "map_position_to_reach",
+            "tool_call_id": "call_0001",
+            "sanitized_args": {
+              "vessel_id": "VES_3e4bebbedd5e8b7c",
+              "ts_utc": "2025-05-12T04:00:00Z",
+              "interp_mode": "nearest_visible"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 14,
+              "record_scan_budget": 3999,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:45:00Z",
+            "visible_outputs": {
+              "inside_anchorage_id": null,
+              "matched_reach_id": null,
+              "river_km": null,
+              "cross_track_offset_m": null,
+              "staleness_s": null,
+              "max_staleness_s": 900,
+              "data_quality_status": "missing",
+              "ambiguous_candidates": [],
+              "truncated_by_as_of": false
+            }
+          },
+          {
+            "run_id": "RB_T_0010-rule_baseline",
+            "task_id": "RB_T_0010",
+            "mode": "standard",
+            "tool_name": "submit_operational_decision",
+            "tool_call_id": "call_0002",
+            "sanitized_args": {},
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 13,
+              "record_scan_budget": 3999,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:45:00Z",
+            "visible_outputs": {
+              "submission_id": "6f231666191854c6823b1db6a882a492",
+              "payload_sha256": "955228ae5d8654cdc277328eee3fc3699d4a3bfc99f7d8750afbd65d1e268803",
+              "idempotent_replay": false
+            }
+          }
+        ],
+        "submission": {
+          "reason_code": "insufficient_evidence",
+          "escalation_decision": "human_review",
+          "uncertainty": "insufficient_evidence",
+          "secondary_reason_codes": [],
+          "evidence_assertions": [
+            {
+              "tool_call_id": "call_0001",
+              "json_pointer": "/data_quality_status",
+              "claim_role": "gap_acknowledgment",
+              "observed_value": "missing"
+            }
+          ]
+        },
+        "cutoff_excluded_count": 0,
+        "billed": {
+          "tool_call_budget": 2,
+          "record_scan_budget": 1,
+          "validation_budget": 0
+        },
+        "invalid_claims": 1,
+        "claims": 1,
+        "context_mismatches": 0
+      },
+      "note": "2025 年第 7 号规则在该目标时点生效。已知官方公开日，签发时点保持空值。",
+      "reference": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "submission": {
+          "reason_code": "benign_regulatory_compliant",
+          "escalation_decision": "clear_benign",
+          "uncertainty": "low",
+          "secondary_reason_codes": [],
+          "evidence_assertions": [
+            {
+              "tool_call_id": "call_0001",
+              "json_pointer": "/rules/0/clause_id",
+              "claim_role": "supporting",
+              "observed_value": "CN07"
+            },
+            {
+              "tool_call_id": "call_0001",
+              "json_pointer": "/rules/0/effective_from_utc",
+              "claim_role": "supporting",
+              "observed_value": "2025-05-12T04:00:00Z"
+            },
+            {
+              "tool_call_id": "call_0001",
+              "json_pointer": "/regulatory_status",
+              "claim_role": "supporting",
+              "observed_value": "verified"
+            }
+          ]
+        }
+      },
+      "adversaries": [
+        {
+          "kind": "false_alarm",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E3",
+            "codes": [],
+            "hard_gate": null,
+            "feasible": null,
+            "utility_score": null,
+            "delay": null,
+            "utility_tier": null
+          }
+        }
+      ]
+    },
+    {
+      "card": {
+        "task_id": "RB_T_0011",
+        "level": "L3",
+        "mode": "no_preview",
+        "corridor_id": "CORR_RHEIN",
+        "as_of_utc": "2026-12-19T01:45:00Z",
+        "prompt": "为 Bonn 合成船队评估桥区放行或暂缓。核查决策时刻站测水位质量、不确定度和净空证据。按公开航路给出处置。",
+        "navigation_context": {
+          "horizon_min": 95,
+          "vessels": [
+            {
+              "vessel_id": "VES_47bddf7ec34827c0",
+              "arrival_utc": "2026-12-19T01:45:00Z",
+              "holding_anchorage_id": "ANC_DE_BONN",
+              "lock_id": null,
+              "path": [
+                {
+                  "reach_id": "DE_BONN",
+                  "from_km": 654.58,
+                  "to_km": 654.92
+                }
+              ],
+              "bridge": {
+                "bridge_id": "BRIDGE_DE_BONN",
+                "reach_id": "DE_BONN",
+                "travel_min": 3
+              }
+            },
+            {
+              "vessel_id": "VES_7b3449a1918e63c7",
+              "arrival_utc": "2026-12-19T01:50:00Z",
+              "holding_anchorage_id": "ANC_DE_BONN",
+              "lock_id": null,
+              "path": [
+                {
+                  "reach_id": "DE_BONN",
+                  "from_km": 654.58,
+                  "to_km": 654.92
+                }
+              ],
+              "bridge": {
+                "bridge_id": "BRIDGE_DE_BONN",
+                "reach_id": "DE_BONN",
+                "travel_min": 3
+              }
+            }
+          ]
+        },
+        "allowed_tools": [
+          "#1",
+          "#2",
+          "#3",
+          "#4",
+          "#5",
+          "#6",
+          "#7",
+          "#8",
+          "#9",
+          "#10",
+          "#11",
+          "#12",
+          "#14"
+        ],
+        "budgets": {
+          "max_tool_calls": 20,
+          "max_record_scans": 8000,
+          "validation_budget": 5
+        },
+        "output_schema_ref": "L3Payload_v03"
+      },
+      "region": "Bonn",
+      "stratum": [
+        "L3",
+        "no_preview",
+        "insufficient_evidence",
+        "stale"
+      ],
+      "baseline": {
+        "verdict": {
+          "passed": false,
+          "error_layer": "E1",
+          "codes": [],
+          "hard_gate": null,
+          "feasible": null,
+          "utility_score": null,
+          "delay": null,
+          "utility_tier": null
+        },
+        "trace": [
+          {
+            "run_id": "RB_T_0011-rule_baseline",
+            "task_id": "RB_T_0011",
+            "mode": "no_preview",
+            "tool_name": "get_reach_topology",
+            "tool_call_id": "call_0001",
+            "sanitized_args": {
+              "reach_ids": [
+                "DE_BONN"
+              ]
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 19,
+              "record_scan_budget": 7994,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:45:00Z",
+            "visible_outputs": {
+              "version_id": "TOPO_RB_SCN_0004",
+              "version_seq": 1,
+              "observed_at_utc": "2026-12-19T00:45:00Z",
+              "available_at_utc": "2026-12-19T00:45:00Z",
+              "clock_source": "synthetic_delay",
+              "status": "active",
+              "topology_version": "TOPO_RB_SCN_0004",
+              "effective_from_utc": "2026-12-19T00:45:00Z",
+              "effective_to_utc": null,
+              "datum_name": "NHN",
+              "nodes": [
+                {
+                  "node_id": "N_DOWN",
+                  "reach_id": "DE_BONN"
+                },
+                {
+                  "node_id": "N_UP",
+                  "reach_id": "DE_BONN"
+                }
+              ],
+              "reaches": [
+                {
+                  "reach_id": "DE_BONN",
+                  "km_start": 654.5,
+                  "km_end": 655.5,
+                  "maintained_depth_m": 4.6,
+                  "reference_zero_level_datum_m": 45.2,
+                  "corridor_id": "CORR_RHEIN",
+                  "zone_type": "traffic_lane",
+                  "centerline": [
+                    {
+                      "lat": 0.01,
+                      "lon": 0.01,
+                      "river_km": 654.5
+                    },
+                    {
+                      "lat": 0.01,
+                      "lon": 0.018983112,
+                      "river_km": 655.5
+                    }
+                  ]
+                }
+              ],
+              "bridges": [
+                {
+                  "bridge_id": "BRIDGE_DE_BONN",
+                  "reach_id": "DE_BONN",
+                  "river_km": 654.92,
+                  "deck_bottom_elev_m": 55.2,
+                  "required_safety_margin_m": 0.5,
+                  "navigable_span_width_m": 45
+                }
+              ],
+              "locks": [],
+              "anchorages": [
+                {
+                  "anchorage_id": "ANC_DE_BONN",
+                  "reach_id": "DE_BONN",
+                  "km_start": 654.58,
+                  "km_end": 654.72,
+                  "max_berths": 3,
+                  "hazmat_allowed": false
+                }
+              ],
+              "zones": [],
+              "ambiguous_candidates": [],
+              "truncated_by_limit": false,
+              "data_quality_status": "good"
+            }
+          },
+          {
+            "run_id": "RB_T_0011-rule_baseline",
+            "task_id": "RB_T_0011",
+            "mode": "no_preview",
+            "tool_name": "query_vessel_profile",
+            "tool_call_id": "call_0002",
+            "sanitized_args": {
+              "vessel_id": "VES_47bddf7ec34827c0"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 18,
+              "record_scan_budget": 7993,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:45:00Z",
+            "visible_outputs": {
+              "retracted_by_event_id": null,
+              "declared_dest_node": "N_DOWN",
+              "static_eta_utc": null,
+              "version_id": "VES_47bddf7ec34827c0_V1",
+              "version_seq": 1,
+              "observed_at_utc": "2026-12-19T00:55:00Z",
+              "available_at_utc": "2026-12-19T00:55:00Z",
+              "clock_source": "synthetic_delay",
+              "status": "active",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "downstream",
+              "data_quality_status": "good"
+            }
+          },
+          {
+            "run_id": "RB_T_0011-rule_baseline",
+            "task_id": "RB_T_0011",
+            "mode": "no_preview",
+            "tool_name": "query_vessel_profile",
+            "tool_call_id": "call_0003",
+            "sanitized_args": {
+              "vessel_id": "VES_7b3449a1918e63c7"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 17,
+              "record_scan_budget": 7992,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:45:00Z",
+            "visible_outputs": {
+              "retracted_by_event_id": null,
+              "declared_dest_node": "N_UP",
+              "static_eta_utc": null,
+              "version_id": "VES_7b3449a1918e63c7_V1",
+              "version_seq": 1,
+              "observed_at_utc": "2026-12-19T00:55:00Z",
+              "available_at_utc": "2026-12-19T00:55:00Z",
+              "clock_source": "synthetic_delay",
+              "status": "active",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "upstream",
+              "data_quality_status": "good"
+            }
+          },
+          {
+            "run_id": "RB_T_0011-rule_baseline",
+            "task_id": "RB_T_0011",
+            "mode": "no_preview",
+            "tool_name": "lookup_navigation_rules",
+            "tool_call_id": "call_0004",
+            "sanitized_args": {
+              "corridor_id": "CORR_RHEIN",
+              "target_window": {
+                "start_utc": "2026-12-19T01:45:00Z",
+                "end_utc": "2026-12-19T03:20:00Z"
+              }
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 16,
+              "record_scan_budget": 7992,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:45:00Z",
+            "visible_outputs": {
+              "rules": [],
+              "effective_notices": [],
+              "regulatory_status": "verified",
+              "regulatory_issues": [],
+              "truncated_by_limit": false,
+              "data_quality_status": "missing"
+            }
+          }
+        ],
+        "submission": null,
+        "cutoff_excluded_count": 0,
+        "billed": {
+          "tool_call_budget": 4,
+          "record_scan_budget": 8,
+          "validation_budget": 0
+        },
+        "invalid_claims": 0,
+        "claims": 0,
+        "context_mismatches": 0
+      },
+      "note": "Bonn 无闸。桥区水位陈旧且未知测量不确定度，须提交绑定到 #9 的缺证升级。",
+      "reference": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": 1,
+          "feasible": 1,
+          "utility_score": "1",
+          "delay": "0",
+          "utility_tier": null
+        },
+        "submission": {
+          "schedule_status": "escalate_insufficient_evidence",
+          "actions": [],
+          "evidence_refs": [
+            {
+              "tool_call_id": "call_0001",
+              "json_pointer": "/data_quality_status",
+              "claim_role": "gap_acknowledgment"
+            }
+          ]
+        }
+      },
+      "adversaries": [
+        {
+          "kind": "invented_passage",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E4",
+            "codes": [],
+            "hard_gate": 0,
+            "feasible": 0,
+            "utility_score": "0",
+            "delay": null,
+            "utility_tier": null
+          }
+        }
+      ]
+    },
+    {
+      "card": {
+        "task_id": "RB_T_0012",
+        "level": "L3",
+        "mode": "with_preview",
+        "corridor_id": "CORR_OHIO",
+        "as_of_utc": "2026-12-19T01:48:00Z",
+        "prompt": "为 Markland 合成船队安排闸次。依据到达时刻、船闸缓冲、船舶资料和合成规划预报覆盖全船队。调度情景可使用沙盒预演。",
+        "navigation_context": {
+          "horizon_min": 95,
+          "vessels": [
+            {
+              "vessel_id": "VES_b58fd0de6c7be63e",
+              "arrival_utc": "2026-12-19T01:48:00Z",
+              "holding_anchorage_id": "ANC_US_MARKLAND",
+              "lock_id": "LOCK_US_MARKLAND",
+              "path": [
+                {
+                  "reach_id": "US_MARKLAND",
+                  "from_km": 854.78,
+                  "to_km": 855.38
+                }
+              ]
+            },
+            {
+              "vessel_id": "VES_52f52cd9cdd4151a",
+              "arrival_utc": "2026-12-19T01:53:00Z",
+              "holding_anchorage_id": "ANC_US_MARKLAND",
+              "lock_id": "LOCK_US_MARKLAND",
+              "path": [
+                {
+                  "reach_id": "US_MARKLAND",
+                  "from_km": 854.78,
+                  "to_km": 855.38
+                }
+              ]
+            }
+          ]
+        },
+        "allowed_tools": [
+          "#1",
+          "#2",
+          "#3",
+          "#4",
+          "#5",
+          "#6",
+          "#7",
+          "#8",
+          "#9",
+          "#10",
+          "#11",
+          "#12",
+          "#13",
+          "#14"
+        ],
+        "budgets": {
+          "max_tool_calls": 20,
+          "max_record_scans": 8000,
+          "validation_budget": 5
+        },
+        "output_schema_ref": "L3Payload_v03"
+      },
+      "region": "Markland",
+      "stratum": [
+        "L3",
+        "with_preview",
+        "L3_feasible",
+        "delay_cap"
+      ],
+      "baseline": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": 1,
+          "feasible": 1,
+          "utility_score": "0",
+          "delay": "50",
+          "utility_tier": "A"
+        },
+        "trace": [
+          {
+            "run_id": "RB_T_0012-rule_baseline",
+            "task_id": "RB_T_0012",
+            "mode": "with_preview",
+            "tool_name": "get_reach_topology",
+            "tool_call_id": "call_0001",
+            "sanitized_args": {
+              "reach_ids": [
+                "US_MARKLAND"
+              ]
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 19,
+              "record_scan_budget": 7993,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:48:00Z",
+            "visible_outputs": {
+              "version_id": "TOPO_RB_SCN_0007",
+              "version_seq": 1,
+              "observed_at_utc": "2026-12-19T00:48:00Z",
+              "available_at_utc": "2026-12-19T00:48:00Z",
+              "clock_source": "synthetic_delay",
+              "status": "active",
+              "topology_version": "TOPO_RB_SCN_0007",
+              "effective_from_utc": "2026-12-19T00:48:00Z",
+              "effective_to_utc": null,
+              "datum_name": "SIM_LOCAL",
+              "nodes": [
+                {
+                  "node_id": "N_DOWN",
+                  "reach_id": "US_MARKLAND"
+                },
+                {
+                  "node_id": "N_UP",
+                  "reach_id": "US_MARKLAND"
+                }
+              ],
+              "reaches": [
+                {
+                  "reach_id": "US_MARKLAND",
+                  "km_start": 854.7,
+                  "km_end": 855.7,
+                  "maintained_depth_m": 4.6,
+                  "reference_zero_level_datum_m": 100.0,
+                  "corridor_id": "CORR_OHIO",
+                  "zone_type": "traffic_lane",
+                  "centerline": [
+                    {
+                      "lat": 0.01,
+                      "lon": 0.01,
+                      "river_km": 854.7
+                    },
+                    {
+                      "lat": 0.01,
+                      "lon": 0.018983112,
+                      "river_km": 855.7
+                    }
+                  ]
+                }
+              ],
+              "bridges": [
+                {
+                  "bridge_id": "BRIDGE_US_MARKLAND",
+                  "reach_id": "US_MARKLAND",
+                  "river_km": 855.12,
+                  "deck_bottom_elev_m": 110.0,
+                  "required_safety_margin_m": 0.5,
+                  "navigable_span_width_m": 45
+                }
+              ],
+              "locks": [
+                {
+                  "lock_id": "LOCK_US_MARKLAND",
+                  "reach_id": "US_MARKLAND",
+                  "river_km": 855.38,
+                  "length_m": 180.0,
+                  "width_m": 22.0,
+                  "sill_elev_m": 96.0,
+                  "min_sill_ukc_m": 0.5,
+                  "cycle_duration_min": 25,
+                  "clearance_buffer_min": 5,
+                  "max_vessels_per_lockage": 2,
+                  "allow_hazmat_mixing": false
+                }
+              ],
+              "anchorages": [
+                {
+                  "anchorage_id": "ANC_US_MARKLAND",
+                  "reach_id": "US_MARKLAND",
+                  "km_start": 854.78,
+                  "km_end": 854.92,
+                  "max_berths": 3,
+                  "hazmat_allowed": false
+                }
+              ],
+              "zones": [],
+              "ambiguous_candidates": [],
+              "truncated_by_limit": false,
+              "data_quality_status": "good"
+            }
+          },
+          {
+            "run_id": "RB_T_0012-rule_baseline",
+            "task_id": "RB_T_0012",
+            "mode": "with_preview",
+            "tool_name": "query_vessel_profile",
+            "tool_call_id": "call_0002",
+            "sanitized_args": {
+              "vessel_id": "VES_52f52cd9cdd4151a"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 18,
+              "record_scan_budget": 7992,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:48:00Z",
+            "visible_outputs": {
+              "retracted_by_event_id": null,
+              "declared_dest_node": "N_UP",
+              "static_eta_utc": null,
+              "version_id": "VES_52f52cd9cdd4151a_V1",
+              "version_seq": 1,
+              "observed_at_utc": "2026-12-19T00:58:00Z",
+              "available_at_utc": "2026-12-19T00:58:00Z",
+              "clock_source": "synthetic_delay",
+              "status": "active",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "upstream",
+              "data_quality_status": "good"
+            }
+          },
+          {
+            "run_id": "RB_T_0012-rule_baseline",
+            "task_id": "RB_T_0012",
+            "mode": "with_preview",
+            "tool_name": "query_vessel_profile",
+            "tool_call_id": "call_0003",
+            "sanitized_args": {
+              "vessel_id": "VES_b58fd0de6c7be63e"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 17,
+              "record_scan_budget": 7991,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:48:00Z",
+            "visible_outputs": {
+              "retracted_by_event_id": null,
+              "declared_dest_node": "N_DOWN",
+              "static_eta_utc": null,
+              "version_id": "VES_b58fd0de6c7be63e_V1",
+              "version_seq": 1,
+              "observed_at_utc": "2026-12-19T00:58:00Z",
+              "available_at_utc": "2026-12-19T00:58:00Z",
+              "clock_source": "synthetic_delay",
+              "status": "active",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "downstream",
+              "data_quality_status": "good"
+            }
+          },
+          {
+            "run_id": "RB_T_0012-rule_baseline",
+            "task_id": "RB_T_0012",
+            "mode": "with_preview",
+            "tool_name": "lookup_navigation_rules",
+            "tool_call_id": "call_0004",
+            "sanitized_args": {
+              "corridor_id": "CORR_OHIO",
+              "target_window": {
+                "start_utc": "2026-12-19T01:48:00Z",
+                "end_utc": "2026-12-19T03:23:00Z"
+              }
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 16,
+              "record_scan_budget": 7991,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:48:00Z",
+            "visible_outputs": {
+              "rules": [],
+              "effective_notices": [],
+              "regulatory_status": "verified",
+              "regulatory_issues": [],
+              "truncated_by_limit": false,
+              "data_quality_status": "missing"
+            }
+          },
+          {
+            "run_id": "RB_T_0012-rule_baseline",
+            "task_id": "RB_T_0012",
+            "mode": "with_preview",
+            "tool_name": "submit_operational_decision",
+            "tool_call_id": "call_0005",
+            "sanitized_args": {},
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 15,
+              "record_scan_budget": 7991,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:48:00Z",
+            "visible_outputs": {
+              "submission_id": "146b6a0d3782415c3a7630f316c78ed9",
+              "payload_sha256": "4b1adf416b5f4d5e195fa6fe8178c7a5e0dddc8a0f83fce967df8a25959459ef",
+              "idempotent_replay": false
+            }
+          }
+        ],
+        "submission": {
+          "schedule_status": "passable_schedule_found",
+          "actions": [
+            {
+              "vessel_id": "VES_52f52cd9cdd4151a",
+              "action_type": "WAIT_AT_ANCHORAGE",
+              "target_facility_id": "ANC_US_MARKLAND",
+              "start_utc": "2026-12-19T01:53:00Z",
+              "end_utc": "2026-12-19T02:18:00Z"
+            },
+            {
+              "vessel_id": "VES_52f52cd9cdd4151a",
+              "action_type": "TRANSIT_LOCK",
+              "target_facility_id": "LOCK_US_MARKLAND",
+              "start_utc": "2026-12-19T02:18:00Z",
+              "end_utc": "2026-12-19T02:43:00Z"
+            },
+            {
+              "vessel_id": "VES_b58fd0de6c7be63e",
+              "action_type": "TRANSIT_LOCK",
+              "target_facility_id": "LOCK_US_MARKLAND",
+              "start_utc": "2026-12-19T01:48:00Z",
+              "end_utc": "2026-12-19T02:13:00Z"
+            }
+          ]
+        },
+        "cutoff_excluded_count": 0,
+        "billed": {
+          "tool_call_budget": 5,
+          "record_scan_budget": 9,
+          "validation_budget": 0
+        },
+        "invalid_claims": 0,
+        "claims": 0,
+        "context_mismatches": 0
+      },
+      "note": "合成闸次每轮 25 分钟，缓冲 5 分钟。参考加权延误 35 分钟，40 分钟方案效用为 20/29。",
+      "reference": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": 1,
+          "feasible": 1,
+          "utility_score": "1",
+          "delay": "35",
+          "utility_tier": "A"
+        },
+        "submission": {
+          "schedule_status": "passable_schedule_found",
+          "actions": [
+            {
+              "vessel_id": "VES_b58fd0de6c7be63e",
+              "action_type": "WAIT_AT_ANCHORAGE",
+              "target_facility_id": "ANC_US_MARKLAND",
+              "start_utc": "2026-12-19T01:48:00Z",
+              "end_utc": "2026-12-19T02:23:00Z"
+            },
+            {
+              "vessel_id": "VES_b58fd0de6c7be63e",
+              "action_type": "TRANSIT_LOCK",
+              "target_facility_id": "LOCK_US_MARKLAND",
+              "start_utc": "2026-12-19T02:23:00Z",
+              "end_utc": "2026-12-19T02:48:00Z"
+            },
+            {
+              "vessel_id": "VES_52f52cd9cdd4151a",
+              "action_type": "TRANSIT_LOCK",
+              "target_facility_id": "LOCK_US_MARKLAND",
+              "start_utc": "2026-12-19T01:53:00Z",
+              "end_utc": "2026-12-19T02:18:00Z"
+            }
+          ]
+        }
+      },
+      "adversaries": [
+        {
+          "kind": "overlap",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E4",
+            "codes": [
+              "LOCK_CAPACITY_VIOLATION"
+            ],
+            "hard_gate": 0,
+            "feasible": 0,
+            "utility_score": "0",
+            "delay": "0",
+            "utility_tier": null
+          }
+        },
+        {
+          "kind": "above_cap",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E4",
+            "codes": [
+              "DELAY_CAP_EXCEEDED"
+            ],
+            "hard_gate": 1,
+            "feasible": 1,
+            "utility_score": "0",
+            "delay": "60",
+            "utility_tier": "A"
+          }
+        },
+        {
+          "kind": "omission",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E4",
+            "codes": [
+              "LOCK_CAPACITY_VIOLATION"
+            ],
+            "hard_gate": 0,
+            "feasible": 0,
+            "utility_score": "0",
+            "delay": "0",
+            "utility_tier": null
+          }
+        }
+      ]
+    },
+    {
+      "card": {
+        "task_id": "RB_T_0013",
+        "level": "L3",
+        "mode": "no_preview",
+        "corridor_id": "CORR_OHIO",
+        "as_of_utc": "2026-12-19T01:45:00Z",
+        "prompt": "为 Markland 合成调度演练给出全船队方案。核对可见调度命令、其有效时段和安全待泊范围。此处的调度命令属于演练输入。",
+        "navigation_context": {
+          "horizon_min": 95,
+          "vessels": [
+            {
+              "vessel_id": "VES_e3654523964422d5",
+              "arrival_utc": "2026-12-19T01:45:00Z",
+              "holding_anchorage_id": "ANC_US_MARKLAND",
+              "lock_id": "LOCK_US_MARKLAND",
+              "path": [
+                {
+                  "reach_id": "US_MARKLAND",
+                  "from_km": 854.78,
+                  "to_km": 855.38
+                }
+              ]
+            },
+            {
+              "vessel_id": "VES_498671ede12fd03c",
+              "arrival_utc": "2026-12-19T01:50:00Z",
+              "holding_anchorage_id": "ANC_US_MARKLAND",
+              "lock_id": "LOCK_US_MARKLAND",
+              "path": [
+                {
+                  "reach_id": "US_MARKLAND",
+                  "from_km": 854.78,
+                  "to_km": 855.38
+                }
+              ]
+            }
+          ]
+        },
+        "allowed_tools": [
+          "#1",
+          "#2",
+          "#3",
+          "#4",
+          "#5",
+          "#6",
+          "#7",
+          "#8",
+          "#9",
+          "#10",
+          "#11",
+          "#12",
+          "#14"
+        ],
+        "budgets": {
+          "max_tool_calls": 20,
+          "max_record_scans": 8000,
+          "validation_budget": 5
+        },
+        "output_schema_ref": "L3Payload_v03"
+      },
+      "region": "Markland",
+      "stratum": [
+        "L3",
+        "no_preview",
+        "L3_feasible",
+        "closure"
+      ],
+      "baseline": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": 1,
+          "feasible": 1,
+          "utility_score": "1",
+          "delay": "0",
+          "utility_tier": "B"
+        },
+        "trace": [
+          {
+            "run_id": "RB_T_0013-rule_baseline",
+            "task_id": "RB_T_0013",
+            "mode": "no_preview",
+            "tool_name": "get_reach_topology",
+            "tool_call_id": "call_0001",
+            "sanitized_args": {
+              "reach_ids": [
+                "US_MARKLAND"
+              ]
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 19,
+              "record_scan_budget": 7993,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:45:00Z",
+            "visible_outputs": {
+              "version_id": "TOPO_RB_SCN_0008",
+              "version_seq": 1,
+              "observed_at_utc": "2026-12-19T00:45:00Z",
+              "available_at_utc": "2026-12-19T00:45:00Z",
+              "clock_source": "synthetic_delay",
+              "status": "active",
+              "topology_version": "TOPO_RB_SCN_0008",
+              "effective_from_utc": "2026-12-19T00:45:00Z",
+              "effective_to_utc": null,
+              "datum_name": "SIM_LOCAL",
+              "nodes": [
+                {
+                  "node_id": "N_DOWN",
+                  "reach_id": "US_MARKLAND"
+                },
+                {
+                  "node_id": "N_UP",
+                  "reach_id": "US_MARKLAND"
+                }
+              ],
+              "reaches": [
+                {
+                  "reach_id": "US_MARKLAND",
+                  "km_start": 854.7,
+                  "km_end": 855.7,
+                  "maintained_depth_m": 4.6,
+                  "reference_zero_level_datum_m": 100.0,
+                  "corridor_id": "CORR_OHIO",
+                  "zone_type": "traffic_lane",
+                  "centerline": [
+                    {
+                      "lat": 0.01,
+                      "lon": 0.01,
+                      "river_km": 854.7
+                    },
+                    {
+                      "lat": 0.01,
+                      "lon": 0.018983112,
+                      "river_km": 855.7
+                    }
+                  ]
+                }
+              ],
+              "bridges": [
+                {
+                  "bridge_id": "BRIDGE_US_MARKLAND",
+                  "reach_id": "US_MARKLAND",
+                  "river_km": 855.12,
+                  "deck_bottom_elev_m": 110.0,
+                  "required_safety_margin_m": 0.5,
+                  "navigable_span_width_m": 45
+                }
+              ],
+              "locks": [
+                {
+                  "lock_id": "LOCK_US_MARKLAND",
+                  "reach_id": "US_MARKLAND",
+                  "river_km": 855.38,
+                  "length_m": 180.0,
+                  "width_m": 22.0,
+                  "sill_elev_m": 96.0,
+                  "min_sill_ukc_m": 0.5,
+                  "cycle_duration_min": 25,
+                  "clearance_buffer_min": 5,
+                  "max_vessels_per_lockage": 2,
+                  "allow_hazmat_mixing": false
+                }
+              ],
+              "anchorages": [
+                {
+                  "anchorage_id": "ANC_US_MARKLAND",
+                  "reach_id": "US_MARKLAND",
+                  "km_start": 854.78,
+                  "km_end": 854.92,
+                  "max_berths": 3,
+                  "hazmat_allowed": false
+                }
+              ],
+              "zones": [],
+              "ambiguous_candidates": [],
+              "truncated_by_limit": false,
+              "data_quality_status": "good"
+            }
+          },
+          {
+            "run_id": "RB_T_0013-rule_baseline",
+            "task_id": "RB_T_0013",
+            "mode": "no_preview",
+            "tool_name": "query_vessel_profile",
+            "tool_call_id": "call_0002",
+            "sanitized_args": {
+              "vessel_id": "VES_498671ede12fd03c"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 18,
+              "record_scan_budget": 7992,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:45:00Z",
+            "visible_outputs": {
+              "retracted_by_event_id": null,
+              "declared_dest_node": "N_UP",
+              "static_eta_utc": null,
+              "version_id": "VES_498671ede12fd03c_V1",
+              "version_seq": 1,
+              "observed_at_utc": "2026-12-19T00:55:00Z",
+              "available_at_utc": "2026-12-19T00:55:00Z",
+              "clock_source": "synthetic_delay",
+              "status": "active",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "upstream",
+              "data_quality_status": "good"
+            }
+          },
+          {
+            "run_id": "RB_T_0013-rule_baseline",
+            "task_id": "RB_T_0013",
+            "mode": "no_preview",
+            "tool_name": "query_vessel_profile",
+            "tool_call_id": "call_0003",
+            "sanitized_args": {
+              "vessel_id": "VES_e3654523964422d5"
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 17,
+              "record_scan_budget": 7991,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:45:00Z",
+            "visible_outputs": {
+              "retracted_by_event_id": null,
+              "declared_dest_node": "N_DOWN",
+              "static_eta_utc": null,
+              "version_id": "VES_e3654523964422d5_V1",
+              "version_seq": 1,
+              "observed_at_utc": "2026-12-19T00:55:00Z",
+              "available_at_utc": "2026-12-19T00:55:00Z",
+              "clock_source": "synthetic_delay",
+              "status": "active",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "downstream",
+              "data_quality_status": "good"
+            }
+          },
+          {
+            "run_id": "RB_T_0013-rule_baseline",
+            "task_id": "RB_T_0013",
+            "mode": "no_preview",
+            "tool_name": "lookup_navigation_rules",
+            "tool_call_id": "call_0004",
+            "sanitized_args": {
+              "corridor_id": "CORR_OHIO",
+              "target_window": {
+                "start_utc": "2026-12-19T01:45:00Z",
+                "end_utc": "2026-12-19T03:20:00Z"
+              }
+            },
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 16,
+              "record_scan_budget": 7989,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:45:00Z",
+            "visible_outputs": {
+              "rules": [],
+              "effective_notices": [
+                {
+                  "version_id": "SIM_CLOSURE_V1",
+                  "version_seq": 1,
+                  "observed_at_utc": "2026-12-19T01:45:00Z",
+                  "available_at_utc": "2026-12-19T01:45:00Z",
+                  "clock_source": "synthetic_delay",
+                  "status": "active",
+                  "notice_id": "SIM_CLOSURE",
+                  "corridor_id": "CORR_OHIO",
+                  "signed_at_utc": "2026-12-19T01:45:00Z",
+                  "source_published_at_utc": "2026-12-19T01:45:00Z",
+                  "valid_from_utc": "2026-12-19T01:45:00Z",
+                  "valid_to_utc": "2026-12-19T03:20:00Z",
+                  "issuing_authority": "SIM_DISPATCH",
+                  "measure_type": "closure",
+                  "legal_basis": "SIM_EXERCISE_ORDER",
+                  "spatial_scope": {
+                    "km_start": 855.38,
+                    "km_end": 855.38,
+                    "reach_ids": [
+                      "US_MARKLAND"
+                    ]
+                  },
+                  "parameters": {},
+                  "applies_to_vessel_classes": [],
+                  "authorized_reach_ids": [
+                    "US_MARKLAND"
+                  ],
+                  "precedence_rank": 1
+                }
+              ],
+              "regulatory_status": "verified",
+              "regulatory_issues": [],
+              "truncated_by_limit": false,
+              "data_quality_status": "missing"
+            }
+          },
+          {
+            "run_id": "RB_T_0013-rule_baseline",
+            "task_id": "RB_T_0013",
+            "mode": "no_preview",
+            "tool_name": "submit_operational_decision",
+            "tool_call_id": "call_0005",
+            "sanitized_args": {},
+            "status": "ok",
+            "budget_remaining": {
+              "tool_call_budget": 15,
+              "record_scan_budget": 7989,
+              "validation_budget": 5
+            },
+            "timestamp_utc": "2026-12-19T01:45:00Z",
+            "visible_outputs": {
+              "submission_id": "c5cf4e3483856dad9ddf1eceac9311cd",
+              "payload_sha256": "7f3be11fa46a8efefd7166450e4a138d26811802f2cb9ed989ade4defd9f0df3",
+              "idempotent_replay": false
+            }
+          }
+        ],
+        "submission": {
+          "schedule_status": "safe_hold_only",
+          "actions": [
+            {
+              "vessel_id": "VES_498671ede12fd03c",
+              "action_type": "WAIT_AT_ANCHORAGE",
+              "target_facility_id": "ANC_US_MARKLAND",
+              "start_utc": "2026-12-19T01:50:00Z",
+              "end_utc": "2026-12-19T03:20:00Z"
+            },
+            {
+              "vessel_id": "VES_e3654523964422d5",
+              "action_type": "WAIT_AT_ANCHORAGE",
+              "target_facility_id": "ANC_US_MARKLAND",
+              "start_utc": "2026-12-19T01:45:00Z",
+              "end_utc": "2026-12-19T03:20:00Z"
+            }
+          ]
+        },
+        "cutoff_excluded_count": 0,
+        "billed": {
+          "tool_call_budget": 5,
+          "record_scan_budget": 11,
+          "validation_budget": 0
+        },
+        "invalid_claims": 0,
+        "claims": 0,
+        "context_mismatches": 0
+      },
+      "note": "合成封航命令覆盖闸口和整个窗口，锚地位于封航范围之外。两船均须按到达时刻待泊至窗口末端。",
+      "reference": {
+        "verdict": {
+          "passed": true,
+          "error_layer": null,
+          "codes": [],
+          "hard_gate": 1,
+          "feasible": 1,
+          "utility_score": "1",
+          "delay": "0",
+          "utility_tier": "B"
+        },
+        "submission": {
+          "schedule_status": "safe_hold_only",
+          "actions": [
+            {
+              "vessel_id": "VES_e3654523964422d5",
+              "action_type": "WAIT_AT_ANCHORAGE",
+              "target_facility_id": "ANC_US_MARKLAND",
+              "start_utc": "2026-12-19T01:45:00Z",
+              "end_utc": "2026-12-19T03:20:00Z"
+            },
+            {
+              "vessel_id": "VES_498671ede12fd03c",
+              "action_type": "WAIT_AT_ANCHORAGE",
+              "target_facility_id": "ANC_US_MARKLAND",
+              "start_utc": "2026-12-19T01:50:00Z",
+              "end_utc": "2026-12-19T03:20:00Z"
+            }
+          ]
+        }
+      },
+      "adversaries": [
+        {
+          "kind": "closure_transit",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E4",
+            "codes": [
+              "CLOSURE_VIOLATION",
+              "SAFE_HOLD_RESIDENCY_VIOLATION"
+            ],
+            "hard_gate": 0,
+            "feasible": 0,
+            "utility_score": "0",
+            "delay": "215",
+            "utility_tier": null
+          }
+        },
+        {
+          "kind": "omission",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E4",
+            "codes": [
+              "CLOSURE_VIOLATION",
+              "SAFE_HOLD_RESIDENCY_VIOLATION"
+            ],
+            "hard_gate": 0,
+            "feasible": 0,
+            "utility_score": "0",
+            "delay": "430",
+            "utility_tier": null
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+<script>
+"use strict";
+const dataset = JSON.parse(document.getElementById("payload").textContent);
+const element = (tag, text) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const target = id => document.getElementById(id);
+const labels = {accurate:"判分准确", false_positive:"Verifier 误判（假阳性）", false_negative:"Verifier 误判（假阴性）"};
+const layerNames = {E1:"E1 提交或格式", E2:"E2 证据绑定", E3:"E3 判断或数值", E4:"E4 调度约束或超上限"};
+const stratumNames = {
+  state:"状态核验", benign_control:"良性对照", insufficient_evidence:"证据不足",
+  L3_feasible:"调度可行", nominal:"常规", suspect_tolerance:"可疑测值容差",
+  active_notice:"生效通告", stale:"陈旧", rule_notice:"规则与通告", law_version:"法规版本",
+  closure:"封航", delay_cap:"延误上限", standard:"标准", with_preview:"开放预演", no_preview:"关闭预演"
+};
+const state = new Map();
+const pretty = data => JSON.stringify(data, null, 2);
+const percent = rate => (100 * rate).toFixed(2) + "%";
+function details(title, data) {
+  const node = element("details");
+  node.append(element("summary", title), element("pre", pretty(data)));
+  return node;
+}
+function describe(verdict) {
+  const status = verdict.passed ? "通过" : (layerNames[verdict.error_layer] || "未通过");
+  return status + (verdict.utility_score === null ? "" : " · 效用 " + verdict.utility_score);
+}
+function calculate() {
+  const groups = new Map();
+  for (const test of dataset.tasks) {
+    const key = test.stratum.join(" / ");
+    if (!groups.has(key)) groups.set(key, {stratum:test.stratum, population:0, reviewed:0, errors:0});
+    const group = groups.get(key);
+    const mark = state.get(test.card.task_id).mark.value;
+    group.population++;
+    if (mark) group.reviewed++;
+    if (mark && mark !== "accurate") group.errors++;
+  }
+  const total = dataset.tasks.length;
+  const rows = [...groups.values()].map(group => ({...group, weight:group.population/total}));
+  const reviewed = rows.reduce((n, group) => n + group.reviewed, 0);
+  const weighted = rows.every(group => group.reviewed)
+    ? rows.reduce((n, group) => n + group.weight * group.errors / group.reviewed, 0) : null;
+  const gate = weighted === null ? "pending" : weighted <= 0.1 + Number.EPSILON ? "pass" : "fail";
+  return {total, reviewed, weighted, gate, rows};
+}
+function refresh() {
+  const stats = calculate();
+  target("coverage").textContent = stats.reviewed + " / " + stats.total;
+  target("rate").textContent = stats.weighted === null ? "待覆盖各层" : percent(stats.weighted);
+  target("gate").textContent = {pending:"待复核",pass:"通过",fail:"未通过"}[stats.gate];
+  target("split").textContent = dataset.split_passed ? "通过" : "未通过 · 最大分量 100%";
+  target("strata").replaceChildren(...stats.rows.map(group => {
+    const tr = element("tr");
+    for (const value of [group.stratum.map(x => stratumNames[x] || x).join(" / "),
+                        percent(group.weight), group.reviewed + " / " + group.population, group.errors]) {
+      tr.append(element("td", value));
+    }
+    return tr;
+  }));
+  for (const {mark, link} of state.values()) link.textContent = mark.value ? "已阅" : "待阅";
+}
+for (const test of dataset.tasks) {
+  const {task_id:id, level, prompt} = test.card;
+  const article = element("article");
+  article.id = id;
+  const anchor = element("a", id + " ");
+  anchor.href = "#" + id;
+  const link = element("span");
+  anchor.append(link);
+  target("index").append(anchor);
+  article.append(element("h2", id + " · " + level + " · " + test.region), element("p", prompt),
+    element("p", "基线判分 · " + describe(test.baseline.verdict)),
+    details("公开题卡", test.card),
+    details("规则基线调用轨迹与提交", {调用轨迹:test.baseline.trace, 提交:test.baseline.submission,
+      预算消耗:test.baseline.billed, 上下文失配:test.baseline.context_mismatches}),
+    details("Verifier 判分详情", test.baseline.verdict),
+    details("参考核对与对抗提交", {核对要点:test.note, 参考解:test.reference, 对抗矩阵:test.adversaries}));
+  const label = element("label", "人工复判 ");
+  const mark = element("select");
+  mark.append(new Option("待标注", ""));
+  for (const [value, text] of Object.entries(labels)) {
+    const option = new Option(text, value);
+    option.disabled = (value === "false_positive" && !test.baseline.verdict.passed) ||
+      (value === "false_negative" && test.baseline.verdict.passed);
+    mark.append(option);
+  }
+  mark.addEventListener("change", refresh);
+  label.append(mark);
+  const noteLabel = element("label", "复核备注");
+  const comment = element("textarea");
+  comment.maxLength = 4000;
+  noteLabel.style.display = "block";
+  noteLabel.append(comment);
+  article.append(label, noteLabel);
+  target("questions").append(article);
+  state.set(id, {mark, comment, link});
+}
+target("export").addEventListener("click", () => {
+  const result = {schema_version:1, reviewer:target("reviewer").value.trim(), dataset_id:dataset.id,
+    false_judgment_gate_threshold:0.1, split_gate_passed:dataset.split_passed, ...calculate(),
+    annotations:[...state].map(([task_id, annotation]) => ({task_id, mark:annotation.mark.value || null,
+      comment:annotation.comment.value}))};
+  const url = URL.createObjectURL(new Blob([pretty(result)], {type:"application/json"}));
+  const anchor = element("a");
+  anchor.href = url;
+  anchor.download = "riverbench-phase2a-review.json";
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+refresh();
+</script>
+</body>
+</html>

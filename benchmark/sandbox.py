@@ -45,8 +45,10 @@ def _validate_navigation_context(context):
     seen = set()
     for vessel in context["vessels"]:
         closed(vessel, ("vessel_id", "arrival_utc", "lock_id", "holding_anchorage_id", "path"), ("bridge",))
-        for key in ("vessel_id", "lock_id", "holding_anchorage_id"):
+        for key in ("vessel_id", "holding_anchorage_id"):
             text(vessel[key])
+        text(vessel["lock_id"], nullable=True)
+        require(vessel["lock_id"] is not None or "bridge" in vessel)
         require(VESSEL_PATTERN.fullmatch(vessel["vessel_id"]) and vessel["vessel_id"] not in seen)
         seen.add(vessel["vessel_id"])
         utc(vessel["arrival_utc"])

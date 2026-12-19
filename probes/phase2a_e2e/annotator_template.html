@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>RiverBench · Phase 2a 判分抽检</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#182f38;background:#edf2ef;--ink:#182f38;--border:#c9d8d2;--muted:#435e5c;--accent:#075c50}
+*{box-sizing:border-box}body{margin:0}header{background:#123e3b;color:#fff;padding:2.3rem max(5vw,1.1rem)}
+header h1{font-size:clamp(1.5rem,4vw,2.45rem);line-height:1.2;margin:.2rem 0 .7rem}
+header p{max-width:58rem;margin:.35rem 0;color:#e2f3ed}
+main{max-width:1340px;margin:auto;padding:1.2rem max(3vw,.8rem) 3rem}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:.65rem;margin-bottom:1rem}
+.metric,article,.workspace,nav{background:#fff;border:1px solid var(--border);border-radius:.65rem}
+.metric{padding:.65rem .9rem}.metric b{display:block;font-size:1.2rem}
+.workspace{padding:.8rem;margin-bottom:1rem}
+.layout{display:grid;grid-template-columns:minmax(12rem,18%) minmax(0,1fr);gap:1rem;align-items:start}
+nav{padding:.6rem;position:sticky;top:.5rem}
+nav a{display:flex;justify-content:space-between;gap:.25rem;padding:.32rem .55rem;color:var(--accent);text-decoration:none;border-radius:.25rem}
+nav a:hover,nav a:focus-visible{background:#dff2e9;text-decoration:underline}
+article{padding:1rem;margin:0 0 .8rem;scroll-margin-top:.8rem}
+h2{font-size:1.15rem;margin:.1rem 0 .4rem}h3{font-size:1rem;margin:.5rem 0}
+p{margin:.4rem 0 .6rem}.muted{color:var(--muted)}
+details{padding:.35rem 0;border-top:1px solid var(--border)}summary{cursor:pointer;color:var(--accent);font-weight:600}
+pre{font:.84rem/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f5f3;padding:.65rem;border-radius:.4rem}
+label{display:inline-block;margin:.5rem .65rem .2rem 0}input,select,button,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #77968d;border-radius:.35rem;padding:.35rem .55rem}
+textarea{display:block;width:100%;min-height:3rem;margin-top:.25rem}
+button{background:var(--accent);color:white;cursor:pointer;padding:.4rem .8rem}
+input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #af6917;outline-offset:2px}
+table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4rem;text-align:left;border-bottom:1px solid var(--border)}
+@media(max-width:720px){.layout{grid-template-columns:1fr}nav{position:static;display:flex;flex-wrap:wrap;gap:.15rem}nav a{display:inline-block}th,td{padding:.2rem;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<header>
+<h1>RiverBench 判分抽检</h1>
+<p>逐题复算规则基线的提交，检查 Verifier 的通过结果及错因。参考解和反例可展开对照。</p>
+</header>
+<main>
+<section class="summary" aria-label="抽检统计" aria-live="polite">
+<div class="metric">已标注<b id="coverage"></b></div>
+<div class="metric">加权误判率<b id="rate"></b></div>
+<div class="metric">人工误判率闸门（≤ 10%）<b id="gate"></b></div>
+<div class="metric">数据切分闸门<b id="split"></b></div>
+</section>
+<section class="workspace">
+<label>评审标识 <input id="reviewer" autocomplete="off" maxlength="80"></label>
+<button type="button" id="export">导出审计 JSON</button>
+<p class="muted">每层权重按题库占比计算。各层至少完成一题后给出估计。导出保留逐题标注、覆盖和闸门结果，供独立双审汇总。</p>
+<details><summary>查看各层权重、覆盖和误判数</summary><table>
+<thead><tr><th>分层</th><th>权重</th><th>已复核 / 题数</th><th>误判数</th></tr></thead>
+<tbody id="strata"></tbody></table></details>
+</section>
+<div class="layout">
+<nav id="index" aria-label="题目索引"></nav>
+<section id="questions" aria-label="题目与基线轨迹"></section>
+</div>
+</main>
+<script id="payload" type="application/json">__AUDIT_PAYLOAD__</script>
+<script>
+"use strict";
+const dataset = JSON.parse(document.getElementById("payload").textContent);
+const element = (tag, text) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const target = id => document.getElementById(id);
+const labels = {accurate:"判分准确", false_positive:"Verifier 误判（假阳性）", false_negative:"Verifier 误判（假阴性）"};
+const layerNames = {E1:"E1 提交或格式", E2:"E2 证据绑定", E3:"E3 判断或数值", E4:"E4 调度约束或超上限"};
+const stratumNames = {
+  state:"状态核验", benign_control:"良性对照", insufficient_evidence:"证据不足",
+  L3_feasible:"调度可行", nominal:"常规", suspect_tolerance:"可疑测值容差",
+  active_notice:"生效通告", stale:"陈旧", rule_notice:"规则与通告", law_version:"法规版本",
+  closure:"封航", delay_cap:"延误上限", standard:"标准", with_preview:"开放预演", no_preview:"关闭预演"
+};
+const state = new Map();
+const pretty = data => JSON.stringify(data, null, 2);
+const percent = rate => (100 * rate).toFixed(2) + "%";
+function details(title, data) {
+  const node = element("details");
+  node.append(element("summary", title), element("pre", pretty(data)));
+  return node;
+}
+function describe(verdict) {
+  const status = verdict.passed ? "通过" : (layerNames[verdict.error_layer] || "未通过");
+  return status + (verdict.utility_score === null ? "" : " · 效用 " + verdict.utility_score);
+}
+function calculate() {
+  const groups = new Map();
+  for (const test of dataset.tasks) {
+    const key = test.stratum.join(" / ");
+    if (!groups.has(key)) groups.set(key, {stratum:test.stratum, population:0, reviewed:0, errors:0});
+    const group = groups.get(key);
+    const mark = state.get(test.card.task_id).mark.value;
+    group.population++;
+    if (mark) group.reviewed++;
+    if (mark && mark !== "accurate") group.errors++;
+  }
+  const total = dataset.tasks.length;
+  const rows = [...groups.values()].map(group => ({...group, weight:group.population/total}));
+  const reviewed = rows.reduce((n, group) => n + group.reviewed, 0);
+  const weighted = rows.every(group => group.reviewed)
+    ? rows.reduce((n, group) => n + group.weight * group.errors / group.reviewed, 0) : null;
+  const gate = weighted === null ? "pending" : weighted <= 0.1 + Number.EPSILON ? "pass" : "fail";
+  return {total, reviewed, weighted, gate, rows};
+}
+function refresh() {
+  const stats = calculate();
+  target("coverage").textContent = stats.reviewed + " / " + stats.total;
+  target("rate").textContent = stats.weighted === null ? "待覆盖各层" : percent(stats.weighted);
+  target("gate").textContent = {pending:"待复核",pass:"通过",fail:"未通过"}[stats.gate];
+  target("split").textContent = dataset.split_passed ? "通过" : "未通过 · 最大分量 100%";
+  target("strata").replaceChildren(...stats.rows.map(group => {
+    const tr = element("tr");
+    for (const value of [group.stratum.map(x => stratumNames[x] || x).join(" / "),
+                        percent(group.weight), group.reviewed + " / " + group.population, group.errors]) {
+      tr.append(element("td", value));
+    }
+    return tr;
+  }));
+  for (const {mark, link} of state.values()) link.textContent = mark.value ? "已阅" : "待阅";
+}
+for (const test of dataset.tasks) {
+  const {task_id:id, level, prompt} = test.card;
+  const article = element("article");
+  article.id = id;
+  const anchor = element("a", id + " ");
+  anchor.href = "#" + id;
+  const link = element("span");
+  anchor.append(link);
+  target("index").append(anchor);
+  article.append(element("h2", id + " · " + level + " · " + test.region), element("p", prompt),
+    element("p", "基线判分 · " + describe(test.baseline.verdict)),
+    details("公开题卡", test.card),
+    details("规则基线调用轨迹与提交", {调用轨迹:test.baseline.trace, 提交:test.baseline.submission,
+      预算消耗:test.baseline.billed, 上下文失配:test.baseline.context_mismatches}),
+    details("Verifier 判分详情", test.baseline.verdict),
+    details("参考核对与对抗提交", {核对要点:test.note, 参考解:test.reference, 对抗矩阵:test.adversaries}));
+  const label = element("label", "人工复判 ");
+  const mark = element("select");
+  mark.append(new Option("待标注", ""));
+  for (const [value, text] of Object.entries(labels)) {
+    const option = new Option(text, value);
+    option.disabled = (value === "false_positive" && !test.baseline.verdict.passed) ||
+      (value === "false_negative" && test.baseline.verdict.passed);
+    mark.append(option);
+  }
+  mark.addEventListener("change", refresh);
+  label.append(mark);
+  const noteLabel = element("label", "复核备注");
+  const comment = element("textarea");
+  comment.maxLength = 4000;
+  noteLabel.style.display = "block";
+  noteLabel.append(comment);
+  article.append(label, noteLabel);
+  target("questions").append(article);
+  state.set(id, {mark, comment, link});
+}
+target("export").addEventListener("click", () => {
+  const result = {schema_version:1, reviewer:target("reviewer").value.trim(), dataset_id:dataset.id,
+    false_judgment_gate_threshold:0.1, split_gate_passed:dataset.split_passed, ...calculate(),
+    annotations:[...state].map(([task_id, annotation]) => ({task_id, mark:annotation.mark.value || null,
+      comment:annotation.comment.value}))};
+  const url = URL.createObjectURL(new Blob([pretty(result)], {type:"application/json"}));
+  const anchor = element("a");
+  anchor.href = url;
+  anchor.download = "riverbench-phase2a-review.json";
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+refresh();
+</script>
+</body>
+</html>
