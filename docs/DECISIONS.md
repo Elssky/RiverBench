@@ -54,3 +54,12 @@ GitHub 远端使用 `Elssky/RiverBench`，待仓库主人在网页创建空仓�
 2. 本次合入完成 13 题、14 个只读 MCP 工具与 L1–L3 Verifier 的端到端贯通：Oracle 13/13 通过、确定性规则基线 7/13 通过、对抗测试 19/19 通过、6 类时间回归与零预算幂等通过，离线 HTML 标注器 `probes/phase2a_e2e/review_annotator.html` 已就绪。
 3. `split_audit` 诚实触发 fail-closed：因 Wave-1 单日 4h UTC 窗与单一合成交通参数家族导致样本连通分量达到 12/12 = 100%，未达到零泄漏切分阈值。
 4. 进入 Phase 2b（45 题扩题）前须先完成以下两项收口门槛：（1）补充 2–3 个不重叠历史 UTC 时段公开切片与独立合成交通参数家族，满足单连通分量 `<=60%` 零泄漏切分；（2）使用离线 HTML 标注器 `probes/phase2a_e2e/review_annotator.html` 完成人工抽检，验证加权误判率 `<=10%`。
+
+## ADR-006 · Phase 2a-4 多时段独立公开切片与三流域物理家族准入 main（切分闸门通过）
+
+日期：2026-12-19
+状态：已采纳
+
+1. Phase 2a-4 分支 `Elssky/phase2a-split-decouple`（`fb68f174` → `57600ead`）一次性通过 Antigravity 跨模型独立盲审并签发 `APPROVE`（0 A 级、0 B 级、0 C 级缺陷），已通过 `--no-ff` 合入 `main`。
+2. 本次交付引入三组严格不重叠历史 UTC 窗（最小跨流域间隔 `164.0 h >= 72 h`；服务器实采归档 `47/47` 文件 SHA-256 全一致）与三流域差异化物理交通参数家族，在未修改 `benchmark/splits.py`（受保护目录 `benchmark/**` 零改动）的前提下，将样本连通分量从 100% 降至 `[4, 4, 4]`（最大 `33.33% <= 60%`），实现德中 `dev`（9 题）vs 美国 `hidden_test`（4 题）`errors == ()`（0 泄漏、0 退化）。
+3. 至此，ADR-005 两项收口门槛的第一项（切分 `<= 60%` 零泄漏）已完全闭环，Phase 2a 全部自动化工程与验证交付均已完成；仅待最后一项收口门槛（使用 `probes/phase2a_e2e/review_annotator.html` 完成 13 题人工抽检并确认加权误判率 `<= 10%`）通过后，即放行 Phase 2b（45 题 MVP 扩题，顺带采纳盲审非阻塞建议在多航段拓扑中为 `node_id` 加航段前缀）。
