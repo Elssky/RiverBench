@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from build import DOCS, FIXTURES, repo_files
+from build import DOCS, FIXTURES, VERSION, repo_files
 from fetch import write_json
 from gate import scan, timestamp
 from laws import active_rules
@@ -11,6 +11,14 @@ from laws import active_rules
 COPYRIGHT_CN = "https://wb.flk.npc.gov.cn/flfg/PDF/3d00c03d87cf4863878081a3e1b54638.pdf"
 USGS_LICENSE = "https://www.usgs.gov/data-management/data-licensing"
 USGS_SITE = "https://waterdata.usgs.gov/nwis/uv/?referred_module=sw&site_no=03277200"
+WINDOW_SOURCES = {
+    "de": ("de_pegel",),
+    "de_additional_archive": ("de_pegel_historical",),
+    "us": ("us_usgs_historical", "us_forecast_historical"),
+    "cn_js": ("cn_jiangsu", "cn_notice_js"),
+    "cn_tg_2019_and_gap": ("cn_2019_msa", "cn_2025", "cn_2025_text"),
+    "cn_tg_2025": ("cn_2025", "cn_2025_text"),
+}
 
 # (asset family, endpoint receipt IDs, license, permission for this specific
 # release, permitted transformations, official sources, covered fixture files)
@@ -19,8 +27,8 @@ ASSETS = [
      False, "WSV Rhein package and target-cell edition recorded. No chart values or geometry copied; chart-level third-party rights remain unresolved.",
      ["https://www.elwis.de/DE/dynamisch/IENC/", "https://www.gesetze-im-internet.de/geonutzv/__2.html",
       "https://www.gesetze-im-internet.de/geonutzv/__3.html"], []),
-    ("DE_PEGEL", "de_station de_datum de_pegel de_pegel_window de_pegel_old", "DL-DE->Zero-2.0",
-     True, "WSV Bonn W, keep timestamps and water level; cm to m and +42.713 m NHN, discard contact and station geometry.",
+    ("DE_PEGEL", "de_station de_datum de_pegel de_pegel_window de_pegel_old de_pegel_historical", "DL-DE->Zero-2.0",
+     True, "WSV Bonn W, keep timestamps and water level; cm to m and +42.713 m NHN, discard contact and station geometry. December 16 samples arrived after their target window and remain server-only.",
      ["https://www.wasserstaende.de/webservice/dokuRestapi", "https://www.wasserstaende.de/webservice/guideRestapi",
       "https://www.govdata.de/dl-de/zero-2-0"], ["de.json"]),
     ("DE_OSM", "de_osm de_osm_alt de_osm_bbox de_osm_www de_osm_coffee", "ODbL 1.0",
@@ -32,14 +40,14 @@ ASSETS = [
      ["https://data.defense.gov/Featured-API/",
       "https://www.iwr.usace.army.mil/About/Technical-Centers/NDC-Navigation-and-Civil-Works-Decision-Support/NDC-Locks/",
       "https://www.govinfo.gov/link/uscode/17/105"], []),
-    ("US_USGS", "us_usgs us_usgs_site us_usgs_metadata", "U.S. public domain for USGS-produced data, with third-party exceptions",
+    ("US_USGS", "us_usgs us_usgs_site us_usgs_metadata us_usgs_historical", "U.S. public domain for USGS-produced data, with third-party exceptions",
      False, "03277200 downstream lock-side stage converted from ft to m for server verification. USACE and Duke cooperation noted; record rights and gage-to-NAVD88 offset unresolved.",
      [USGS_LICENSE, "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits", USGS_SITE], []),
     ("US_CWMS", "us_cwms us_cwms_legacy us_cwms_catalog us_cwms_location us_cwms_elevation",
      "CDA public access; provenance-dependent reuse", False,
      "Record public LRL series identity and requested interval. Both time-series payloads returned empty; no assumption about third-party redistribution.",
      ["https://water.usace.army.mil/data", "https://github.com/USACE/cwms-data-api/wiki"], []),
-    ("US_SINGLE_RUN", "us_forecast", "CC BY 4.0 data; free API non-commercial access terms",
+    ("US_SINGLE_RUN", "us_forecast us_forecast_historical", "CC BY 4.0 data; free API non-commercial access terms",
      True, "Open-Meteo and ECMWF attribution, date normalization and four time targets. Official issuance and historical first access could not be established.",
      ["https://open-meteo.com/en/docs/single-runs-api", "https://open-meteo.com/en/terms",
       "https://creativecommons.org/licenses/by/4.0/"], ["us_single_run_archive.json"]),
@@ -86,6 +94,12 @@ def generate(inventory, summary, root):
                            repository_slices=paths, fetch_attempts=matching))
     files = {entry["path"]: entry for entry in inventory["server_files"]}
     files.update({row["file"]["path"]: row["file"] for row in receipts if row["file"]})
+    successful = {row["asset_id"]: row for row in receipts if row["file"]}
+    window_evidence = {
+        name: [{key: successful[asset][key] for key in ("asset_id", "capture", "fetched_at_utc")}
+               for asset in WINDOW_SOURCES[name]]
+        for name in summary["historical_windows"]
+    }
     joins = dict(summary["join_checks"])
     for case in json.loads((root / FIXTURES / "cn.json").read_bytes()):
         reach, cutoff = case["reach_id"], case["as_of_utc"]
@@ -99,9 +113,10 @@ def generate(inventory, summary, root):
         item["scenarios"].append(dict(scenario_id=case["scenario_id"], as_of_utc=cutoff,
                                       applicable_clause_ids=[row["clause_id"] for row in found],
                                       legal_window_status=status, matching_notice_refs=notices))
-    manifest = dict(version="phase2a-data-v1", host="root_seetacloud",
+    manifest = dict(version=VERSION, host="root_seetacloud",
                     repository_files=fixtures, server_files=sorted(files.values(), key=lambda row: row["path"]),
-                    coverage=summary["coverage"], join_checks=joins,
+                    coverage=summary["coverage"], historical_windows=summary["historical_windows"],
+                    historical_window_evidence=window_evidence, join_checks=joins,
                     chart_cell_evidence=[row for row in summary["chart_cells"] if row.get("contains_bonn")])
     for data in (assets, manifest):
         findings = scan(data)

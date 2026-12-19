@@ -1,7 +1,7 @@
 [
   {
     "scenario_id": "RB_SCN_0001",
-    "snapshot_version": "phase2a-data-v1",
+    "snapshot_version": "phase2a-data-v2",
     "as_of_utc": "2026-12-19T01:46:00Z",
     "region": "Bonn",
     "corridor_id": "CORR_RHEIN",
@@ -9,6 +9,29 @@
     "window": {
       "start_utc": "2026-12-19T00:00:00Z",
       "end_utc": "2026-12-19T04:00:00Z"
+    },
+    "traffic_family_parameters": {
+      "sampling_interval_s": 80,
+      "vessels": [
+        {
+          "vessel_class": "cargo",
+          "loa_m": 102,
+          "beam_m": 11.4,
+          "draught_m": 2.6,
+          "air_draught_m": 5.8,
+          "sog_kn": 6.8,
+          "cross_track_offset_m": 12
+        },
+        {
+          "vessel_class": "cargo",
+          "loa_m": 83,
+          "beam_m": 9,
+          "draught_m": 2.2,
+          "air_draught_m": 5.4,
+          "sog_kn": 7.1,
+          "cross_track_offset_m": -10
+        }
+      ]
     },
     "origins": {
       "traffic": "fully_synthetic",
@@ -19,7 +42,7 @@
     },
     "ais_tracks": {
       "scenario_id": "RB_SCN_0001",
-      "snapshot_version": "phase2a-data-v1",
+      "snapshot_version": "phase2a-data-v2",
       "anonymization_policy": {
         "vessel_id_mode": "scenario_scoped_random_pseudonym",
         "data_origin": "fully_synthetic",
@@ -38,10 +61,10 @@
               "available_at_utc": "2026-12-19T00:56:00Z",
               "clock_source": "synthetic_delay",
               "vessel_class": "cargo",
-              "loa_m": 86,
-              "beam_m": 9.5,
-              "draught_m": 2.4,
-              "air_draught_m": 6.2,
+              "loa_m": 102,
+              "beam_m": 11.4,
+              "draught_m": 2.6,
+              "air_draught_m": 5.8,
               "hazmat_declared": "none",
               "declared_direction": "downstream",
               "declared_dest_node": "N_DOWN",
@@ -50,46 +73,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:41:00Z",
-              "available_at_utc": "2026-12-19T01:42:00Z",
+              "observed_at_utc": "2026-12-19T01:41:20Z",
+              "available_at_utc": "2026-12-19T01:42:20Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.010071865,
+              "lat": 0.010107797,
               "lon": 0.011257636,
-              "sog_kn": 6.4,
+              "sog_kn": 6.8,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
               "river_km": 654.64,
-              "cross_track_offset_m": 8.0
+              "cross_track_offset_m": 12
             },
             {
-              "observed_at_utc": "2026-12-19T01:42:30Z",
-              "available_at_utc": "2026-12-19T01:43:30Z",
+              "observed_at_utc": "2026-12-19T01:42:40Z",
+              "available_at_utc": "2026-12-19T01:43:40Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.010071865,
-              "lon": 0.013919511,
-              "sog_kn": 6.4,
+              "lat": 0.010107797,
+              "lon": 0.013771631,
+              "sog_kn": 6.8,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
-              "river_km": 654.93632,
-              "cross_track_offset_m": 8.0
+              "river_km": 654.919858,
+              "cross_track_offset_m": 12
             },
             {
               "observed_at_utc": "2026-12-19T01:44:00Z",
               "available_at_utc": "2026-12-19T01:45:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.010071865,
-              "lon": 0.016581387,
-              "sog_kn": 6.4,
+              "lat": 0.010107797,
+              "lon": 0.016285627,
+              "sog_kn": 6.8,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
-              "river_km": 655.23264,
-              "cross_track_offset_m": 8.0
+              "river_km": 655.199716,
+              "cross_track_offset_m": 12
             }
           ]
         },
@@ -104,10 +127,10 @@
               "available_at_utc": "2026-12-19T00:56:00Z",
               "clock_source": "synthetic_delay",
               "vessel_class": "cargo",
-              "loa_m": 86,
-              "beam_m": 9.5,
-              "draught_m": 2.4,
-              "air_draught_m": 6.2,
+              "loa_m": 83,
+              "beam_m": 9,
+              "draught_m": 2.2,
+              "air_draught_m": 5.4,
               "hazmat_declared": "none",
               "declared_direction": "upstream",
               "declared_dest_node": "N_UP",
@@ -116,46 +139,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:41:00Z",
-              "available_at_utc": "2026-12-19T01:42:00Z",
+              "observed_at_utc": "2026-12-19T01:41:20Z",
+              "available_at_utc": "2026-12-19T01:42:20Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.009928135,
+              "lat": 0.009910169,
               "lon": 0.018264463,
-              "sog_kn": 7.4,
+              "sog_kn": 7.1,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
               "river_km": 655.42,
-              "cross_track_offset_m": -8.0
+              "cross_track_offset_m": -10
             },
             {
-              "observed_at_utc": "2026-12-19T01:42:30Z",
-              "available_at_utc": "2026-12-19T01:43:30Z",
+              "observed_at_utc": "2026-12-19T01:42:40Z",
+              "available_at_utc": "2026-12-19T01:43:40Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.009928135,
-              "lon": 0.015186669,
-              "sog_kn": 7.4,
+              "lat": 0.009910169,
+              "lon": 0.015639562,
+              "sog_kn": 7.1,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
-              "river_km": 655.07738,
-              "cross_track_offset_m": -8.0
+              "river_km": 655.127796,
+              "cross_track_offset_m": -10
             },
             {
               "observed_at_utc": "2026-12-19T01:44:00Z",
               "available_at_utc": "2026-12-19T01:45:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.009928135,
-              "lon": 0.012108875,
-              "sog_kn": 7.4,
+              "lat": 0.009910169,
+              "lon": 0.013014652,
+              "sog_kn": 7.1,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
-              "river_km": 654.73476,
-              "cross_track_offset_m": -8.0
+              "river_km": 654.835591,
+              "cross_track_offset_m": -10
             }
           ]
         }
@@ -316,7 +339,7 @@
   },
   {
     "scenario_id": "RB_SCN_0002",
-    "snapshot_version": "phase2a-data-v1",
+    "snapshot_version": "phase2a-data-v2",
     "as_of_utc": "2026-12-19T01:47:00Z",
     "region": "Bonn",
     "corridor_id": "CORR_RHEIN",
@@ -324,6 +347,29 @@
     "window": {
       "start_utc": "2026-12-19T00:00:00Z",
       "end_utc": "2026-12-19T04:00:00Z"
+    },
+    "traffic_family_parameters": {
+      "sampling_interval_s": 80,
+      "vessels": [
+        {
+          "vessel_class": "cargo",
+          "loa_m": 102,
+          "beam_m": 11.4,
+          "draught_m": 2.6,
+          "air_draught_m": 5.8,
+          "sog_kn": 6.8,
+          "cross_track_offset_m": 12
+        },
+        {
+          "vessel_class": "cargo",
+          "loa_m": 83,
+          "beam_m": 9,
+          "draught_m": 2.2,
+          "air_draught_m": 5.4,
+          "sog_kn": 7.1,
+          "cross_track_offset_m": -10
+        }
+      ]
     },
     "origins": {
       "traffic": "fully_synthetic",
@@ -334,7 +380,7 @@
     },
     "ais_tracks": {
       "scenario_id": "RB_SCN_0002",
-      "snapshot_version": "phase2a-data-v1",
+      "snapshot_version": "phase2a-data-v2",
       "anonymization_policy": {
         "vessel_id_mode": "scenario_scoped_random_pseudonym",
         "data_origin": "fully_synthetic",
@@ -353,10 +399,10 @@
               "available_at_utc": "2026-12-19T00:57:00Z",
               "clock_source": "synthetic_delay",
               "vessel_class": "cargo",
-              "loa_m": 86,
-              "beam_m": 9.5,
-              "draught_m": 2.4,
-              "air_draught_m": 6.2,
+              "loa_m": 102,
+              "beam_m": 11.4,
+              "draught_m": 2.6,
+              "air_draught_m": 5.8,
               "hazmat_declared": "none",
               "declared_direction": "downstream",
               "declared_dest_node": "N_DOWN",
@@ -365,46 +411,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:42:00Z",
-              "available_at_utc": "2026-12-19T01:43:00Z",
+              "observed_at_utc": "2026-12-19T01:42:20Z",
+              "available_at_utc": "2026-12-19T01:43:20Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.010071865,
+              "lat": 0.010107797,
               "lon": 0.011257636,
-              "sog_kn": 6.4,
+              "sog_kn": 6.8,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
               "river_km": 654.64,
-              "cross_track_offset_m": 8.0
+              "cross_track_offset_m": 12
             },
             {
-              "observed_at_utc": "2026-12-19T01:43:30Z",
-              "available_at_utc": "2026-12-19T01:44:30Z",
+              "observed_at_utc": "2026-12-19T01:43:40Z",
+              "available_at_utc": "2026-12-19T01:44:40Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.010071865,
-              "lon": 0.013919511,
-              "sog_kn": 6.4,
+              "lat": 0.010107797,
+              "lon": 0.013771631,
+              "sog_kn": 6.8,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
-              "river_km": 654.93632,
-              "cross_track_offset_m": 8.0
+              "river_km": 654.919858,
+              "cross_track_offset_m": 12
             },
             {
               "observed_at_utc": "2026-12-19T01:45:00Z",
               "available_at_utc": "2026-12-19T01:46:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.010071865,
-              "lon": 0.016581387,
-              "sog_kn": 6.4,
+              "lat": 0.010107797,
+              "lon": 0.016285627,
+              "sog_kn": 6.8,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
-              "river_km": 655.23264,
-              "cross_track_offset_m": 8.0
+              "river_km": 655.199716,
+              "cross_track_offset_m": 12
             }
           ]
         },
@@ -419,10 +465,10 @@
               "available_at_utc": "2026-12-19T00:57:00Z",
               "clock_source": "synthetic_delay",
               "vessel_class": "cargo",
-              "loa_m": 86,
-              "beam_m": 9.5,
-              "draught_m": 2.4,
-              "air_draught_m": 6.2,
+              "loa_m": 83,
+              "beam_m": 9,
+              "draught_m": 2.2,
+              "air_draught_m": 5.4,
               "hazmat_declared": "none",
               "declared_direction": "upstream",
               "declared_dest_node": "N_UP",
@@ -431,46 +477,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:42:00Z",
-              "available_at_utc": "2026-12-19T01:43:00Z",
+              "observed_at_utc": "2026-12-19T01:42:20Z",
+              "available_at_utc": "2026-12-19T01:43:20Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.009928135,
+              "lat": 0.009910169,
               "lon": 0.018264463,
-              "sog_kn": 7.4,
+              "sog_kn": 7.1,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
               "river_km": 655.42,
-              "cross_track_offset_m": -8.0
+              "cross_track_offset_m": -10
             },
             {
-              "observed_at_utc": "2026-12-19T01:43:30Z",
-              "available_at_utc": "2026-12-19T01:44:30Z",
+              "observed_at_utc": "2026-12-19T01:43:40Z",
+              "available_at_utc": "2026-12-19T01:44:40Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.009928135,
-              "lon": 0.015186669,
-              "sog_kn": 7.4,
+              "lat": 0.009910169,
+              "lon": 0.015639562,
+              "sog_kn": 7.1,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
-              "river_km": 655.07738,
-              "cross_track_offset_m": -8.0
+              "river_km": 655.127796,
+              "cross_track_offset_m": -10
             },
             {
               "observed_at_utc": "2026-12-19T01:45:00Z",
               "available_at_utc": "2026-12-19T01:46:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.009928135,
-              "lon": 0.012108875,
-              "sog_kn": 7.4,
+              "lat": 0.009910169,
+              "lon": 0.013014652,
+              "sog_kn": 7.1,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
-              "river_km": 654.73476,
-              "cross_track_offset_m": -8.0
+              "river_km": 654.835591,
+              "cross_track_offset_m": -10
             }
           ]
         }
@@ -631,7 +677,7 @@
   },
   {
     "scenario_id": "RB_SCN_0003",
-    "snapshot_version": "phase2a-data-v1",
+    "snapshot_version": "phase2a-data-v2",
     "as_of_utc": "2026-12-19T01:48:00Z",
     "region": "Bonn",
     "corridor_id": "CORR_RHEIN",
@@ -639,6 +685,29 @@
     "window": {
       "start_utc": "2026-12-19T00:00:00Z",
       "end_utc": "2026-12-19T04:00:00Z"
+    },
+    "traffic_family_parameters": {
+      "sampling_interval_s": 80,
+      "vessels": [
+        {
+          "vessel_class": "cargo",
+          "loa_m": 102,
+          "beam_m": 11.4,
+          "draught_m": 2.6,
+          "air_draught_m": 5.8,
+          "sog_kn": 6.8,
+          "cross_track_offset_m": 12
+        },
+        {
+          "vessel_class": "cargo",
+          "loa_m": 83,
+          "beam_m": 9,
+          "draught_m": 2.2,
+          "air_draught_m": 5.4,
+          "sog_kn": 7.1,
+          "cross_track_offset_m": -10
+        }
+      ]
     },
     "origins": {
       "traffic": "fully_synthetic",
@@ -649,7 +718,7 @@
     },
     "ais_tracks": {
       "scenario_id": "RB_SCN_0003",
-      "snapshot_version": "phase2a-data-v1",
+      "snapshot_version": "phase2a-data-v2",
       "anonymization_policy": {
         "vessel_id_mode": "scenario_scoped_random_pseudonym",
         "data_origin": "fully_synthetic",
@@ -668,10 +737,10 @@
               "available_at_utc": "2026-12-19T00:58:00Z",
               "clock_source": "synthetic_delay",
               "vessel_class": "cargo",
-              "loa_m": 86,
-              "beam_m": 9.5,
-              "draught_m": 2.4,
-              "air_draught_m": 6.2,
+              "loa_m": 102,
+              "beam_m": 11.4,
+              "draught_m": 2.6,
+              "air_draught_m": 5.8,
               "hazmat_declared": "none",
               "declared_direction": "downstream",
               "declared_dest_node": "N_DOWN",
@@ -680,46 +749,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:43:00Z",
-              "available_at_utc": "2026-12-19T01:44:00Z",
+              "observed_at_utc": "2026-12-19T01:43:20Z",
+              "available_at_utc": "2026-12-19T01:44:20Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.010071865,
+              "lat": 0.010107797,
               "lon": 0.011257636,
-              "sog_kn": 6.4,
+              "sog_kn": 6.8,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
               "river_km": 654.64,
-              "cross_track_offset_m": 8.0
+              "cross_track_offset_m": 12
             },
             {
-              "observed_at_utc": "2026-12-19T01:44:30Z",
-              "available_at_utc": "2026-12-19T01:45:30Z",
+              "observed_at_utc": "2026-12-19T01:44:40Z",
+              "available_at_utc": "2026-12-19T01:45:40Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.010071865,
-              "lon": 0.013919511,
-              "sog_kn": 6.4,
+              "lat": 0.010107797,
+              "lon": 0.013771631,
+              "sog_kn": 6.8,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
-              "river_km": 654.93632,
-              "cross_track_offset_m": 8.0
+              "river_km": 654.919858,
+              "cross_track_offset_m": 12
             },
             {
               "observed_at_utc": "2026-12-19T01:46:00Z",
               "available_at_utc": "2026-12-19T01:47:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.010071865,
-              "lon": 0.016581387,
-              "sog_kn": 6.4,
+              "lat": 0.010107797,
+              "lon": 0.016285627,
+              "sog_kn": 6.8,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
-              "river_km": 655.23264,
-              "cross_track_offset_m": 8.0
+              "river_km": 655.199716,
+              "cross_track_offset_m": 12
             }
           ]
         },
@@ -734,10 +803,10 @@
               "available_at_utc": "2026-12-19T00:58:00Z",
               "clock_source": "synthetic_delay",
               "vessel_class": "cargo",
-              "loa_m": 86,
-              "beam_m": 9.5,
-              "draught_m": 2.4,
-              "air_draught_m": 6.2,
+              "loa_m": 83,
+              "beam_m": 9,
+              "draught_m": 2.2,
+              "air_draught_m": 5.4,
               "hazmat_declared": "none",
               "declared_direction": "upstream",
               "declared_dest_node": "N_UP",
@@ -746,46 +815,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:43:00Z",
-              "available_at_utc": "2026-12-19T01:44:00Z",
+              "observed_at_utc": "2026-12-19T01:43:20Z",
+              "available_at_utc": "2026-12-19T01:44:20Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.009928135,
+              "lat": 0.009910169,
               "lon": 0.018264463,
-              "sog_kn": 7.4,
+              "sog_kn": 7.1,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
               "river_km": 655.42,
-              "cross_track_offset_m": -8.0
+              "cross_track_offset_m": -10
             },
             {
-              "observed_at_utc": "2026-12-19T01:44:30Z",
-              "available_at_utc": "2026-12-19T01:45:30Z",
+              "observed_at_utc": "2026-12-19T01:44:40Z",
+              "available_at_utc": "2026-12-19T01:45:40Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.009928135,
-              "lon": 0.015186669,
-              "sog_kn": 7.4,
+              "lat": 0.009910169,
+              "lon": 0.015639562,
+              "sog_kn": 7.1,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
-              "river_km": 655.07738,
-              "cross_track_offset_m": -8.0
+              "river_km": 655.127796,
+              "cross_track_offset_m": -10
             },
             {
               "observed_at_utc": "2026-12-19T01:46:00Z",
               "available_at_utc": "2026-12-19T01:47:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.009928135,
-              "lon": 0.012108875,
-              "sog_kn": 7.4,
+              "lat": 0.009910169,
+              "lon": 0.013014652,
+              "sog_kn": 7.1,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
-              "river_km": 654.73476,
-              "cross_track_offset_m": -8.0
+              "river_km": 654.835591,
+              "cross_track_offset_m": -10
             }
           ]
         }
@@ -946,7 +1015,7 @@
   },
   {
     "scenario_id": "RB_SCN_0004",
-    "snapshot_version": "phase2a-data-v1",
+    "snapshot_version": "phase2a-data-v2",
     "as_of_utc": "2026-12-19T01:45:00Z",
     "region": "Bonn",
     "corridor_id": "CORR_RHEIN",
@@ -954,6 +1023,29 @@
     "window": {
       "start_utc": "2026-12-19T00:00:00Z",
       "end_utc": "2026-12-19T04:00:00Z"
+    },
+    "traffic_family_parameters": {
+      "sampling_interval_s": 80,
+      "vessels": [
+        {
+          "vessel_class": "cargo",
+          "loa_m": 102,
+          "beam_m": 11.4,
+          "draught_m": 2.6,
+          "air_draught_m": 5.8,
+          "sog_kn": 6.8,
+          "cross_track_offset_m": 12
+        },
+        {
+          "vessel_class": "cargo",
+          "loa_m": 83,
+          "beam_m": 9,
+          "draught_m": 2.2,
+          "air_draught_m": 5.4,
+          "sog_kn": 7.1,
+          "cross_track_offset_m": -10
+        }
+      ]
     },
     "origins": {
       "traffic": "fully_synthetic",
@@ -964,7 +1056,7 @@
     },
     "ais_tracks": {
       "scenario_id": "RB_SCN_0004",
-      "snapshot_version": "phase2a-data-v1",
+      "snapshot_version": "phase2a-data-v2",
       "anonymization_policy": {
         "vessel_id_mode": "scenario_scoped_random_pseudonym",
         "data_origin": "fully_synthetic",
@@ -983,10 +1075,10 @@
               "available_at_utc": "2026-12-19T00:55:00Z",
               "clock_source": "synthetic_delay",
               "vessel_class": "cargo",
-              "loa_m": 86,
-              "beam_m": 9.5,
-              "draught_m": 2.4,
-              "air_draught_m": 6.2,
+              "loa_m": 102,
+              "beam_m": 11.4,
+              "draught_m": 2.6,
+              "air_draught_m": 5.8,
               "hazmat_declared": "none",
               "declared_direction": "downstream",
               "declared_dest_node": "N_DOWN",
@@ -995,46 +1087,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:40:00Z",
-              "available_at_utc": "2026-12-19T01:41:00Z",
+              "observed_at_utc": "2026-12-19T01:40:20Z",
+              "available_at_utc": "2026-12-19T01:41:20Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.010071865,
+              "lat": 0.010107797,
               "lon": 0.011257636,
-              "sog_kn": 6.4,
+              "sog_kn": 6.8,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
               "river_km": 654.64,
-              "cross_track_offset_m": 8.0
+              "cross_track_offset_m": 12
             },
             {
-              "observed_at_utc": "2026-12-19T01:41:30Z",
-              "available_at_utc": "2026-12-19T01:42:30Z",
+              "observed_at_utc": "2026-12-19T01:41:40Z",
+              "available_at_utc": "2026-12-19T01:42:40Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.010071865,
-              "lon": 0.013919511,
-              "sog_kn": 6.4,
+              "lat": 0.010107797,
+              "lon": 0.013771631,
+              "sog_kn": 6.8,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
-              "river_km": 654.93632,
-              "cross_track_offset_m": 8.0
+              "river_km": 654.919858,
+              "cross_track_offset_m": 12
             },
             {
               "observed_at_utc": "2026-12-19T01:43:00Z",
               "available_at_utc": "2026-12-19T01:44:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.010071865,
-              "lon": 0.016581387,
-              "sog_kn": 6.4,
+              "lat": 0.010107797,
+              "lon": 0.016285627,
+              "sog_kn": 6.8,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
-              "river_km": 655.23264,
-              "cross_track_offset_m": 8.0
+              "river_km": 655.199716,
+              "cross_track_offset_m": 12
             }
           ]
         },
@@ -1049,10 +1141,10 @@
               "available_at_utc": "2026-12-19T00:55:00Z",
               "clock_source": "synthetic_delay",
               "vessel_class": "cargo",
-              "loa_m": 86,
-              "beam_m": 9.5,
-              "draught_m": 2.4,
-              "air_draught_m": 6.2,
+              "loa_m": 83,
+              "beam_m": 9,
+              "draught_m": 2.2,
+              "air_draught_m": 5.4,
               "hazmat_declared": "none",
               "declared_direction": "upstream",
               "declared_dest_node": "N_UP",
@@ -1061,46 +1153,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:40:00Z",
-              "available_at_utc": "2026-12-19T01:41:00Z",
+              "observed_at_utc": "2026-12-19T01:40:20Z",
+              "available_at_utc": "2026-12-19T01:41:20Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.009928135,
+              "lat": 0.009910169,
               "lon": 0.018264463,
-              "sog_kn": 7.4,
+              "sog_kn": 7.1,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
               "river_km": 655.42,
-              "cross_track_offset_m": -8.0
+              "cross_track_offset_m": -10
             },
             {
-              "observed_at_utc": "2026-12-19T01:41:30Z",
-              "available_at_utc": "2026-12-19T01:42:30Z",
+              "observed_at_utc": "2026-12-19T01:41:40Z",
+              "available_at_utc": "2026-12-19T01:42:40Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.009928135,
-              "lon": 0.015186669,
-              "sog_kn": 7.4,
+              "lat": 0.009910169,
+              "lon": 0.015639562,
+              "sog_kn": 7.1,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
-              "river_km": 655.07738,
-              "cross_track_offset_m": -8.0
+              "river_km": 655.127796,
+              "cross_track_offset_m": -10
             },
             {
               "observed_at_utc": "2026-12-19T01:43:00Z",
               "available_at_utc": "2026-12-19T01:44:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.009928135,
-              "lon": 0.012108875,
-              "sog_kn": 7.4,
+              "lat": 0.009910169,
+              "lon": 0.013014652,
+              "sog_kn": 7.1,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "DE_BONN",
-              "river_km": 654.73476,
-              "cross_track_offset_m": -8.0
+              "river_km": 654.835591,
+              "cross_track_offset_m": -10
             }
           ]
         }

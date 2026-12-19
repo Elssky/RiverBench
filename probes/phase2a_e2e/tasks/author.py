@@ -52,11 +52,11 @@ def record(entry, row):
                    "/records/0/water_level_datum_m", {"reach_id": reach, "window": BONN_WINDOW},
                    allow_suspect=True)]}
     elif task == 2:
-        hidden = {"answer_fields": [numeric("river_km", 655.23264, "km", 0.001, "#6", "/river_km", location),
+        hidden = {"answer_fields": [numeric("river_km", 655.199716, "km", 0.001, "#6", "/river_km", location),
                                     exact("reach_id", "DE_BONN", "#6", "/matched_reach_id", location)]}
     elif task == 3:
         hydro = {"reach_id": reach, "window": window(shift(at, minutes=-10), at)}
-        hidden = {"answer_fields": [numeric("draught_m", 2.4, "m", 0.01, "#1", "/draught_m", who),
+        hidden = {"answer_fields": [numeric("draught_m", 2.9, "m", 0.01, "#1", "/draught_m", who),
                                     numeric("wait_min", 25, "min", 0.1, "#10", "/estimated_wait_min", queue),
                                     numeric("water_level_datum_m", 100.35, "m", 0.01, "#8",
                                             "/records/0/water_level_datum_m", hydro)]}
@@ -73,7 +73,7 @@ def record(entry, row):
         label, boundary = "insufficient_evidence", "stale"
         if task == 5:
             hydro = assertion("#8", "/data_quality_status", "stale",
-                              {"reach_id": reach, "window": window("2026-12-19T01:00:00Z", at)},
+                              {"reach_id": reach, "window": window(BONN_WINDOW["start_utc"], at)},
                               role="gap_acknowledgment")
             gap = alternatives((clearances[0],), (clearances[0], hydro))
             hidden = {"compatible_judgments": [judgment("insufficient_evidence", "human_review",
@@ -103,7 +103,7 @@ def record(entry, row):
         rule_context = {"corridor_id": corridor, "ts_utc": at}
         speed_context = {**who, "window": window(shift(at, minutes=-5), at)}
         hidden = {"compatible_judgments": [judgment("benign_regulatory_compliant", "clear_benign", "low",
-                  group(assertion("#2", "/sog_stats/last", 6.4, speed_context, bind="speed"),
+                  group(assertion("#2", "/sog_stats/last", 8.2, speed_context, bind="speed"),
                         assertion("#2", "/speed_basis", "sog", speed_context, bind="speed"),
                         assertion("#12", "/rules/1/clause_id", "CN03", rule_context, bind="article"),
                         assertion("#12", "/rules/1/universal_obligations/max_speed_kn", 15, rule_context, bind="article"),

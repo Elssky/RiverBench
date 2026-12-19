@@ -13,11 +13,33 @@ from laws import GORGES, JIANGSU, clauses, jiangsu_notice
 FIXTURES = "probes/phase2a_data/fixtures"
 DOCS = "docs/data"
 MODEL = "ECMWF IFS HRES 9 km Cycle 50R1"
+VERSION = "phase2a-data-v2"
 TRACK_ORIGIN_DEG = 0.01
 METRES_PER_LAT_DEG = 111_320
 METRES_PER_LON_DEG = METRES_PER_LAT_DEG * cos(radians(TRACK_ORIGIN_DEG))
-TRACK_STEP_S = 90
 METRES_PER_NAUTICAL_MILE = 1_852
+
+
+def traffic_profile(vessel_class, loa_m, beam_m, draught_m, air_draught_m, sog_kn, cross_track_offset_m):
+    return dict(vessel_class=vessel_class, loa_m=loa_m, beam_m=beam_m, draught_m=draught_m,
+                air_draught_m=air_draught_m, sog_kn=sog_kn, cross_track_offset_m=cross_track_offset_m)
+
+
+# Synthetic engineering inputs in downstream/upstream order.
+TRAFFIC_FAMILIES = {
+    "de": dict(sampling_interval_s=80, vessels=[
+        traffic_profile("cargo", 102, 11.4, 2.6, 5.8, 6.8, 12),
+        traffic_profile("cargo", 83, 9, 2.2, 5.4, 7.1, -10),
+    ]),
+    "us": dict(sampling_interval_s=75, vessels=[
+        traffic_profile("tug_barge_train", 106, 15.2, 2.9, 7.1, 5.2, 15),
+        traffic_profile("cargo", 68, 10.5, 2.5, 6.6, 5.8, -14),
+    ]),
+    "cn": dict(sampling_interval_s=65, vessels=[
+        traffic_profile("bulk_carrier", 98, 14.1, 3.2, 7.6, 8.2, 19),
+        traffic_profile("container_feeder", 112, 16, 3.5, 8.4, 6.3, -18),
+    ]),
+}
 
 
 def shift(iso, *, minutes=0, seconds=0):
@@ -49,23 +71,25 @@ def observation_join(rows, *, as_of, start, end, reach):
             and timestamp(row["available_at_utc"]) <= cutoff]
 
 
-def vessel(index, reach, cutoff, rng):
+def vessel(index, reach, cutoff, rng, family):
     identifier = f"VES_{rng.getrandbits(64):016x}"
     observed = shift(cutoff, minutes=-50)
     upstream = index == 1
     direction = -1 if upstream else 1
-    sog_kn = 7.4 if upstream else 6.4
+    profile = family["vessels"][index]
+    sog_kn = profile["sog_kn"]
     start_km = reach["km_end"] - 0.08 if upstream else reach["km_start"] + 0.14
-    cross_track_m = -8.0 if upstream else 8.0
-    step_km = direction * sog_kn * METRES_PER_NAUTICAL_MILE / 1000 / 3600 * TRACK_STEP_S
-    static = dict(**version(identifier + "_V1", observed), vessel_class="cargo",
-                  loa_m=86, beam_m=9.5, draught_m=2.4, air_draught_m=6.2,
+    cross_track_m = profile["cross_track_offset_m"]
+    interval = family["sampling_interval_s"]
+    step_km = direction * sog_kn * METRES_PER_NAUTICAL_MILE / 1000 / 3600 * interval
+    static = dict(**version(identifier + "_V1", observed),
+                  **{key: profile[key] for key in ("vessel_class", "loa_m", "beam_m", "draught_m", "air_draught_m")},
                   hazmat_declared="none", declared_direction="upstream" if upstream else "downstream",
                   declared_dest_node=reach["upstream_node_id"] if upstream else reach["downstream_node_id"],
                   static_eta_utc=None)
     records = []
     for step in range(3):
-        at = shift(cutoff, minutes=-2, seconds=(step - 2) * TRACK_STEP_S)
+        at = shift(cutoff, minutes=-2, seconds=(step - 2) * interval)
         river_km = round(start_km + step * step_km, 6)
         # Easting counts from the same synthetic reach start for both vessels.
         easting_m = (river_km - reach["km_start"]) * 1000
@@ -86,8 +110,13 @@ def scenario(group, number, summary):
                if number <= 10 else ("三峡", GORGES, "CN_TG_DEMO", 2.0, "Wusong_1954", 8.0)),
     }[group]
     identifier = f"RB_SCN_{number:04d}"
-    cutoff = shift("2026-12-19T01:45:00Z", minutes=number % 4)
-    start, end = "2026-12-19T00:00:00Z", "2026-12-19T04:00:00Z"
+    window_id = group if group != "cn" else (
+        "cn_js" if number <= 10 else "cn_tg_2019_and_gap" if number == 11 else "cn_tg_2025"
+    )
+    window = summary["historical_windows"][window_id]
+    start, end = window["start_utc"], window["end_utc"]
+    cutoff = shift(start, minutes=(165 if corridor == GORGES else 105) + number % 4)
+    family = TRAFFIC_FAMILIES[group]
     initial = shift(cutoff, minutes=-60)
     topo_id = "TOPO_" + identifier
     lock_id = "LOCK_" + reach
@@ -108,7 +137,7 @@ def scenario(group, number, summary):
                                      km_start=round(km - 0.22, 3), km_end=round(km - 0.08, 3),
                                      max_berths=3, hazmat_allowed=False)])
     rng = Random(f"riverbench-phase2a-public:{identifier}")
-    vessels = [vessel(i, topology["reaches"][0], cutoff, rng) for i in range(2)]
+    vessels = [vessel(i, topology["reaches"][0], cutoff, rng, family) for i in range(2)]
     if group == "de":
         station = summary["bonn_station"]
         offset = station["gauge_zero_to_datum_m"]
@@ -148,14 +177,14 @@ def scenario(group, number, summary):
         dict(**version("Q_" + identifier, shift(cutoff, minutes=-8), shift(cutoff, minutes=-7)),
              snapshot_id="Q_" + identifier, lock_id=lock_id, waiting_upstream_count=1,
              waiting_downstream_count=1, estimated_wait_min=25)]
-    return dict(scenario_id=identifier, snapshot_version="phase2a-data-v1", as_of_utc=cutoff,
+    return dict(scenario_id=identifier, snapshot_version=VERSION, as_of_utc=cutoff,
                 region=region, corridor_id=corridor, reach_id=reach,
-                window=dict(start_utc=start, end_utc=end),
+                window=window, traffic_family_parameters=family,
                 origins=dict(traffic="fully_synthetic", topology="synthetic_parameters",
                              queue="synthetic_parameters" if queue_snapshots else "missing",
                              forecast="synthetic_parameters" if forecasts else "missing",
                              hydrology="de_pegel" if group == "de" else "synthetic_parameters"),
-                ais_tracks=dict(scenario_id=identifier, snapshot_version="phase2a-data-v1",
+                ais_tracks=dict(scenario_id=identifier, snapshot_version=VERSION,
                                 anonymization_policy=dict(vessel_id_mode="scenario_scoped_random_pseudonym",
                                                           data_origin="fully_synthetic", timestamp_shifted=False,
                                                           pii_stripped=True),
@@ -189,15 +218,17 @@ def build(summary, output):
                                              (row["feature"], row["name"], row["source_asset_id"], row["available_at_utc"])
                                              for row in osm})]))
     # Keep the actual archive out of the issued_forecast tool stream.
+    us_window = summary["historical_windows"]["us"]
     forecast = [row for row in summary["forecast_archive"] if
-                "2026-12-19T00:00:00Z" <= row["target_utc"] < "2026-12-19T04:00:00Z"]
+                us_window["start_utc"] <= row["target_utc"] < us_window["end_utc"]]
     write_json(fixtures / "us_single_run_archive.json", dict(
         reach_id="US_MARKLAND", attribution="Open-Meteo and ECMWF",
         license="CC-BY-4.0", license_url="https://creativecommons.org/licenses/by/4.0/",
         attribution_url="https://open-meteo.com/en/docs/single-runs-api",
         modifications="UTC normalization, select four targets, strip geometry and response internals",
         model_version=MODEL, data_kind="archived_single_run", clock_source="post_hoc_archived",
-        records=[dict(row, run_id="ECMWF_IFS_20261218T1800Z") for row in forecast]))
+        records=[dict(row, run_id=timestamp(row["init_time_utc"]).strftime("ECMWF_IFS_%Y%m%dT%H%MZ"))
+                 for row in forecast]))
 
 
 def repo_files(root):

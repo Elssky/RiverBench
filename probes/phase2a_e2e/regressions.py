@@ -10,7 +10,7 @@ from benchmark.splits import check_splits
 from benchmark.verifier import verify_l2
 
 from .pipeline import open_session
-from .source import FAMILY, ReplaySource, shift, window
+from .source import ReplaySource, shift, window
 from .tasks.oracle import diagnosis, observe
 
 
@@ -66,9 +66,9 @@ def late_observation_noninterference(source, cases):
     stats = _query(session, "#2", args)
     kinetics = _query(session, "#4", {**args, "sample_step_s": 60})
     samples = [row for row in kinetics["samples"] if row["sample_ts_utc"] > at]
-    assert stats["record_count"] == 3 and stats["sog_stats"]["max"] == 6.4
+    assert stats["record_count"] == 3 and stats["sog_stats"]["max"] == 6.8
     assert stats["truncated_by_as_of"] and kinetics["truncated_by_as_of"]
-    assert samples and all(sample["sog_kn"] == 6.4 for sample in samples)
+    assert samples and all(sample["sog_kn"] == 6.8 for sample in samples)
     return {"region": raw["region"], "scenario_id": raw["scenario_id"],
             "overlay": "clock", "visible_track_rows": stats["record_count"],
             "excluded_counterfactual_sog_kn": 23, "truncated_by_as_of": True,
@@ -202,7 +202,7 @@ def notice_version_chain(source, cases):
 
 def three_gorges_boundaries(source, cases):
     case = _case(cases, 8)
-    at = case["public_task_card"]["as_of_utc"]
+    at = _case(cases, 10)["public_task_card"]["as_of_utc"]
     corridor = case["public_task_card"]["corridor_id"]
     checks = [
         (at, "2019-06-30T15:59:59Z", []), (at, "2019-06-30T16:00:00Z", ["CN06"]),
@@ -283,7 +283,7 @@ def late_revision_and_reanalysis(source, cases):
                                              "water_level_datum_m": 105})
     replay = MappingSource(scene)
     who = {"vessel_id": ship["vessel_id"]}
-    for cutoff, profile, ukc in ((at, initial["version_id"], 2.25), (later, "SIM_DELAYED_REVISION", 1.55)):
+    for cutoff, profile, ukc in ((at, initial["version_id"], 1.75), (later, "SIM_DELAYED_REVISION", 1.55)):
         session = _open(replay, case, "revision", cutoff)
         assert _query(session, "#1", who)["version_id"] == profile
         margin = _query(session, "#9", {**who, "reach_id": reach, "ts_utc": cutoff})
@@ -293,7 +293,7 @@ def late_revision_and_reanalysis(source, cases):
         assert len(rows) == 1 and rows[0]["data_kind"] == "measured"
         forbidden = session.call("#8", {**args, "include_kinds": ["post_hoc_reanalysis"]})
         assert forbidden["error_code"] == "FORBIDDEN_DATA_KIND_IN_REPLAY"
-    return {"scenario_id": scene["scenario_id"], "ukc_m": [2.25, 1.55], "visible_reanalysis_excluded": True,
+    return {"scenario_id": scene["scenario_id"], "ukc_m": [1.75, 1.55], "visible_reanalysis_excluded": True,
             "explicit_reanalysis_query": forbidden["error_code"]}
 
 
@@ -321,24 +321,38 @@ TIME_CHECKS = (late_observation_noninterference, unpublished_information, publis
 
 
 def split_audit(source, cases):
-    """Keep true lineage and evaluate both the usable cohort and a forced split."""
+    """Hold out the complete Ohio cohort and check a deliberate split within it."""
     inputs = []
     for scenario_id in source.ids:
         scene = source.original(scenario_id)
-        tasks = [{"task_id": case["public_task_card"]["task_id"], "split": "dev"}
+        split = "hidden_test" if scene["corridor_id"] == "CORR_OHIO" else "dev"
+        tasks = [{"task_id": case["public_task_card"]["task_id"], "split": split}
                  for case in cases if case["scenario_id"] == scenario_id]
+        topology = scene["waterway_topology"]
+        topology_ids = sorted({topology["topology_version"],
+                               *(r["reach_id"] for r in topology["reaches"]),
+                               *(r["bridge_id"] for r in topology["bridges"]),
+                               *(r["lock_id"] for r in topology["locks"]),
+                               *(r["anchorage_id"] for r in topology["anchorages"])})
         inputs.append({"scenario_id": scenario_id, "utc_window": scene["window"],
-                       "topology_ids": [r["reach_id"] for r in scene["waterway_topology"]["reaches"]],
-                       "traffic_family_parameters": {"generator": FAMILY}, "tasks": tasks, "split": "dev"})
+                       "topology_ids": topology_ids, "traffic_family_parameters": scene["traffic_family_parameters"],
+                       "tasks": tasks, "split": split})
     check = check_splits(inputs)
-    forced = [row if index < 8 else {**row, "split": "hidden_test",
-              "tasks": [{**task, "split": "hidden_test"} for task in row["tasks"]]}
-              for index, row in enumerate(inputs)]
+    moved = next(row for row in inputs if row["split"] == "hidden_test")
+    forced = [row if row is not moved else {**row, "split": "dev",
+              "tasks": [{**task, "split": "dev"} for task in row["tasks"]]} for row in inputs]
     forced_check = check_splits(forced)
-    largest = max(check.components, key=len)
-    tasks_in_largest = sum(len(row["tasks"]) for row in inputs if row["scenario_id"] in largest)
-    return {**asdict(check), "inputs": inputs, "max_component": len(largest), "scenario_count": len(inputs),
-            "max_component_ratio": len(largest) / len(inputs), "task_ratio": tasks_in_largest / len(cases),
-            "task_count": len(cases), "within_limit": len(largest) * 5 <= len(inputs) * 3,
+    components = []
+    for ids in check.components:
+        members = [row for row in inputs if row["scenario_id"] in ids]
+        components.append({"scenario_ids": ids, "splits": sorted({row["split"] for row in members}),
+                           "task_ids": [task["task_id"] for row in members for task in row["tasks"]]})
+    largest = max(map(len, check.components))
+    max_tasks = max(len(group["task_ids"]) for group in components)
+    return {**asdict(check), "inputs": inputs, "component_details": components, "max_component": largest,
+            "scenario_count": len(inputs), "max_component_ratio": largest / len(inputs),
+            "task_ratio": max_tasks / len(cases), "task_count": len(cases),
+            "within_limit": largest * 5 <= len(inputs) * 3, "passed": not check.errors,
             "edge_counts": dict(Counter(reason for _, _, reasons in check.edges for reason in reasons)),
-            "forced_dev_eval_errors": forced_check.errors, "assignment": {"dev": len(cases), "hidden_test": 0}}
+            "forced_dev_eval_errors": forced_check.errors, "forced_move_to_dev": moved["scenario_id"],
+            "assignment": dict(Counter(task["split"] for row in inputs for task in row["tasks"]))}

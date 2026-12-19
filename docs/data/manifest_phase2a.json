@@ -1,11 +1,11 @@
 {
-  "version": "phase2a-data-v1",
+  "version": "phase2a-data-v2",
   "host": "root_seetacloud",
   "repository_files": [
     {
       "path": "probes/phase2a_data/fixtures/cn.json",
-      "bytes": 65437,
-      "sha256": "485a36c953a39abc568d05c3d11b7156f30c790c4a97e4413ac358d38296623f",
+      "bytes": 67793,
+      "sha256": "e85fc8fb53f7b8f6e1809ed1646cd1d72e8e9862285d345455f7ff933816b9bd",
       "outbound_scan": {
         "mmsi_patterns": 0,
         "confidential_markers_or_fields": 0,
@@ -18,8 +18,8 @@
     },
     {
       "path": "probes/phase2a_data/fixtures/de.json",
-      "bytes": 42107,
-      "sha256": "18eda03537e79bdf9e7f3fe151827e4d7b03d92ce02993e967b1af3d09887770",
+      "bytes": 44315,
+      "sha256": "7c873a671c88ef2f039fdad196182f2624bf18a41bd57c90fd75ed887dcc40e4",
       "outbound_scan": {
         "mmsi_patterns": 0,
         "confidential_markers_or_fields": 0,
@@ -46,8 +46,8 @@
     },
     {
       "path": "probes/phase2a_data/fixtures/us.json",
-      "bytes": 38783,
-      "sha256": "c6448f94f5dc6c1bcb57c64fbe58222914cf36400328a584f9c1fc091b53e9e3",
+      "bytes": 41095,
+      "sha256": "5f1ff8bf60816c8c4c834aae69a5435d6175fac7274fca9ff9f573cecda0e764",
       "outbound_scan": {
         "mmsi_patterns": 0,
         "confidential_markers_or_fields": 0,
@@ -60,8 +60,8 @@
     },
     {
       "path": "probes/phase2a_data/fixtures/us_single_run_archive.json",
-      "bytes": 1794,
-      "sha256": "b7e40dcb6fb5b05e4656711c308062370a46d2b0877bdf8358a5010da64593e8",
+      "bytes": 1796,
+      "sha256": "ad35f621545223085b8c85841b41dd9771ca95e24ebed14a6d1d851bdc0b6447",
       "outbound_scan": {
         "mmsi_patterns": 0,
         "confidential_markers_or_fields": 0,
@@ -108,6 +108,31 @@
       "path": "/root/autodl-tmp/riverbench_data/public_processed/phase2a/20261219g/fetch_receipts.json",
       "bytes": 3555,
       "sha256": "ff6855d2c1f4108ee1eebfa96dae71a2c9c0c0a06c3df94a069a32742ab345a9"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_processed/phase2a/phase2a4-20261219-direct/bonn_gage_post_hoc.json",
+      "bytes": 2147,
+      "sha256": "5d5139367b08a121e62e510414ed997aac377d79292b0d91a9fdcb0f04b63de1"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_processed/phase2a/phase2a4-20261219-direct/fetch_receipts.json",
+      "bytes": 2844,
+      "sha256": "1674500b81d5de0b0c10b64535427d6b45aec433c987707b2c07e81685c01d1b"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_processed/phase2a/phase2a4-20261219-direct/markland_gage_server_only.json",
+      "bytes": 2755,
+      "sha256": "721883043a7f841e704a81fdbc70fbb503b3baba2f6e582696640399fb948744"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_processed/phase2a/phase2a4-20261219-direct/source_summary.json",
+      "bytes": 16573,
+      "sha256": "7aca9d7e2319e24689c7108dce1901cab916054906426030575ecb7427ec3d06"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_processed/phase2a/phase2a4-20261219/fetch_receipts.json",
+      "bytes": 2282,
+      "sha256": "02f6cf918182f755aee8102f7af6f991ff96e5ca4f6a2dfa5056f70bb259081a"
     },
     {
       "path": "/root/autodl-tmp/riverbench_data/public_processed/phase2a/release/markland_gage_server_only.json",
@@ -268,6 +293,21 @@
       "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219g/us_lpms_services.html",
       "bytes": 42406,
       "sha256": "17e2f6c0d2b9b55637e1545d89ac81253740d98b3d467deffb9c39d45248a6b9"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/phase2a4-20261219-direct/de_pegel_historical.json",
+      "bytes": 1260,
+      "sha256": "5d734b473df5c79e23a33beddd159cb2b2785715a18c64b1a871fd86ed9520bd"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/phase2a4-20261219-direct/us_forecast_historical.json",
+      "bytes": 1882,
+      "sha256": "3b6b810663762dfb5083b2ea323babab77eb98db3400381f4bcd199cdd4a2a3c"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/phase2a4-20261219-direct/us_usgs_historical.json",
+      "bytes": 9710,
+      "sha256": "a959c471e0b1cb0fd771af2bc004b23525306f85837cae93d4920f739e312f3a"
     }
   ],
   "coverage": {
@@ -305,7 +345,117 @@
       "count": 0,
       "first_utc": null,
       "last_utc": null
+    },
+    "de_pegel_historical": {
+      "count": 16,
+      "first_utc": "2026-12-16T00:00:00Z",
+      "last_utc": "2026-12-16T03:45:00Z"
+    },
+    "us_usgs_historical": {
+      "count": 16,
+      "first_utc": "2026-11-24T00:00:00Z",
+      "last_utc": "2026-11-24T03:45:00Z"
+    },
+    "us_forecast_historical": {
+      "count": 4,
+      "first_utc": "2026-11-24T00:00:00Z",
+      "last_utc": "2026-11-24T03:00:00Z"
     }
+  },
+  "historical_windows": {
+    "de": {
+      "start_utc": "2026-12-19T00:00:00Z",
+      "end_utc": "2026-12-19T04:00:00Z"
+    },
+    "us": {
+      "start_utc": "2026-11-24T00:00:00Z",
+      "end_utc": "2026-11-24T04:00:00Z"
+    },
+    "cn_js": {
+      "start_utc": "2026-12-12T00:00:00Z",
+      "end_utc": "2026-12-12T04:00:00Z"
+    },
+    "cn_tg_2019_and_gap": {
+      "start_utc": "2024-06-30T14:00:00Z",
+      "end_utc": "2024-06-30T18:00:00Z"
+    },
+    "cn_tg_2025": {
+      "start_utc": "2025-05-12T02:00:00Z",
+      "end_utc": "2025-05-12T06:00:00Z"
+    },
+    "de_additional_archive": {
+      "start_utc": "2026-12-16T00:00:00Z",
+      "end_utc": "2026-12-16T04:00:00Z"
+    }
+  },
+  "historical_window_evidence": {
+    "de": [
+      {
+        "asset_id": "de_pegel",
+        "capture": "20261219c",
+        "fetched_at_utc": "2026-12-19T01:13:55Z"
+      }
+    ],
+    "us": [
+      {
+        "asset_id": "us_usgs_historical",
+        "capture": "phase2a4-20261219-direct",
+        "fetched_at_utc": "2026-12-19T03:28:47Z"
+      },
+      {
+        "asset_id": "us_forecast_historical",
+        "capture": "phase2a4-20261219-direct",
+        "fetched_at_utc": "2026-12-19T03:28:47Z"
+      }
+    ],
+    "cn_js": [
+      {
+        "asset_id": "cn_jiangsu",
+        "capture": "20261219b",
+        "fetched_at_utc": "2026-12-19T01:12:11Z"
+      },
+      {
+        "asset_id": "cn_notice_js",
+        "capture": "20261219c",
+        "fetched_at_utc": "2026-12-19T01:13:57Z"
+      }
+    ],
+    "cn_tg_2019_and_gap": [
+      {
+        "asset_id": "cn_2019_msa",
+        "capture": "20261219d",
+        "fetched_at_utc": "2026-12-19T01:13:55Z"
+      },
+      {
+        "asset_id": "cn_2025",
+        "capture": "20261219b",
+        "fetched_at_utc": "2026-12-19T01:12:12Z"
+      },
+      {
+        "asset_id": "cn_2025_text",
+        "capture": "20261219d",
+        "fetched_at_utc": "2026-12-19T01:13:55Z"
+      }
+    ],
+    "cn_tg_2025": [
+      {
+        "asset_id": "cn_2025",
+        "capture": "20261219b",
+        "fetched_at_utc": "2026-12-19T01:12:12Z"
+      },
+      {
+        "asset_id": "cn_2025_text",
+        "capture": "20261219d",
+        "fetched_at_utc": "2026-12-19T01:13:55Z"
+      }
+    ],
+    "de_additional_archive": [
+      {
+        "asset_id": "de_pegel_historical",
+        "capture": "phase2a4-20261219-direct",
+        "fetched_at_utc": "2026-12-19T03:28:48Z"
+      }
+    ]
   },
   "join_checks": {
     "DE_BONN": {
@@ -319,17 +469,17 @@
       "observations_in_window": 5
     },
     "US_MARKLAND": {
-      "usgs_points_in_window": 4,
+      "usgs_points_in_window": 16,
       "single_run_targets_in_window": 4,
-      "cwms_points_in_window": 0,
-      "lpms_aggregate_acquired": false
+      "lpms_aggregate_acquired": false,
+      "original_cwms_points_in_window": 0
     },
     "CN_JS_DEMO": {
       "corridor_id": "CORR_CJ_JIANGSU",
       "scenarios": [
         {
           "scenario_id": "RB_SCN_0009",
-          "as_of_utc": "2026-12-19T01:46:00Z",
+          "as_of_utc": "2026-12-12T01:46:00Z",
           "applicable_clause_ids": [
             "CN01",
             "CN02",
@@ -344,7 +494,7 @@
         },
         {
           "scenario_id": "RB_SCN_0010",
-          "as_of_utc": "2026-12-19T01:47:00Z",
+          "as_of_utc": "2026-12-12T01:47:00Z",
           "applicable_clause_ids": [
             "CN01",
             "CN02",
@@ -364,17 +514,16 @@
       "scenarios": [
         {
           "scenario_id": "RB_SCN_0011",
-          "as_of_utc": "2026-12-19T01:48:00Z",
+          "as_of_utc": "2024-06-30T16:48:00Z",
           "applicable_clause_ids": [
-            "CN01",
-            "CN07"
+            "CN01"
           ],
-          "legal_window_status": null,
+          "legal_window_status": "regulatory_version_unverified",
           "matching_notice_refs": []
         },
         {
           "scenario_id": "RB_SCN_0012",
-          "as_of_utc": "2026-12-19T01:45:00Z",
+          "as_of_utc": "2025-05-12T04:45:00Z",
           "applicable_clause_ids": [
             "CN01",
             "CN07"

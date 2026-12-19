@@ -16,6 +16,7 @@ from benchmark.runner import RuleBaselineRunner
 from benchmark.sandbox import PublicQueries, SandboxSession, public_task_card
 from benchmark.simulation import QueueSimulation
 from benchmark.snapshot import VisibleSnapshot, public_value
+from benchmark.splits import check_splits
 from benchmark.verifier import claim_counts
 from scripts.check_compliance import check
 
@@ -157,7 +158,7 @@ class EndToEnd(unittest.TestCase):
         self.assertIsNone(margin["air_clearance_margin_m"])
 
     def test_every_reference_accepted_and_every_adversary_blocked(self):
-        layers = {"numeric": "E3", "mirror": "E2", "wrong_entity": "E2", "notice_digest": "E2",
+        layers = {"numeric": "E3", "old_draught": "E3", "mirror": "E2", "wrong_entity": "E2", "notice_digest": "E2",
                   "missing_grounding": "E2", "false_alarm": "E3", "invented_passage": "E4",
                   "overlap": "E4", "above_cap": "E4", "omission": "E4", "closure_transit": "E4",
                   "notice_count_only": "E2", "wrong_notice_text": "E2"}
@@ -201,8 +202,10 @@ class EndToEnd(unittest.TestCase):
         arrivals = [int(minutes(utc(vessel["arrival_utc"]) - utc(at))) for vessel in context["vessels"]]
         self.assertEqual(lock["max_vessels_per_lockage"], 2)
         query = PublicQueries(shot, WorkMeter(8000))
-        self.assertEqual([query.profile(v["vessel_id"])["declared_direction"] for v in context["vessels"]],
-                         ["downstream", "downstream"])
+        profiles = [query.profile(v["vessel_id"]) for v in context["vessels"]]
+        self.assertEqual([profile["declared_direction"] for profile in profiles], ["downstream", "downstream"])
+        self.assertEqual([(profile["loa_m"], profile["beam_m"], profile["draught_m"]) for profile in profiles],
+                         [(106, 15.2, 2.9), (68, 10.5, 2.5)])
         feasible = []
         start_ranges = [range(arrival, latest + 1) for arrival in arrivals]
         for starts in product(*start_ranges):
@@ -322,13 +325,28 @@ class EndToEnd(unittest.TestCase):
                 self.assertTrue(check_time(self.source, self.cases))
         self.assertTrue(zero_budget_replay(self.source, self.cases)["same_receipt"])
 
-    def test_split_fails_closed_with_original_lineage(self):
+    def test_split_assigns_complete_components_with_source_lineage(self):
         result = split_audit(self.source, self.cases)
-        self.assertFalse(result["within_limit"])
-        self.assertEqual((result["max_component_ratio"], result["task_ratio"]), (1, 1))
-        self.assertEqual(result["errors"], ("SPLIT_DEGENERACY_FAILURE",))
-        self.assertEqual(result["forced_dev_eval_errors"], ("SPLIT_DEGENERACY_FAILURE", "SPLIT_LEAKAGE"))
-        self.assertEqual(result["edge_counts"]["overlapping_utc_window"], 66)
+        self.assertTrue(result["passed"])
+        self.assertEqual(check_splits(result["inputs"]).errors, ())
+        self.assertEqual(result["errors"], ())
+        self.assertLessEqual(result["max_component_ratio"], 0.60)
+        self.assertEqual(result["max_component_ratio"], 4 / 12)
+        self.assertEqual([len(component) for component in result["components"]], [4, 4, 4])
+        self.assertEqual(result["assignment"], {"dev": 9, "hidden_test": 4})
+        for row in result["inputs"]:
+            scene = self.source.original(row["scenario_id"])
+            self.assertEqual(row["utc_window"], scene["window"])
+            self.assertIn(scene["reach_id"], row["topology_ids"])
+            self.assertEqual(row["traffic_family_parameters"], scene["traffic_family_parameters"])
+
+    def test_split_flags_two_tasks_in_same_component_assigned_to_different_splits(self):
+        result = split_audit(self.source, self.cases)
+        self.assertEqual(result["forced_dev_eval_errors"], ("SPLIT_LEAKAGE",))
+        inputs = result["inputs"]
+        task_pair = next(row["tasks"] for row in inputs if len(row["tasks"]) == 2)
+        task_pair[1]["split"] = "hidden_test"
+        self.assertEqual(check_splits(inputs).errors, ("SPLIT_LEAKAGE",))
 
     def test_generated_report_and_offline_annotator_are_current_and_compliant(self):
         snapshots = {"audit_report.json": dumps(self.report) + "\n",
@@ -346,6 +364,7 @@ class EndToEnd(unittest.TestCase):
         self.assertNotRegex(html, r"(?i)(?:[a-z]:[\\/]|/(?:Users|home|tmp)/)")
         self.assertIn("default-src 'none'", html)
         embedded = json.loads(parser.payload)
+        self.assertTrue(embedded["split_passed"])
         self.assertEqual(embedded["max_component_ratio"], self.report["split"]["max_component_ratio"])
         self.assertIn('percent(dataset.max_component_ratio)', html)
         self.assertIn('stats.worst_stratum_misjudgment_rate', html)

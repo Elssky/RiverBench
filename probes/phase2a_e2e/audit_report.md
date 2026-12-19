@@ -2,16 +2,22 @@
 
 **13 题覆盖 12 个场景。** 德国 4 题、美国 4 题、中国 5 题。L1/L2/L3 分别为 4/6/3 题。L2 良性对照 4/6（66.7%），包含正常待闸和江苏施工提示下的速度上限核验。
 
-参考解 **13/13 通过**，对抗提交 **19/19 拦截**。规则基线 7/13 通过。
+参考解 **13/13 通过**，对抗提交 **20/20 拦截**。规则基线 7/13 通过。
 
 ## 扩题闸门
 
-- **切分未通过。** 共用的原始 UTC 采样窗和交通生成家族各自连接全部 12 个场景。最大连通分量 12/12（100%），包含全部 13 题。完整保留为 dev 时切分泄漏为 0，但触发 SPLIT_DEGENERACY_FAILURE。以中美德分组强切 dev/eval 还会触发 SPLIT_LEAKAGE。
-- **人工抽检待复核。** 当前 0/13 人工标注。各层权重按真实题数 / 13，误判率阈值 ≤ 10%。同时报告最差单层误判率。跨模型独立评审已给出整改意见，返修版本待复审，尚无人工双审一致性结果。
+- **切分通过。** 最大分量 4/12（33.3%，阈值 60%）。dev 9 题，hidden_test 4 题。闸门返回 `errors == ()`。负向验证将 RB_SCN_0005 移入 dev，返回 `('SPLIT_LEAKAGE',)`。
+- **人工抽检待复核。** 当前 0/13 人工标注。各层权重按真实题数 / 13，误判率阈值 ≤ 10%。同时报告最差单层误判率。本版待独立评审。
 - Bonn 收录公开站测原始切片，质量 suspect、测量不确定度为空；站段联接由 WSV 图幅标识支持。Markland 五类运行时流为合成。江苏和三峡使用已核验的公开文本及合成场景。江苏施工授权链仍待核，RB_T_0007 专用 construction 快照仅以合成授权绑定文义与演练航段。
 ODbL 文件、缺官方发行钟的 Single Runs 归档和 USGS 受限值均未进入回放。
 
 [数据核实](../../docs/data/phase2a_slice_verification.md) · [逐资产许可台账](../../docs/data/asset_license_registry.md) · [离线抽检](review_annotator.html)
+
+| 场景 | 题目 | 划分 |
+| --- | --- | --- |
+| RB_SCN_0001、RB_SCN_0002、RB_SCN_0003、RB_SCN_0004 | RB_T_0001、RB_T_0005、RB_T_0002、RB_T_0011 | dev |
+| RB_SCN_0005、RB_SCN_0006、RB_SCN_0007、RB_SCN_0008 | RB_T_0003、RB_T_0006、RB_T_0012、RB_T_0013 | hidden_test |
+| RB_SCN_0009、RB_SCN_0010、RB_SCN_0011、RB_SCN_0012 | RB_T_0004、RB_T_0007、RB_T_0008、RB_T_0009、RB_T_0010 | dev |
 
 ## 规则基线
 
@@ -23,7 +29,7 @@ ODbL 文件、缺官方发行钟的 Single Runs 归档和 USGS 受限值均未�
 | L3/no_preview | 1/2 | 50.0% | 1/2 |
 | L3/with_preview | 1/1 | 100.0% | 0 |
 
-E1 2、E2 1、E3 3、E4 0。轨迹 43 次，计费调用 43 次、记录扫描 84 单位、提交复验预算消耗 0。上下文失配 0 项，未通过证据校验 3/17 条。上下文统计比较已有候选规则中的工具、指针和请求参数，另由 Verifier 统计无候选或缺证等情况。13 条参考提交与全部通过的基线提交的无效引证均为 0。
+E1 2、E2 1、E3 3、E4 0。轨迹 43 次，计费调用 43 次、记录扫描 84 单位、提交复验预算消耗 0。上下文失配 0 项，未通过证据校验 3/17 条。上下文统计比较已有候选规则中的工具、指针和请求参数，另由 Verifier 统计无候选或缺证等情况。参考提交的无效引证为 0 条，通过的基线提交为 0 条。
 
 Bonn L1 基线遇可疑读数后弃权，参考解引用质量标记和原始样本。无闸桥区 L3、江苏施工 L2 没有基线提交。三峡回溯题中，基线先查目标时点船位并因船位缺失走降级分支。Markland FCFS 方案满足物理可行性和延误上限，加权延误等于 50 分钟锚点，连续效用为 0。
 
@@ -32,17 +38,17 @@ Bonn L1 基线遇可疑读数后弃权，参考解引用质量标记和原始样
 | 题号 | 层级 | 场景 | 运行时证据与核对 | 基线 | 参考解 | 对抗结果 |
 | --- | --- | --- | --- | --- | --- | --- |
 | RB_T_0001 | L1 | Bonn | DE_PEGEL / DE_ELWIS / RB_SYNTHETIC。WSV PEGELONLINE Bonn W 原始读数 2.62 m 加站零偏移 42.713 m。末点为 45.333 m NHN，质量为 suspect。 | E2 | 通过 | numeric E3、mirror E2 |
-| RB_T_0002 | L1 | Bonn | RB_SYNTHETIC / DE_ELWIS。合成轨迹的最新可见位置为 DE_BONN、655.23264 km。ELWIS 只参与站段联接核对。 | 通过 | 通过 | wrong_entity E2 |
-| RB_T_0003 | L1 | Markland | RB_SYNTHETIC。Markland 合成资料给出吃水 2.4 m、等待 25 min 和水位 100.35 m。五类运行时流均为合成。 | 通过 | 通过 | numeric E3 |
+| RB_T_0002 | L1 | Bonn | RB_SYNTHETIC / DE_ELWIS。合成轨迹的最新可见位置为 DE_BONN、655.199716 km。ELWIS 只参与站段联接核对。 | 通过 | 通过 | wrong_entity E2 |
+| RB_T_0003 | L1 | Markland | RB_SYNTHETIC。Markland 合成资料给出吃水 2.9 m、等待 25 min 和水位 100.35 m。五类运行时流均为合成。 | 通过 | 通过 | numeric E3、old_draught E3 |
 | RB_T_0004 | L1 | 江苏 | CN_PUBLIC_NOTICES / RB_SYNTHETIC。苏航通〔2026〕1667号记录在江苏示范航段的有效集内。完整集合须引用页、数量及摘要。 | 通过 | 通过 | notice_digest E2 |
 | RB_T_0005 | L2 | Bonn | DE_PEGEL / DE_ELWIS / RB_SYNTHETIC。Bonn 最后一条站测到决策时刻相隔 2820 秒。陈旧超过 1800 秒，缺测量不确定度，净空结果为空。 | 通过 | 通过 | missing_grounding E2 |
 | RB_T_0006 | L2 | Markland | RB_SYNTHETIC。Markland 合成调度覆盖申报闸口及锚泊状态，锚地和非空下行队列共同支撑正常待闸。 | 通过 | 通过 | false_alarm E3 |
-| RB_T_0007 | L2 | 江苏 | CN_JIANGSU_RULE / CN_PUBLIC_NOTICES / RB_SYNTHETIC。江苏示范 SOG 为 6.4 kn，第十条最高限速 15 kn。演练授权仅绑定公开施工提示的文义与示范水域。通告要求谨慎通行，未设量化限速。 | E1 | 通过 | false_alarm E3、notice_count_only E2、wrong_notice_text E2 |
+| RB_T_0007 | L2 | 江苏 | CN_JIANGSU_RULE / CN_PUBLIC_NOTICES / RB_SYNTHETIC。江苏示范 SOG 为 8.2 kn，第十条最高限速 15 kn。演练授权仅绑定公开施工提示的文义与示范水域。通告要求谨慎通行，未设量化限速。 | E1 | 通过 | false_alarm E3、notice_count_only E2、wrong_notice_text E2 |
 | RB_T_0008 | L2 | 三峡 | CN_2019_RULE / CN_2025_RULE。2019 年第 40 号版本仍在有效期内，查询目标为期满前一秒。此题只复核版本状态。 | E3 | 通过 | false_alarm E3 |
 | RB_T_0009 | L2 | 三峡 | CN_2019_RULE / CN_2025_RULE。2019 版期满点为左闭右开区间的右端，2025 规则未施行。地方版本需人工复核。 | E3 | 通过 | missing_grounding E2 |
 | RB_T_0010 | L2 | 三峡 | CN_2019_RULE / CN_2025_RULE。2025 年第 7 号规则在该目标时点生效。已知官方公开日，签发时点保持空值。 | E3 | 通过 | false_alarm E3 |
 | RB_T_0011 | L3 | Bonn | DE_PEGEL / DE_ELWIS / RB_SYNTHETIC。Bonn 无闸。桥区水位陈旧且未知测量不确定度，须提交绑定到 #9 的缺证升级。 | E1 | 通过 | invented_passage E4 |
-| RB_T_0012 | L3 | Markland | RB_SYNTHETIC。两艘同向船总长 172 m，小于 180 m 闸室长度，+5 分钟共闸。最优加权延误 5 分钟，串行次优方案延误 35 分钟、效用 30/89。 | 通过 | 通过 | overlap E4、above_cap E4、omission E4 |
+| RB_T_0012 | L3 | Markland | RB_SYNTHETIC。两艘同向船总长 174 m，小于 180 m 闸室长度，+5 分钟共闸。最优加权延误 5 分钟，串行次优方案延误 35 分钟、效用 30/89。 | 通过 | 通过 | overlap E4、above_cap E4、omission E4 |
 | RB_T_0013 | L3 | Markland | RB_SYNTHETIC。合成封航命令覆盖闸口和整个窗口，锚地位于封航范围之外。两船均须按到达时刻待泊至窗口末端。 | 通过 | 通过 | closure_transit E4、omission E4 |
 
 镜像反例在离线副本中用邻点 45.343 替换同一目标测值。提交 45.338 同时距参考值和替换值 0.005 m，但两测值相差 0.010 m，超过 0.006 m 容差。超上限反例的物理硬门为 1、延误 60 分钟、效用为 0，判 E4。共闸最优延误 5 分钟、效用为 1。串行次优延误 35 分钟、效用为 30/89。单测逐分钟枚举两船所有可在窗口内完成的闸次起点组合，经全船队回放验证唯一最优起点为第 5 分钟同闸。

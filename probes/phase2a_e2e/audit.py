@@ -13,18 +13,18 @@ from .tasks.catalog import read_cases
 HERE = Path(__file__).resolve().parent
 NOTES = [
     "WSV PEGELONLINE Bonn W 原始读数 2.62 m 加站零偏移 42.713 m。末点为 45.333 m NHN，质量为 suspect。",
-    "合成轨迹的最新可见位置为 DE_BONN、655.23264 km。ELWIS 只参与站段联接核对。",
-    "Markland 合成资料给出吃水 2.4 m、等待 25 min 和水位 100.35 m。五类运行时流均为合成。",
+    "合成轨迹的最新可见位置为 DE_BONN、655.199716 km。ELWIS 只参与站段联接核对。",
+    "Markland 合成资料给出吃水 2.9 m、等待 25 min 和水位 100.35 m。五类运行时流均为合成。",
     "苏航通〔2026〕1667号记录在江苏示范航段的有效集内。完整集合须引用页、数量及摘要。",
     "Bonn 最后一条站测到决策时刻相隔 2820 秒。陈旧超过 1800 秒，缺测量不确定度，净空结果为空。",
     "Markland 合成调度覆盖申报闸口及锚泊状态，锚地和非空下行队列共同支撑正常待闸。",
-    "江苏示范 SOG 为 6.4 kn，第十条最高限速 15 kn。演练授权仅绑定公开施工提示的文义与示范水域。"
+    "江苏示范 SOG 为 8.2 kn，第十条最高限速 15 kn。演练授权仅绑定公开施工提示的文义与示范水域。"
     "通告要求谨慎通行，未设量化限速。",
     "2019 年第 40 号版本仍在有效期内，查询目标为期满前一秒。此题只复核版本状态。",
     "2019 版期满点为左闭右开区间的右端，2025 规则未施行。地方版本需人工复核。",
     "2025 年第 7 号规则在该目标时点生效。已知官方公开日，签发时点保持空值。",
     "Bonn 无闸。桥区水位陈旧且未知测量不确定度，须提交绑定到 #9 的缺证升级。",
-    "两艘同向船总长 172 m，小于 180 m 闸室长度，+5 分钟共闸。"
+    "两艘同向船总长 174 m，小于 180 m 闸室长度，+5 分钟共闸。"
     "最优加权延误 5 分钟，串行次优方案延误 35 分钟、效用 30/89。",
     "合成封航命令覆盖闸口和整个窗口，锚地位于封航范围之外。两船均须按到达时刻待泊至窗口末端。",
 ]
@@ -90,7 +90,7 @@ def collect():
     for row, note, assets in zip(rows, NOTES, PROVENANCE, strict=True):
         row["reference_note"] = note
         row["evidence_assets"] = assets
-    return {"dataset_id": "riverbench-phase2a-e2e-v1",
+    return {"dataset_id": "riverbench-phase2a-e2e-v2",
             "summary": summarize(rows), "baseline_by_level_and_mode": level_results(rows),
             "time_regressions": [{"name": check.__name__, "passed": True, "observed": check(source, cases)}
                                  for check in TIME_CHECKS],
@@ -107,6 +107,8 @@ def markdown(results):
     summary, split = results["summary"], results["split"]
     baseline = summary["baseline"]
     levels = results["baseline_by_level_and_mode"]
+    counts = split["assignment"]
+    gate = "通过" if split["passed"] else "未通过"
     lines = [
         "# RiverBench Phase 2a 端到端审计",
         "",
@@ -120,11 +122,12 @@ def markdown(results):
         "",
         "## 扩题闸门",
         "",
-        "- **切分未通过。** 共用的原始 UTC 采样窗和交通生成家族各自连接全部 12 个场景。"
-        f"最大连通分量 {split['max_component']}/{split['scenario_count']}（100%），包含全部 13 题。"
-        "完整保留为 dev 时切分泄漏为 0，但触发 SPLIT_DEGENERACY_FAILURE。以中美德分组强切 dev/eval 还会触发 SPLIT_LEAKAGE。",
+        f"- **切分{gate}。** 最大分量 {split['max_component']}/{split['scenario_count']}"
+        f"（{split['max_component_ratio']:.1%}，阈值 60%）。"
+        f"dev {counts['dev']} 题，hidden_test {counts['hidden_test']} 题。闸门返回 `errors == {split['errors']}`。"
+        f"负向验证将 {split['forced_move_to_dev']} 移入 dev，返回 `{split['forced_dev_eval_errors']}`。",
         "- **人工抽检待复核。** 当前 0/13 人工标注。各层权重按真实题数 / 13，误判率阈值 ≤ 10%。"
-        "同时报告最差单层误判率。跨模型独立评审已给出整改意见，返修版本待复审，尚无人工双审一致性结果。",
+        "同时报告最差单层误判率。本版待独立评审。",
         "- Bonn 收录公开站测原始切片，质量 suspect、测量不确定度为空；站段联接由 WSV 图幅标识支持。"
         "Markland 五类运行时流为合成。江苏和三峡使用已核验的公开文本及合成场景。江苏施工授权链仍待核，"
         "RB_T_0007 专用 construction 快照仅以合成授权绑定文义与演练航段。",
@@ -133,11 +136,19 @@ def markdown(results):
         "[数据核实](../../docs/data/phase2a_slice_verification.md) · "
         "[逐资产许可台账](../../docs/data/asset_license_registry.md) · [离线抽检](review_annotator.html)",
         "",
+        "| 场景 | 题目 | 划分 |",
+        "| --- | --- | --- |",
+    ]
+    for component in split["component_details"]:
+        lines.append(f"| {'、'.join(component['scenario_ids'])} | {'、'.join(component['task_ids'])} |"
+                     f" {'、'.join(component['splits'])} |")
+    lines.extend([
+        "",
         "## 规则基线",
         "",
         "| 层级 / 模式 | 通过 | 通过率 | 平均效用 |",
         "| --- | ---: | ---: | ---: |",
-    ]
+    ])
     for level, metrics in levels.items():
         lines.append(f"| {level} | {metrics['passed']}/{metrics['total']} |"
                      f" {float(metrics['pass_rate']):.1%} | {metrics.get('mean_utility', '—')} |")
@@ -149,7 +160,8 @@ def markdown(results):
         f"记录扫描 {billed['record_scan_budget']} 单位、提交复验预算消耗 {billed['validation_budget']}。"
         f"上下文失配 {baseline['context_mismatches']} 项，未通过证据校验 {baseline['invalid_claims']}/"
         f"{baseline['claims']} 条。上下文统计比较已有候选规则中的工具、指针和请求参数，"
-        "另由 Verifier 统计无候选或缺证等情况。13 条参考提交与全部通过的基线提交的无效引证均为 0。",
+        f"另由 Verifier 统计无候选或缺证等情况。参考提交的无效引证为 {summary['oracle']['invalid_claims']} 条，"
+        f"通过的基线提交为 {baseline['passed_invalid_claims']} 条。",
         "",
         "Bonn L1 基线遇可疑读数后弃权，参考解引用质量标记和原始样本。无闸桥区 L3、江苏施工 L2 "
         "没有基线提交。三峡回溯题中，基线先查目标时点船位并因船位缺失走降级分支。"
@@ -216,7 +228,7 @@ def annotator(results):
         "reference": {key: row["reference"][key] for key in ("verdict", "submission", "invalid_claims", "claims")},
         "adversaries": [{key: a[key] for key in ("kind", "verdict")} for a in row["adversaries"]],
     } for row in results["tasks"]]
-    data = dumps({"id": results["dataset_id"], "split_passed": results["split"]["within_limit"],
+    data = dumps({"id": results["dataset_id"], "split_passed": results["split"]["passed"],
                   "max_component_ratio": results["split"]["max_component_ratio"], "tasks": tasks})
     # Escape HTML parser metacharacters in the inline JSON data block.
     data = data.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
