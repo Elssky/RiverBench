@@ -1,0 +1,393 @@
+{
+  "version": "phase2a-data-v1",
+  "host": "root_seetacloud",
+  "repository_files": [
+    {
+      "path": "probes/phase2a_data/fixtures/cn.json",
+      "bytes": 64693,
+      "sha256": "904e6c4f91f372a34f26a5d28e591936fd24b3fa0d2dfe95c6315bd312145165",
+      "outbound_scan": {
+        "mmsi_patterns": 0,
+        "confidential_markers_or_fields": 0,
+        "local_paths": 0,
+        "coordinate_risks": 0,
+        "hidden_fields": 0,
+        "utc_errors": 0
+      }
+    },
+    {
+      "path": "probes/phase2a_data/fixtures/de.json",
+      "bytes": 41927,
+      "sha256": "200c929dec27a00f6c3f823a8c20e7941324d3abd25889494b594c7ba22dc34d",
+      "outbound_scan": {
+        "mmsi_patterns": 0,
+        "confidential_markers_or_fields": 0,
+        "local_paths": 0,
+        "coordinate_risks": 0,
+        "hidden_fields": 0,
+        "utc_errors": 0
+      }
+    },
+    {
+      "path": "probes/phase2a_data/fixtures/de_osm_odbl.json",
+      "bytes": 603,
+      "sha256": "baae226fa57244178a4bb0883f84569cecf80f65d69ce5ee0423caef5aeeb015",
+      "outbound_scan": {
+        "mmsi_patterns": 0,
+        "confidential_markers_or_fields": 0,
+        "local_paths": 0,
+        "coordinate_risks": 0,
+        "hidden_fields": 0,
+        "utc_errors": 0
+      }
+    },
+    {
+      "path": "probes/phase2a_data/fixtures/us.json",
+      "bytes": 38463,
+      "sha256": "6329593166a814e10f04bda8073e0f8d5199dc6fc77703bff74e2f302d31c6fa",
+      "outbound_scan": {
+        "mmsi_patterns": 0,
+        "confidential_markers_or_fields": 0,
+        "local_paths": 0,
+        "coordinate_risks": 0,
+        "hidden_fields": 0,
+        "utc_errors": 0
+      }
+    },
+    {
+      "path": "probes/phase2a_data/fixtures/us_single_run_archive.json",
+      "bytes": 1729,
+      "sha256": "308eb5d2a4a8b994f1cecfeeff8761cb22cc2e40ec2580a47653e829bb64428f",
+      "outbound_scan": {
+        "mmsi_patterns": 0,
+        "confidential_markers_or_fields": 0,
+        "local_paths": 0,
+        "coordinate_risks": 0,
+        "hidden_fields": 0,
+        "utc_errors": 0
+      }
+    }
+  ],
+  "server_files": [
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_processed/phase2a/20261219a/fetch_receipts.json",
+      "bytes": 15575,
+      "sha256": "c6e5c82cc297dd6236b05d728c66e2591dbca65b24a586b2afbca4da6894bc51"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_processed/phase2a/20261219b/fetch_receipts.json",
+      "bytes": 17331,
+      "sha256": "19d0ab1adf9126ed6d55761f7f18584debb212fb31fdeb300bcdd80e7f46d57e"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_processed/phase2a/20261219c/fetch_receipts.json",
+      "bytes": 8501,
+      "sha256": "2639a46ff3e34f93c79c423d273bf27fcfb64f44dae54c60e33174e420db56de"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_processed/phase2a/20261219d/fetch_receipts.json",
+      "bytes": 2866,
+      "sha256": "009f415dabf690c8ff0c1f56a6c221aff48db3ed76b3e553132bf58e895d0267"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_processed/phase2a/20261219e/fetch_receipts.json",
+      "bytes": 661,
+      "sha256": "8b0ba022b20046d177eff62bcab0d07a6d70dfd10e0c9156930395b15eddcd2c"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_processed/phase2a/20261219f/fetch_receipts.json",
+      "bytes": 4103,
+      "sha256": "a594a902ce7c52c356b52fc919d4af28ce973acbc2aa4961f3a8df73dcf93204"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_processed/phase2a/20261219g/fetch_receipts.json",
+      "bytes": 3555,
+      "sha256": "ff6855d2c1f4108ee1eebfa96dae71a2c9c0c0a06c3df94a069a32742ab345a9"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_processed/phase2a/release/markland_gage_server_only.json",
+      "bytes": 691,
+      "sha256": "8ae80939a7b3e0b538910dac07c25938ea065e63a1f6f13809cfaa69d1b7207d"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_processed/phase2a/release/source_summary.json",
+      "bytes": 27944,
+      "sha256": "dd53585553bb71b16bc9e005e976a5d3b54ab0b5754f39e003dc59f364ded7d3"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/cn_2025.html",
+      "bytes": 28564,
+      "sha256": "a539b94c73685b02a33f72a088ec016375708d19d0cde11f7ff8b66bf7494f7d"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/cn_2025_text_mirror.html",
+      "bytes": 28294,
+      "sha256": "5a99bdeb5fba4ab41dfe75c6800c494c204cac287348dd716f02b9581fea7bb1"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/cn_inland.html",
+      "bytes": 50810,
+      "sha256": "64f5191993ccf4f80fd13eadce7ad2c8d459c75405b419e48f9383f485f9fd25"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/cn_jiangsu.html",
+      "bytes": 343838,
+      "sha256": "90f73ff1612e1784abaab699f15401b9984880989879f5f3c4cb8480314c0698"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/cn_notice.html",
+      "bytes": 46807,
+      "sha256": "da3e48d9baeb04f8540f2fae853efdf01a2c319b33ad1247e0a06742d76d8497"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/de_datum.html",
+      "bytes": 22477,
+      "sha256": "8181dbd56cc5294eeb9d5b510077583c8f7cfc82fdb00e51969d885cad4eeaa2"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/de_ienc_index.html",
+      "bytes": 71341,
+      "sha256": "7acd36b4fa7291c930dd1a364bdba82c7e7bd33e95dd55d6a9dae3ecafbc8844"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/de_ienc_module.html",
+      "bytes": 55107,
+      "sha256": "0c6e9743a51f5762fa580836ea4edf31183aa56f007e0b9b676fae2169c73fb3"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/de_pegel.json",
+      "bytes": 372,
+      "sha256": "398f7bd62e12bb94dc21d8f5a3f279f12d2218a645eda46921122839f140fc20"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/de_pegel_old.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/de_pegel_window.json",
+      "bytes": 227922,
+      "sha256": "f26cdaae857f06df299023e57b6fc46aca1049e71d3203873391a8030848ce97"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/de_station.json",
+      "bytes": 717,
+      "sha256": "3d397b48414a6a601da8d4cbba29abd9a0067033aee0764b1eac5a78698cf83d"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/us_forecast.json",
+      "bytes": 1876,
+      "sha256": "c085733ee1b668026502f8c0ed99bb1b04ff45c8013aaadaf423858672e25de8"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/us_usgs.json",
+      "bytes": 3378,
+      "sha256": "c9cb0be2f795959da416557e8ee5608e42f0efa9800716a9f3ac415b918087ee"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/us_usgs_metadata.json",
+      "bytes": 69017,
+      "sha256": "9d4da53c7e3feb9bb60863c8209ec75fb007f9163cd8a67252d4ce779234bbd1"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219c/cn_notice_js.html",
+      "bytes": 33703,
+      "sha256": "d6cff9dbef3ee00d8eb83877c21ce5b360a5993fcc5a8f41ba418b894b49d2eb"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219c/de_ienc_module.html",
+      "bytes": 55107,
+      "sha256": "6cdaebf5453dd405b787db02df5704c65bba2f0cd46371f2cd472527b31aa785"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219c/de_pegel.json",
+      "bytes": 372,
+      "sha256": "398f7bd62e12bb94dc21d8f5a3f279f12d2218a645eda46921122839f140fc20"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219c/de_pegel_old.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219c/de_pegel_window.json",
+      "bytes": 227922,
+      "sha256": "f26cdaae857f06df299023e57b6fc46aca1049e71d3203873391a8030848ce97"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219d/cn_2019_msa.pdf",
+      "bytes": 5033982,
+      "sha256": "abe9fc7752ddc2467c10dd5548b2dee5efce8c96bbfba1e7d629653d551ebf99"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219d/cn_2025_text.html",
+      "bytes": 136618,
+      "sha256": "d98e1d27929b0b763ec7a0b685d860efc8f7548dcf3a7791f9d5031e4b7d1d48"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219e/de_ienc.zip",
+      "bytes": 14915041,
+      "sha256": "e440112ec47ecc5306c41b4b1e801dc1277758b6718814d622d0bc47b7bc09e7"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219f/de_osm_bbox.json",
+      "bytes": 3109205,
+      "sha256": "39f0f557f113ec41f100777e42a87a59900af3f832bd30d02080e5fe3e7d3d2b"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219f/us_cwms_catalog.json",
+      "bytes": 16973,
+      "sha256": "8fd3d73843f7b6a5b12c3abbe5bb50ac3cf2a39c9639ac6e8e4969803cb22a90"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219f/us_lpms.html",
+      "bytes": 42402,
+      "sha256": "ce4b5556513ab5e902293fc13a0faa97b4447f5340084f155f283a4bcba0c6ec"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219g/us_cwms.json",
+      "bytes": 472,
+      "sha256": "34253b1acf4e23ee96b64efd5bcc9f692b1173b643ecb24585b0ddcf54b8f9de"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219g/us_cwms_elevation.json",
+      "bytes": 656,
+      "sha256": "44be5ece7f39f6e134649aaefe44152b38fafd5caf668759fa8f319f0411623d"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219g/us_lpms_monthly.html",
+      "bytes": 42402,
+      "sha256": "8673bc9986068d38dece2226c0a6a4aafaa405a3c541db6c68857890a0a02e2c"
+    },
+    {
+      "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219g/us_lpms_services.html",
+      "bytes": 42406,
+      "sha256": "17e2f6c0d2b9b55637e1545d89ac81253740d98b3d467deffb9c39d45248a6b9"
+    }
+  ],
+  "coverage": {
+    "de_pegel": {
+      "count": 5,
+      "first_utc": "2026-12-19T00:00:00Z",
+      "last_utc": "2026-12-19T01:00:00Z"
+    },
+    "de_pegel_window": {
+      "count": 3080,
+      "first_utc": "2026-11-16T23:15:00Z",
+      "last_utc": "2026-12-19T01:00:00Z"
+    },
+    "de_pegel_old": {
+      "count": 0,
+      "first_utc": null,
+      "last_utc": null
+    },
+    "us_usgs": {
+      "count": 4,
+      "first_utc": "2026-12-19T00:00:00Z",
+      "last_utc": "2026-12-19T00:45:00Z"
+    },
+    "us_forecast": {
+      "count": 48,
+      "first_utc": "2026-12-18T18:00:00Z",
+      "last_utc": "2026-12-20T17:00:00Z"
+    },
+    "us_cwms": {
+      "count": 0,
+      "first_utc": null,
+      "last_utc": null
+    },
+    "us_cwms_elevation": {
+      "count": 0,
+      "first_utc": null,
+      "last_utc": null
+    }
+  },
+  "join_checks": {
+    "DE_BONN": {
+      "chart_cells_covering_station_and_bridge": [
+        "1W7RH650.000"
+      ],
+      "osm_feature_categories": [
+        "bridge",
+        "river"
+      ],
+      "observations_in_window": 5
+    },
+    "US_MARKLAND": {
+      "usgs_points_in_window": 4,
+      "single_run_targets_in_window": 4,
+      "cwms_points_in_window": 0,
+      "lpms_aggregate_acquired": false
+    },
+    "CN_JS_DEMO": {
+      "corridor_id": "CORR_CJ_JIANGSU",
+      "scenarios": [
+        {
+          "scenario_id": "RB_SCN_0009",
+          "as_of_utc": "2026-12-19T01:46:00Z",
+          "applicable_clause_ids": [
+            "CN01",
+            "CN02",
+            "CN03",
+            "CN04",
+            "CN05"
+          ],
+          "legal_window_status": null,
+          "matching_notice_refs": [
+            "苏航通〔2026〕1667号"
+          ]
+        },
+        {
+          "scenario_id": "RB_SCN_0010",
+          "as_of_utc": "2026-12-19T01:47:00Z",
+          "applicable_clause_ids": [
+            "CN01",
+            "CN02",
+            "CN03",
+            "CN04",
+            "CN05"
+          ],
+          "legal_window_status": null,
+          "matching_notice_refs": [
+            "苏航通〔2026〕1667号"
+          ]
+        }
+      ]
+    },
+    "CN_TG_DEMO": {
+      "corridor_id": "CORR_CJ_THREE_GORGES",
+      "scenarios": [
+        {
+          "scenario_id": "RB_SCN_0011",
+          "as_of_utc": "2026-12-19T01:48:00Z",
+          "applicable_clause_ids": [
+            "CN01",
+            "CN07"
+          ],
+          "legal_window_status": null,
+          "matching_notice_refs": []
+        },
+        {
+          "scenario_id": "RB_SCN_0012",
+          "as_of_utc": "2026-12-19T01:45:00Z",
+          "applicable_clause_ids": [
+            "CN01",
+            "CN07"
+          ],
+          "legal_window_status": null,
+          "matching_notice_refs": []
+        }
+      ]
+    }
+  },
+  "chart_cell_evidence": [
+    {
+      "cell_id": "1W7RH650.000",
+      "edition": "13",
+      "update": "0",
+      "update_application_date": "20210318",
+      "issue_date": "20210318",
+      "contains_bonn": true
+    }
+  ]
+}

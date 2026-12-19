@@ -1,0 +1,52 @@
+{
+  "reach_id": "US_MARKLAND",
+  "attribution": "Open-Meteo and ECMWF",
+  "license": "CC-BY-4.0",
+  "attribution_url": "https://open-meteo.com/en/docs/single-runs-api",
+  "modifications": "UTC normalization, select four targets, strip geometry and response internals",
+  "model_version": "ECMWF IFS HRES 9 km Cycle 50R1",
+  "data_kind": "archived_single_run",
+  "clock_source": "post_hoc_archived",
+  "records": [
+    {
+      "run_utc": "2026-12-18T18:00:00Z",
+      "init_time_utc": "2026-12-18T18:00:00Z",
+      "target_utc": "2026-12-19T00:00:00Z",
+      "issued_at_utc": null,
+      "available_at_utc": "2026-12-19T01:12:16Z",
+      "visibility_m": 40780.0,
+      "wind_speed_mps": 1.41,
+      "run_id": "ECMWF_IFS_20261218T1800Z"
+    },
+    {
+      "run_utc": "2026-12-18T18:00:00Z",
+      "init_time_utc": "2026-12-18T18:00:00Z",
+      "target_utc": "2026-12-19T01:00:00Z",
+      "issued_at_utc": null,
+      "available_at_utc": "2026-12-19T01:12:16Z",
+      "visibility_m": 35360.0,
+      "wind_speed_mps": 1.2,
+      "run_id": "ECMWF_IFS_20261218T1800Z"
+    },
+    {
+      "run_utc": "2026-12-18T18:00:00Z",
+      "init_time_utc": "2026-12-18T18:00:00Z",
+      "target_utc": "2026-12-19T02:00:00Z",
+      "issued_at_utc": null,
+      "available_at_utc": "2026-12-19T01:12:16Z",
+      "visibility_m": 25920.0,
+      "wind_speed_mps": 1.04,
+      "run_id": "ECMWF_IFS_20261218T1800Z"
+    },
+    {
+      "run_utc": "2026-12-18T18:00:00Z",
+      "init_time_utc": "2026-12-18T18:00:00Z",
+      "target_utc": "2026-12-19T03:00:00Z",
+      "issued_at_utc": null,
+      "available_at_utc": "2026-12-19T01:12:16Z",
+      "visibility_m": 2800.0,
+      "wind_speed_mps": 1.15,
+      "run_id": "ECMWF_IFS_20261218T1800Z"
+    }
+  ]
+}
