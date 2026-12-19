@@ -2,6 +2,7 @@
   "reach_id": "US_MARKLAND",
   "attribution": "Open-Meteo and ECMWF",
   "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution_url": "https://open-meteo.com/en/docs/single-runs-api",
   "modifications": "UTC normalization, select four targets, strip geometry and response internals",
   "model_version": "ECMWF IFS HRES 9 km Cycle 50R1",

@@ -1,7 +1,10 @@
 """Regression and release checks; run with Python's unittest discovery."""
 import hashlib
+from itertools import pairwise
 import json
+from math import cos, hypot, radians
 from pathlib import Path
+from runpy import run_path
 import sys
 import unittest
 
@@ -50,6 +53,42 @@ class SliceTests(unittest.TestCase):
         self.assertGreater(scan({"source_utc": "2026-12-19T00:00:00+00:00"})["utc_errors"], 0)
         self.assertGreater(scan({"source_utc": "2026-02-30T00:00:00Z"})["utc_errors"], 0)
 
+    def test_gate_scans_markdown_documents(self):
+        for path in [*sorted((ROOT / "docs/data").glob("*.md")), HERE / "README.md"]:
+            with self.subTest(path=path.name):
+                self.assertFalse(any(checked(path).values()))
+
+    def test_gate_scans_dictionary_keys(self):
+        keys = {
+            "mmsi_patterns": str(234 * 1_000_000 + 567_890),
+            "confidential_markers_or_fields": "INTERNAL_CONTROL_" + "RECORD",
+            "local_paths": "E:" + r"\github\example",
+            "coordinate_risks": "31.123456, 123.123456",
+            "credentials": "ghp_" + "example",
+        }
+        for category, key in keys.items():
+            with self.subTest(category=category):
+                self.assertGreater(scan({"nested": [{key: None}]})[category], 0)
+
+    def test_gate_detects_credentials_and_key_headers(self):
+        for credential in ("ghp_" + "example", "github_pat_" + "example", "sk-" + "example",
+                           "-----BEGIN RSA " + "PRIVATE KEY-----"):
+            self.assertGreater(scan({"credential": credential})["credentials"], 0)
+
+    def test_gate_covers_repository_prohibited_fields_and_identifier_aliases(self):
+        repository_gate = run_path(str(ROOT / "scripts/check_compliance.py"))
+        for category, fields in (("confidential_markers_or_fields", repository_gate["FORBIDDEN_FIELDS"]),
+                                 ("mmsi_patterns", repository_gate["MMSI_FIELDS"])):
+            for field in sorted(fields):
+                with self.subTest(field=field):
+                    self.assertGreater(scan({field: None})[category], 0)
+
+    def test_gate_detects_integer_valued_floats(self):
+        for value in (1e8, 2.3456789e8, 999_999_999.0, -2.3456789e8):
+            self.assertGreater(scan({"nested": [{"value": value}]})["mmsi_patterns"], 0)
+        for value in (99_999_999.0, 100_000_000.5, 1e9):
+            self.assertEqual(scan({"value": value})["mmsi_patterns"], 0)
+
     def test_groups_load_and_align(self):
         identifiers = set()
         vessels = set()
@@ -95,6 +134,58 @@ class SliceTests(unittest.TestCase):
                     self.assertLessEqual(timestamp(queue["observed_at_utc"]), cutoff)
                     self.assertLessEqual(timestamp(queue["available_at_utc"]), cutoff)
 
+    def test_ais_direction_speed_and_shared_projection(self):
+        metres_per_lat_degree = 111_320
+        metres_per_lon_degree = metres_per_lat_degree * cos(radians(0.01))
+        for scenarios in self.groups.values():
+            for case in scenarios:
+                reach, = case["waterway_topology"]["reaches"]
+                vessels = case["ais_tracks"]["vessels"]
+                self.assertEqual(len(vessels), 2)
+                anchor = vessels[0]["records"][0]
+                for ship, direction, cog, node in zip(
+                    vessels, (1, -1), (90, 270), ("downstream_node_id", "upstream_node_id"), strict=True
+                ):
+                    with self.subTest(scenario=case["scenario_id"], vessel=ship["vessel_id"]):
+                        profile, = ship["static_versions"]
+                        self.assertEqual(profile["declared_direction"], "downstream" if direction > 0 else "upstream")
+                        self.assertEqual(profile["declared_dest_node"], reach[node])
+                        samples = ship["records"]
+                        self.assertEqual(len(samples), 3)
+                        for point in samples:
+                            self.assertEqual(point["cog_deg"], cog)
+                            self.assertTrue(reach["km_start"] <= point["river_km"] <= reach["km_end"])
+                            self.assertAlmostEqual(
+                                (point["lon"] - anchor["lon"]) * metres_per_lon_degree,
+                                (point["river_km"] - anchor["river_km"]) * 1000, delta=0.002,
+                            )
+                            self.assertAlmostEqual(
+                                (point["lat"] - anchor["lat"]) * metres_per_lat_degree,
+                                point["cross_track_offset_m"] - anchor["cross_track_offset_m"], delta=0.002,
+                            )
+                        for first, last in pairwise(samples):
+                            dt = (timestamp(last["observed_at_utc"]) - timestamp(first["observed_at_utc"])).total_seconds()
+                            self.assertEqual(dt, 90)
+                            along_m = (last["river_km"] - first["river_km"]) * 1000
+                            east_m = (last["lon"] - first["lon"]) * metres_per_lon_degree
+                            north_m = (last["lat"] - first["lat"]) * metres_per_lat_degree
+                            self.assertGreater(direction * along_m, 0)
+                            self.assertGreater(direction * east_m, 0)
+                            self.assertEqual(first["sog_kn"], last["sog_kn"])
+                            expected_m = first["sog_kn"] * dt * 1852 / 3600
+                            for distance in (abs(along_m), hypot(east_m, north_m)):
+                                self.assertAlmostEqual(distance, expected_m, delta=expected_m * 0.01)
+
+    def test_bonn_queue_missing_and_water_quality(self):
+        for case in self.groups["de"]:
+            self.assertEqual(case["lock_queue_snapshots"], [])
+            self.assertEqual(case["origins"]["queue"], "missing")
+            water = case["hydromet_timeseries"]
+            self.assertTrue(all(row["data_quality_status"] == "suspect" for row in water))
+            self.assertTrue(all(row["water_level_uncertainty_m"] is None for row in water))
+            latest = max(timestamp(row["observed_at_utc"]) for row in water)
+            self.assertGreater((timestamp(case["as_of_utc"]) - latest).total_seconds(), 1800)
+
     def test_dual_cutoff_and_reach_match(self):
         start = "2026-12-19T00:00:00Z"
         end = "2026-12-19T02:00:00Z"
@@ -110,6 +201,9 @@ class SliceTests(unittest.TestCase):
     def test_archived_run_cannot_be_used_as_issued_forecast(self):
         archive = read(HERE / "fixtures/us_single_run_archive.json")
         self.assertEqual(archive["data_kind"], "archived_single_run")
+        self.assertEqual(archive["license_url"], "https://creativecommons.org/licenses/by/4.0/")
+        self.assertEqual(read(HERE / "fixtures/de_osm_odbl.json")["license_url"],
+                         "https://opendatacommons.org/licenses/odbl/1-0/")
         self.assertEqual(len(archive["records"]), 4)
         for row in archive["records"]:
             self.assertIsNone(row["issued_at_utc"])
@@ -122,6 +216,18 @@ class SliceTests(unittest.TestCase):
         js, *_, tg = self.groups["cn"]
         self.assertEqual(js["corridor_id"], JIANGSU)
         notice, = js["navigation_notices"]
+        self.assertEqual(set(notice), {
+            "notice_id", "version_id", "version_seq", "status", "clock_source", "signed_at_utc",
+            "observed_at_utc", "source_published_at_utc", "available_at_utc", "valid_from_utc",
+            "valid_to_utc", "issuing_authority", "measure_type", "legal_basis", "spatial_scope",
+            "superseded_by", "applies_to_vessel_classes", "parameters",
+        })
+        self.assertCountEqual(notice["applies_to_vessel_classes"], [
+            "cargo", "container_feeder", "bulk_carrier", "tanker", "tanker_hazmat",
+            "tug_barge_train", "passenger", "engineering", "unknown",
+        ])
+        self.assertEqual(notice["parameters"]["doc_ref"], "苏航通〔2026〕1667号")
+        self.assertIsNone(notice["signed_at_utc"])
         self.assertIn(js["reach_id"], notice["spatial_scope"]["reach_ids"])
         self.assertLessEqual(timestamp(notice["valid_from_utc"]), timestamp(js["as_of_utc"]))
         self.assertGreater(timestamp(notice["valid_to_utc"]), timestamp(js["as_of_utc"]))
@@ -139,10 +245,24 @@ class SliceTests(unittest.TestCase):
             self.assertEqual([entry["clause_id"] for entry in found if entry["corridor_id"] == GORGES],
                              [clause] if clause else [])
             self.assertEqual(error, None if clause else "regulatory_version_unverified")
-        hidden = [dict(row, approved_by_authority=False) for row in tg["regulation_clauses"]]
-        self.assertEqual(active_rules(hidden, GORGES, tg["as_of_utc"], tg["as_of_utc"])[0], [])
         self.assertEqual(active_rules(tg["regulation_clauses"], GORGES, "2025-03-19T00:00:00Z",
                                       "2025-05-12T04:00:00Z")[1], "regulatory_version_unverified")
+
+    def test_local_rule_approval_is_distinct_from_version_gap(self):
+        for case in self.groups["cn"]:
+            corridor, cutoff = case["corridor_id"], case["as_of_utc"]
+            with self.subTest(corridor=corridor, scenario=case["scenario_id"]):
+                rows = case["regulation_clauses"]
+                blocked = [dict(row, approved_by_authority=False) if row["corridor_id"] == corridor else row
+                           for row in rows]
+                result = active_rules(blocked, corridor, cutoff, cutoff)
+                self.assertEqual(result[0], [])
+                self.assertEqual(result[1], "regulatory_approval_unverified")
+                self.assertIsNone(active_rules([*blocked, *rows], corridor, cutoff, cutoff)[1])
+                unavailable = [dict(row, available_at_utc="2026-12-20T00:00:00Z") for row in blocked
+                               if row["corridor_id"] == corridor]
+                self.assertEqual(active_rules(unavailable, corridor, cutoff, cutoff)[1],
+                                 "regulatory_version_unverified" if corridor == GORGES else None)
 
     def test_actual_linkage_evidence_and_blocks(self):
         joins = self.manifest["join_checks"]

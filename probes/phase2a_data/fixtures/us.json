@@ -50,46 +50,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:32:00Z",
-              "available_at_utc": "2026-12-19T01:33:00Z",
+              "observed_at_utc": "2026-12-19T01:41:00Z",
+              "available_at_utc": "2026-12-19T01:42:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01,
+              "lat": 0.010071865,
+              "lon": 0.011257636,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.0,
-              "cross_track_offset_m": 3.0
+              "river_km": 854.84,
+              "cross_track_offset_m": 8.0
             },
             {
-              "observed_at_utc": "2026-12-19T01:38:00Z",
-              "available_at_utc": "2026-12-19T01:39:00Z",
+              "observed_at_utc": "2026-12-19T01:42:30Z",
+              "available_at_utc": "2026-12-19T01:43:30Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01018,
+              "lat": 0.010071865,
+              "lon": 0.013919511,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.018,
-              "cross_track_offset_m": 3.0
+              "river_km": 855.13632,
+              "cross_track_offset_m": 8.0
             },
             {
               "observed_at_utc": "2026-12-19T01:44:00Z",
               "available_at_utc": "2026-12-19T01:45:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01036,
+              "lat": 0.010071865,
+              "lon": 0.016581387,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.036,
-              "cross_track_offset_m": 3.0
+              "river_km": 855.43264,
+              "cross_track_offset_m": 8.0
             }
           ]
         },
@@ -116,46 +116,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:32:00Z",
-              "available_at_utc": "2026-12-19T01:33:00Z",
+              "observed_at_utc": "2026-12-19T01:41:00Z",
+              "available_at_utc": "2026-12-19T01:42:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.025,
+              "lat": 0.009928135,
+              "lon": 0.018264463,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.23,
-              "cross_track_offset_m": 4.0
+              "river_km": 855.62,
+              "cross_track_offset_m": -8.0
             },
             {
-              "observed_at_utc": "2026-12-19T01:38:00Z",
-              "available_at_utc": "2026-12-19T01:39:00Z",
+              "observed_at_utc": "2026-12-19T01:42:30Z",
+              "available_at_utc": "2026-12-19T01:43:30Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.02518,
+              "lat": 0.009928135,
+              "lon": 0.015186669,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.248,
-              "cross_track_offset_m": 4.0
+              "river_km": 855.27738,
+              "cross_track_offset_m": -8.0
             },
             {
               "observed_at_utc": "2026-12-19T01:44:00Z",
               "available_at_utc": "2026-12-19T01:45:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.02536,
+              "lat": 0.009928135,
+              "lon": 0.012108875,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.266,
-              "cross_track_offset_m": 4.0
+              "river_km": 854.93476,
+              "cross_track_offset_m": -8.0
             }
           ]
         }
@@ -343,46 +343,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:33:00Z",
-              "available_at_utc": "2026-12-19T01:34:00Z",
+              "observed_at_utc": "2026-12-19T01:42:00Z",
+              "available_at_utc": "2026-12-19T01:43:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01,
+              "lat": 0.010071865,
+              "lon": 0.011257636,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.0,
-              "cross_track_offset_m": 3.0
+              "river_km": 854.84,
+              "cross_track_offset_m": 8.0
             },
             {
-              "observed_at_utc": "2026-12-19T01:39:00Z",
-              "available_at_utc": "2026-12-19T01:40:00Z",
+              "observed_at_utc": "2026-12-19T01:43:30Z",
+              "available_at_utc": "2026-12-19T01:44:30Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01018,
+              "lat": 0.010071865,
+              "lon": 0.013919511,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.018,
-              "cross_track_offset_m": 3.0
+              "river_km": 855.13632,
+              "cross_track_offset_m": 8.0
             },
             {
               "observed_at_utc": "2026-12-19T01:45:00Z",
               "available_at_utc": "2026-12-19T01:46:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01036,
+              "lat": 0.010071865,
+              "lon": 0.016581387,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.036,
-              "cross_track_offset_m": 3.0
+              "river_km": 855.43264,
+              "cross_track_offset_m": 8.0
             }
           ]
         },
@@ -409,46 +409,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:33:00Z",
-              "available_at_utc": "2026-12-19T01:34:00Z",
+              "observed_at_utc": "2026-12-19T01:42:00Z",
+              "available_at_utc": "2026-12-19T01:43:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.025,
+              "lat": 0.009928135,
+              "lon": 0.018264463,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.23,
-              "cross_track_offset_m": 4.0
+              "river_km": 855.62,
+              "cross_track_offset_m": -8.0
             },
             {
-              "observed_at_utc": "2026-12-19T01:39:00Z",
-              "available_at_utc": "2026-12-19T01:40:00Z",
+              "observed_at_utc": "2026-12-19T01:43:30Z",
+              "available_at_utc": "2026-12-19T01:44:30Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.02518,
+              "lat": 0.009928135,
+              "lon": 0.015186669,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.248,
-              "cross_track_offset_m": 4.0
+              "river_km": 855.27738,
+              "cross_track_offset_m": -8.0
             },
             {
               "observed_at_utc": "2026-12-19T01:45:00Z",
               "available_at_utc": "2026-12-19T01:46:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.02536,
+              "lat": 0.009928135,
+              "lon": 0.012108875,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.266,
-              "cross_track_offset_m": 4.0
+              "river_km": 854.93476,
+              "cross_track_offset_m": -8.0
             }
           ]
         }
@@ -636,46 +636,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:34:00Z",
-              "available_at_utc": "2026-12-19T01:35:00Z",
+              "observed_at_utc": "2026-12-19T01:43:00Z",
+              "available_at_utc": "2026-12-19T01:44:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01,
+              "lat": 0.010071865,
+              "lon": 0.011257636,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.0,
-              "cross_track_offset_m": 3.0
+              "river_km": 854.84,
+              "cross_track_offset_m": 8.0
             },
             {
-              "observed_at_utc": "2026-12-19T01:40:00Z",
-              "available_at_utc": "2026-12-19T01:41:00Z",
+              "observed_at_utc": "2026-12-19T01:44:30Z",
+              "available_at_utc": "2026-12-19T01:45:30Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01018,
+              "lat": 0.010071865,
+              "lon": 0.013919511,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.018,
-              "cross_track_offset_m": 3.0
+              "river_km": 855.13632,
+              "cross_track_offset_m": 8.0
             },
             {
               "observed_at_utc": "2026-12-19T01:46:00Z",
               "available_at_utc": "2026-12-19T01:47:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01036,
+              "lat": 0.010071865,
+              "lon": 0.016581387,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.036,
-              "cross_track_offset_m": 3.0
+              "river_km": 855.43264,
+              "cross_track_offset_m": 8.0
             }
           ]
         },
@@ -702,46 +702,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:34:00Z",
-              "available_at_utc": "2026-12-19T01:35:00Z",
+              "observed_at_utc": "2026-12-19T01:43:00Z",
+              "available_at_utc": "2026-12-19T01:44:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.025,
+              "lat": 0.009928135,
+              "lon": 0.018264463,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.23,
-              "cross_track_offset_m": 4.0
+              "river_km": 855.62,
+              "cross_track_offset_m": -8.0
             },
             {
-              "observed_at_utc": "2026-12-19T01:40:00Z",
-              "available_at_utc": "2026-12-19T01:41:00Z",
+              "observed_at_utc": "2026-12-19T01:44:30Z",
+              "available_at_utc": "2026-12-19T01:45:30Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.02518,
+              "lat": 0.009928135,
+              "lon": 0.015186669,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.248,
-              "cross_track_offset_m": 4.0
+              "river_km": 855.27738,
+              "cross_track_offset_m": -8.0
             },
             {
               "observed_at_utc": "2026-12-19T01:46:00Z",
               "available_at_utc": "2026-12-19T01:47:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.02536,
+              "lat": 0.009928135,
+              "lon": 0.012108875,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.266,
-              "cross_track_offset_m": 4.0
+              "river_km": 854.93476,
+              "cross_track_offset_m": -8.0
             }
           ]
         }
@@ -929,46 +929,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:31:00Z",
-              "available_at_utc": "2026-12-19T01:32:00Z",
+              "observed_at_utc": "2026-12-19T01:40:00Z",
+              "available_at_utc": "2026-12-19T01:41:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01,
+              "lat": 0.010071865,
+              "lon": 0.011257636,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.0,
-              "cross_track_offset_m": 3.0
+              "river_km": 854.84,
+              "cross_track_offset_m": 8.0
             },
             {
-              "observed_at_utc": "2026-12-19T01:37:00Z",
-              "available_at_utc": "2026-12-19T01:38:00Z",
+              "observed_at_utc": "2026-12-19T01:41:30Z",
+              "available_at_utc": "2026-12-19T01:42:30Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01018,
+              "lat": 0.010071865,
+              "lon": 0.013919511,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.018,
-              "cross_track_offset_m": 3.0
+              "river_km": 855.13632,
+              "cross_track_offset_m": 8.0
             },
             {
               "observed_at_utc": "2026-12-19T01:43:00Z",
               "available_at_utc": "2026-12-19T01:44:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01036,
+              "lat": 0.010071865,
+              "lon": 0.016581387,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.036,
-              "cross_track_offset_m": 3.0
+              "river_km": 855.43264,
+              "cross_track_offset_m": 8.0
             }
           ]
         },
@@ -995,46 +995,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:31:00Z",
-              "available_at_utc": "2026-12-19T01:32:00Z",
+              "observed_at_utc": "2026-12-19T01:40:00Z",
+              "available_at_utc": "2026-12-19T01:41:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.025,
+              "lat": 0.009928135,
+              "lon": 0.018264463,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.23,
-              "cross_track_offset_m": 4.0
+              "river_km": 855.62,
+              "cross_track_offset_m": -8.0
             },
             {
-              "observed_at_utc": "2026-12-19T01:37:00Z",
-              "available_at_utc": "2026-12-19T01:38:00Z",
+              "observed_at_utc": "2026-12-19T01:41:30Z",
+              "available_at_utc": "2026-12-19T01:42:30Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.02518,
+              "lat": 0.009928135,
+              "lon": 0.015186669,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.248,
-              "cross_track_offset_m": 4.0
+              "river_km": 855.27738,
+              "cross_track_offset_m": -8.0
             },
             {
               "observed_at_utc": "2026-12-19T01:43:00Z",
               "available_at_utc": "2026-12-19T01:44:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.02536,
+              "lat": 0.009928135,
+              "lon": 0.012108875,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "US_MARKLAND",
-              "river_km": 855.266,
-              "cross_track_offset_m": 4.0
+              "river_km": 854.93476,
+              "cross_track_offset_m": -8.0
             }
           ]
         }

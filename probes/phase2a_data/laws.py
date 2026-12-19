@@ -3,6 +3,8 @@ from gate import timestamp
 
 JIANGSU = "CORR_CJ_JIANGSU"
 GORGES = "CORR_CJ_THREE_GORGES"
+VESSEL_CLASSES = ("cargo", "container_feeder", "bulk_carrier", "tanker", "tanker_hazmat",
+                  "tug_barge_train", "passenger", "engineering", "unknown")
 
 
 def rule(doc, article, scope, signed, published, start, end, authority, **facts):
@@ -82,23 +84,29 @@ def clauses():
 
 def active_rules(rows, corridor, as_of, target):
     cutoff, target = timestamp(as_of), timestamp(target)
-    visible = [row for row in rows if row["corridor_id"] in {"CN_INLAND", corridor}
-               and row["approved_by_authority"] and row["status"] == "active"
-               and timestamp(row["available_at_utc"]) <= cutoff
-               and timestamp(row["effective_from_utc"]) <= target
-               and (row["effective_to_utc"] is None or target < timestamp(row["effective_to_utc"]))]
-    if corridor == GORGES and not any(row["corridor_id"] == corridor for row in visible):
+    applicable = [row for row in rows if row["corridor_id"] in {"CN_INLAND", corridor}
+                  and row["status"] == "active"
+                  and timestamp(row["available_at_utc"]) <= cutoff
+                  and timestamp(row["effective_from_utc"]) <= target
+                  and (row["effective_to_utc"] is None or target < timestamp(row["effective_to_utc"]))]
+    visible = [row for row in applicable if row["approved_by_authority"]]
+    if any(row["corridor_id"] == corridor for row in visible):
+        return visible, None
+    if corridor != "CN_INLAND" and any(row["corridor_id"] == corridor for row in applicable):
+        return [], "regulatory_approval_unverified"
+    if corridor == GORGES:
         return visible, "regulatory_version_unverified"
     return visible, None
 
 
 def jiangsu_notice(reach_id):
     return dict(notice_id="N_JS_1667", version_id="N_JS_1667_V1", version_seq=1, status="active",
-                clock_source="archive_published_date", signed_at_utc="2026-12-07T00:00:00Z",
+                clock_source="archive_published_date", signed_at_utc=None,
                 observed_at_utc="2026-12-07T09:39:00Z", source_published_at_utc="2026-12-07T09:39:00Z",
                 available_at_utc="2026-12-07T09:39:00Z", valid_from_utc="2026-12-07T16:00:00Z",
-                valid_to_utc="2027-01-25T16:00:00Z", doc_ref="苏航通〔2026〕1667号",
+                valid_to_utc="2027-01-25T16:00:00Z",
                 issuing_authority="张家港海事局", measure_type="construction",
                 legal_basis="交海规〔2021〕1号", spatial_scope={"reach_ids": [reach_id]},
-                superseded_by=None, applies_to_vessel_classes=[],
-                parameters={"public_area": "福姜沙南水道张家港港务集团码头前沿", "requires_caution": True})
+                superseded_by=None, applies_to_vessel_classes=list(VESSEL_CLASSES),
+                parameters={"doc_ref": "苏航通〔2026〕1667号",
+                            "public_area": "福姜沙南水道张家港港务集团码头前沿", "requires_caution": True})

@@ -10,15 +10,32 @@ MMSI = re.compile(r"(?<![A-Za-z0-9])\d{9}(?![A-Za-z0-9])")
 LOCAL = re.compile(r"(?:(?<![a-z])[a-z]:[\\/]|file:/+|/(?:Users|home|mnt)/)", re.I)
 CONFIDENTIAL = re.compile(r"保密通航管控|内部管制原文|INTERNAL_CONTROL_RECORD|VTS_INTERNAL_" r"ONLY", re.I)
 COORDINATES = re.compile(r"(?<!\d)-?\d{1,3}\.\d{5,}(?:\s*[,;/]\s*|\s+)-?\d{1,3}\.\d{5,}(?!\d)")
+CREDENTIAL = re.compile(
+    r"(?<![\w-])(?:ghp_|github_pat_|sk-)[A-Za-z0-9_-]+"
+    r"|BEGIN (?:[A-Z0-9]+ )*PRIVATE " r"KEY"
+)
+# Keep the prohibited names and identifier aliases aligned with check_compliance.py.
+# Phase 2a fixtures represent anonymous ships using vessel_id.
 FORBIDDEN = {
-    "mmsi", "rawmmsi", "originalmmsi", "mmsimapping", "vesselname", "shipname",
-    "callsign", "rawcontrolrecord", "internalcontrolrecord", "confidentialtranscript",
-    "coordinates", "restrictedcoordinates", "surveylatitude", "surveylongitude",
-    "preciselatitude", "preciselongitude", "保密管控记录", "航道测绘坐标",
-    "isbenigncontrol", "subtype", "delayfcfs", "delayref", "utilityscore",
+    "rawmmsi", "originalmmsi", "mmsimapping", "mmsilookup",
+    "vesselname", "shipname", "callsign", "vesselcallsign",
+    "vtsorderraw", "rawvtsorder", "internalvtsorder", "internalcontrolrecord",
+    "controlrecordraw", "rawcontrolrecord", "confidentialtranscript",
+    "coordinates", "restrictedcoordinates", "surveylat", "surveylon", "surveylatitude",
+    "surveylongitude", "preciselatitude", "preciselongitude",
+    "原始mmsi", "船名", "船舶呼号", "管制原文", "保密管控记录", "航道测绘坐标", "涉密坐标",
 }
+MMSI_FIELDS = {
+    "mmsi", "shipmmsi", "vesselmmsi", "targetmmsi", "sourcemmsi",
+    "sendermmsi", "receivermmsi", "destinationmmsi", "maritimemobileserviceidentity",
+}
+HIDDEN_FIELDS = {"isbenigncontrol", "subtype", "delayfcfs", "delayref", "utilityscore"}
 CATEGORIES = ("mmsi_patterns", "confidential_markers_or_fields", "local_paths",
-              "coordinate_risks", "hidden_fields", "utc_errors")
+              "coordinate_risks", "hidden_fields", "utc_errors", "credentials")
+TEXT_CHECKS = (
+    (MMSI, "mmsi_patterns"), (CONFIDENTIAL, "confidential_markers_or_fields"),
+    (LOCAL, "local_paths"), (COORDINATES, "coordinate_risks"), (CREDENTIAL, "credentials"),
+)
 
 
 def timestamp(value):
@@ -30,16 +47,21 @@ def timestamp(value):
 def scan(value):
     counts = dict.fromkeys(CATEGORIES, 0)
 
+    def visit_text(item):
+        for pattern, category in TEXT_CHECKS:
+            if pattern.search(item):
+                counts[category] += 1
+
     def visit(item, path=()):
         if isinstance(item, dict):
             for key, child in item.items():
+                visit_text(key)
                 normalized = re.sub(r"[\W_]+", "", key.casefold())
                 if normalized in FORBIDDEN:
-                    category = ("hidden_fields" if normalized in {"isbenigncontrol", "subtype", "delayfcfs",
-                                                                  "delayref", "utilityscore"}
-                                else "confidential_markers_or_fields")
-                    counts[category] += 1
-                if key.casefold().startswith(("gold_", "witness_")):
+                    counts["confidential_markers_or_fields"] += 1
+                if normalized in MMSI_FIELDS:
+                    counts["mmsi_patterns"] += 1
+                if normalized in HIDDEN_FIELDS or key.casefold().startswith(("gold_", "witness_")):
                     counts["hidden_fields"] += 1
                 if key.endswith("_utc") and child is not None:
                     try:
@@ -57,12 +79,10 @@ def scan(value):
             for child in item:
                 visit(child, path)
         elif isinstance(item, str):
-            for pattern, category in ((MMSI, "mmsi_patterns"), (CONFIDENTIAL, "confidential_markers_or_fields"),
-                                      (LOCAL, "local_paths"), (COORDINATES, "coordinate_risks")):
-                if pattern.search(item):
-                    counts[category] += 1
-        elif type(item) is int and 100_000_000 <= abs(item) < 1_000_000_000:
-            counts["mmsi_patterns"] += 1
+            visit_text(item)
+        elif type(item) is int or isinstance(item, float) and item.is_integer():
+            if 100_000_000 <= abs(item) < 1_000_000_000:
+                counts["mmsi_patterns"] += 1
 
     visit(value)
     return counts

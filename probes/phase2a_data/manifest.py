@@ -91,7 +91,7 @@ def generate(inventory, summary, root):
         reach, cutoff = case["reach_id"], case["as_of_utc"]
         found, status = active_rules(case["regulation_clauses"], case["corridor_id"], cutoff, cutoff)
         at = timestamp(cutoff)
-        notices = [row["doc_ref"] for row in case["navigation_notices"]
+        notices = [row["parameters"]["doc_ref"] for row in case["navigation_notices"]
                    if timestamp(row["available_at_utc"]) <= at
                    and timestamp(row["valid_from_utc"]) <= at < timestamp(row["valid_to_utc"])
                    and reach in row["spatial_scope"]["reach_ids"]]

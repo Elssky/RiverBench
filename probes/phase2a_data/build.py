@@ -2,6 +2,7 @@
 from datetime import timedelta
 import hashlib
 import json
+from math import cos, radians
 from pathlib import Path
 from random import Random
 
@@ -12,10 +13,15 @@ from laws import GORGES, JIANGSU, clauses, jiangsu_notice
 FIXTURES = "probes/phase2a_data/fixtures"
 DOCS = "docs/data"
 MODEL = "ECMWF IFS HRES 9 km Cycle 50R1"
+TRACK_ORIGIN_DEG = 0.01
+METRES_PER_LAT_DEG = 111_320
+METRES_PER_LON_DEG = METRES_PER_LAT_DEG * cos(radians(TRACK_ORIGIN_DEG))
+TRACK_STEP_S = 90
+METRES_PER_NAUTICAL_MILE = 1_852
 
 
-def shift(iso, *, minutes):
-    return (timestamp(iso) + timedelta(minutes=minutes)).isoformat().replace("+00:00", "Z")
+def shift(iso, *, minutes=0, seconds=0):
+    return (timestamp(iso) + timedelta(minutes=minutes, seconds=seconds)).isoformat().replace("+00:00", "Z")
 
 
 def frame(observed, available=None, source="synthetic_delay"):
@@ -43,22 +49,32 @@ def observation_join(rows, *, as_of, start, end, reach):
             and timestamp(row["available_at_utc"]) <= cutoff]
 
 
-def vessel(index, reach, km, cutoff, rng):
+def vessel(index, reach, cutoff, rng):
     identifier = f"VES_{rng.getrandbits(64):016x}"
     observed = shift(cutoff, minutes=-50)
+    upstream = index == 1
+    direction = -1 if upstream else 1
+    sog_kn = 7.4 if upstream else 6.4
+    start_km = reach["km_end"] - 0.08 if upstream else reach["km_start"] + 0.14
+    cross_track_m = -8.0 if upstream else 8.0
+    step_km = direction * sog_kn * METRES_PER_NAUTICAL_MILE / 1000 / 3600 * TRACK_STEP_S
     static = dict(**version(identifier + "_V1", observed), vessel_class="cargo",
                   loa_m=86, beam_m=9.5, draught_m=2.4, air_draught_m=6.2,
-                  hazmat_declared="none", declared_direction="upstream" if index else "downstream",
-                  declared_dest_node="N_UP" if index else "N_DOWN", static_eta_utc=None)
+                  hazmat_declared="none", declared_direction="upstream" if upstream else "downstream",
+                  declared_dest_node=reach["upstream_node_id"] if upstream else reach["downstream_node_id"],
+                  static_eta_utc=None)
     records = []
-    for step, minutes in enumerate((-14, -8, -2)):
-        at = shift(cutoff, minutes=minutes)
-        s = step * 0.018
-        records.append(dict(**frame(at, shift(at, minutes=1)), lat=0.01 + index * 0.001,
-                            lon=round(0.01 + index * 0.015 + s / 100, 7), sog_kn=6.4 + index,
-                            speed_basis="sog", cog_deg=270 if index else 90, nav_status="underway_using_engine",
-                            mapped_reach_id=reach, river_km=round(km + index * 0.23 + s, 3),
-                            cross_track_offset_m=3.0 + index))
+    for step in range(3):
+        at = shift(cutoff, minutes=-2, seconds=(step - 2) * TRACK_STEP_S)
+        river_km = round(start_km + step * step_km, 6)
+        # Easting counts from the same synthetic reach start for both vessels.
+        easting_m = (river_km - reach["km_start"]) * 1000
+        lat = TRACK_ORIGIN_DEG + cross_track_m / METRES_PER_LAT_DEG
+        lon = TRACK_ORIGIN_DEG + easting_m / METRES_PER_LON_DEG
+        records.append(dict(**frame(at, shift(at, minutes=1)), lat=round(lat, 9), lon=round(lon, 9),
+                            sog_kn=sog_kn, speed_basis="sog", cog_deg=270 if upstream else 90,
+                            nav_status="underway_using_engine", mapped_reach_id=reach["reach_id"],
+                            river_km=river_km, cross_track_offset_m=cross_track_m))
     return dict(vessel_id=identifier, static_versions=[static], records=records)
 
 
@@ -78,7 +94,7 @@ def scenario(group, number, summary):
     topology = dict(**version(topo_id, initial), topology_version=topo_id, datum_name=datum,
                     effective_from_utc=initial, effective_to_utc=None,
                     nodes=[{"node_id": "N_UP"}, {"node_id": "N_DOWN"}],
-                    reaches=[dict(reach_id=reach, km_start=km - 0.3, km_end=km + 0.7, upstream_node_id="N_UP",
+                    reaches=[dict(reach_id=reach, km_start=round(km - 0.3, 3), km_end=round(km + 0.7, 3), upstream_node_id="N_UP",
                                   downstream_node_id="N_DOWN", maintained_depth_m=4.6,
                                   reference_zero_level_datum_m=ref, zone_type="traffic_lane")],
                     bridges=[dict(bridge_id="BRIDGE_" + reach, reach_id=reach, river_km=km + 0.12,
@@ -89,9 +105,10 @@ def scenario(group, number, summary):
                              width_m=22.0, sill_elev_m=ref - 4, min_sill_ukc_m=0.5, cycle_duration_min=25,
                              clearance_buffer_min=5, max_vessels_per_lockage=2, allow_hazmat_mixing=False)],
                     anchorages=[dict(anchorage_id="ANC_" + reach, reach_id=reach,
-                                     km_start=km - 0.22, km_end=km - 0.08, max_berths=3, hazmat_allowed=False)])
+                                     km_start=round(km - 0.22, 3), km_end=round(km - 0.08, 3),
+                                     max_berths=3, hazmat_allowed=False)])
     rng = Random(f"riverbench-phase2a-public:{identifier}")
-    vessels = [vessel(i, reach, km, cutoff, rng) for i in range(2)]
+    vessels = [vessel(i, topology["reaches"][0], cutoff, rng) for i in range(2)]
     if group == "de":
         station = summary["bonn_station"]
         offset = station["gauge_zero_to_datum_m"]
@@ -127,11 +144,16 @@ def scenario(group, number, summary):
                        and timestamp(notice["available_at_utc"]) <= timestamp(cutoff)
                        and timestamp(notice["valid_from_utc"]) < timestamp(end)
                        and timestamp(notice["valid_to_utc"]) > timestamp(start) else [])
+    queue_snapshots = [] if group == "de" else [
+        dict(**version("Q_" + identifier, shift(cutoff, minutes=-8), shift(cutoff, minutes=-7)),
+             snapshot_id="Q_" + identifier, lock_id=lock_id, waiting_upstream_count=1,
+             waiting_downstream_count=1, estimated_wait_min=25)]
     return dict(scenario_id=identifier, snapshot_version="phase2a-data-v1", as_of_utc=cutoff,
                 region=region, corridor_id=corridor, reach_id=reach,
                 window=dict(start_utc=start, end_utc=end),
                 origins=dict(traffic="fully_synthetic", topology="synthetic_parameters",
-                             queue="synthetic_parameters", forecast="synthetic_parameters" if forecasts else "missing",
+                             queue="synthetic_parameters" if queue_snapshots else "missing",
+                             forecast="synthetic_parameters" if forecasts else "missing",
                              hydrology="de_pegel" if group == "de" else "synthetic_parameters"),
                 ais_tracks=dict(scenario_id=identifier, snapshot_version="phase2a-data-v1",
                                 anonymization_policy=dict(vessel_id_mode="scenario_scoped_random_pseudonym",
@@ -139,10 +161,7 @@ def scenario(group, number, summary):
                                                           pii_stripped=True),
                                 vessels=vessels, version_events=[]),
                 waterway_topology=topology, version_events=[],
-                lock_queue_snapshots=[] if group == "de" else [
-                    dict(**version("Q_" + identifier, shift(cutoff, minutes=-8), shift(cutoff, minutes=-7)),
-                         snapshot_id="Q_" + identifier, lock_id=lock_id, waiting_upstream_count=1,
-                         waiting_downstream_count=1, estimated_wait_min=25)],
+                lock_queue_snapshots=queue_snapshots,
                 hydromet_timeseries=observation_join(observations, as_of=cutoff, start=start, end=end, reach=reach)
                 + [row for row in forecasts if timestamp(row["available_at_utc"]) <= timestamp(cutoff)
                    and timestamp(start) <= timestamp(row["target_utc"]) < timestamp(end)],
@@ -161,6 +180,7 @@ def build(summary, output):
     if osm:
         write_json(fixtures / "de_osm_odbl.json", dict(
             attribution="© OpenStreetMap contributors", license="ODbL-1.0",
+            license_url="https://opendatacommons.org/licenses/odbl/1-0/",
             attribution_url="https://www.openstreetmap.org/copyright",
             description="Bonn reach. Exact-name deduplication and feature categories only. Geometry omitted.",
             reach_id="DE_BONN", features=[dict(feature=kind, name=name, source_asset_id=source,
@@ -173,7 +193,8 @@ def build(summary, output):
                 "2026-12-19T00:00:00Z" <= row["target_utc"] < "2026-12-19T04:00:00Z"]
     write_json(fixtures / "us_single_run_archive.json", dict(
         reach_id="US_MARKLAND", attribution="Open-Meteo and ECMWF",
-        license="CC-BY-4.0", attribution_url="https://open-meteo.com/en/docs/single-runs-api",
+        license="CC-BY-4.0", license_url="https://creativecommons.org/licenses/by/4.0/",
+        attribution_url="https://open-meteo.com/en/docs/single-runs-api",
         modifications="UTC normalization, select four targets, strip geometry and response internals",
         model_version=MODEL, data_kind="archived_single_run", clock_source="post_hoc_archived",
         records=[dict(row, run_id="ECMWF_IFS_20261218T1800Z") for row in forecast]))

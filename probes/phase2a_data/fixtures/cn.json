@@ -50,46 +50,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:32:00Z",
-              "available_at_utc": "2026-12-19T01:33:00Z",
+              "observed_at_utc": "2026-12-19T01:41:00Z",
+              "available_at_utc": "2026-12-19T01:42:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01,
+              "lat": 0.010071865,
+              "lon": 0.011257636,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_JS_DEMO",
-              "river_km": 1.0,
-              "cross_track_offset_m": 3.0
+              "river_km": 0.84,
+              "cross_track_offset_m": 8.0
             },
             {
-              "observed_at_utc": "2026-12-19T01:38:00Z",
-              "available_at_utc": "2026-12-19T01:39:00Z",
+              "observed_at_utc": "2026-12-19T01:42:30Z",
+              "available_at_utc": "2026-12-19T01:43:30Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01018,
+              "lat": 0.010071865,
+              "lon": 0.013919511,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_JS_DEMO",
-              "river_km": 1.018,
-              "cross_track_offset_m": 3.0
+              "river_km": 1.13632,
+              "cross_track_offset_m": 8.0
             },
             {
               "observed_at_utc": "2026-12-19T01:44:00Z",
               "available_at_utc": "2026-12-19T01:45:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01036,
+              "lat": 0.010071865,
+              "lon": 0.016581387,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_JS_DEMO",
-              "river_km": 1.036,
-              "cross_track_offset_m": 3.0
+              "river_km": 1.43264,
+              "cross_track_offset_m": 8.0
             }
           ]
         },
@@ -116,46 +116,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:32:00Z",
-              "available_at_utc": "2026-12-19T01:33:00Z",
+              "observed_at_utc": "2026-12-19T01:41:00Z",
+              "available_at_utc": "2026-12-19T01:42:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.025,
+              "lat": 0.009928135,
+              "lon": 0.018264463,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_JS_DEMO",
-              "river_km": 1.23,
-              "cross_track_offset_m": 4.0
+              "river_km": 1.62,
+              "cross_track_offset_m": -8.0
             },
             {
-              "observed_at_utc": "2026-12-19T01:38:00Z",
-              "available_at_utc": "2026-12-19T01:39:00Z",
+              "observed_at_utc": "2026-12-19T01:42:30Z",
+              "available_at_utc": "2026-12-19T01:43:30Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.02518,
+              "lat": 0.009928135,
+              "lon": 0.015186669,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_JS_DEMO",
-              "river_km": 1.248,
-              "cross_track_offset_m": 4.0
+              "river_km": 1.27738,
+              "cross_track_offset_m": -8.0
             },
             {
               "observed_at_utc": "2026-12-19T01:44:00Z",
               "available_at_utc": "2026-12-19T01:45:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.02536,
+              "lat": 0.009928135,
+              "lon": 0.012108875,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_JS_DEMO",
-              "river_km": 1.266,
-              "cross_track_offset_m": 4.0
+              "river_km": 0.93476,
+              "cross_track_offset_m": -8.0
             }
           ]
         }
@@ -514,13 +514,12 @@
         "version_seq": 1,
         "status": "active",
         "clock_source": "archive_published_date",
-        "signed_at_utc": "2026-12-07T00:00:00Z",
+        "signed_at_utc": null,
         "observed_at_utc": "2026-12-07T09:39:00Z",
         "source_published_at_utc": "2026-12-07T09:39:00Z",
         "available_at_utc": "2026-12-07T09:39:00Z",
         "valid_from_utc": "2026-12-07T16:00:00Z",
         "valid_to_utc": "2027-01-25T16:00:00Z",
-        "doc_ref": "苏航通〔2026〕1667号",
         "issuing_authority": "张家港海事局",
         "measure_type": "construction",
         "legal_basis": "交海规〔2021〕1号",
@@ -530,8 +529,19 @@
           ]
         },
         "superseded_by": null,
-        "applies_to_vessel_classes": [],
+        "applies_to_vessel_classes": [
+          "cargo",
+          "container_feeder",
+          "bulk_carrier",
+          "tanker",
+          "tanker_hazmat",
+          "tug_barge_train",
+          "passenger",
+          "engineering",
+          "unknown"
+        ],
         "parameters": {
+          "doc_ref": "苏航通〔2026〕1667号",
           "public_area": "福姜沙南水道张家港港务集团码头前沿",
           "requires_caution": true
         }
@@ -590,46 +600,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:33:00Z",
-              "available_at_utc": "2026-12-19T01:34:00Z",
+              "observed_at_utc": "2026-12-19T01:42:00Z",
+              "available_at_utc": "2026-12-19T01:43:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01,
+              "lat": 0.010071865,
+              "lon": 0.011257636,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_JS_DEMO",
-              "river_km": 1.0,
-              "cross_track_offset_m": 3.0
+              "river_km": 0.84,
+              "cross_track_offset_m": 8.0
             },
             {
-              "observed_at_utc": "2026-12-19T01:39:00Z",
-              "available_at_utc": "2026-12-19T01:40:00Z",
+              "observed_at_utc": "2026-12-19T01:43:30Z",
+              "available_at_utc": "2026-12-19T01:44:30Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01018,
+              "lat": 0.010071865,
+              "lon": 0.013919511,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_JS_DEMO",
-              "river_km": 1.018,
-              "cross_track_offset_m": 3.0
+              "river_km": 1.13632,
+              "cross_track_offset_m": 8.0
             },
             {
               "observed_at_utc": "2026-12-19T01:45:00Z",
               "available_at_utc": "2026-12-19T01:46:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01036,
+              "lat": 0.010071865,
+              "lon": 0.016581387,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_JS_DEMO",
-              "river_km": 1.036,
-              "cross_track_offset_m": 3.0
+              "river_km": 1.43264,
+              "cross_track_offset_m": 8.0
             }
           ]
         },
@@ -656,46 +666,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:33:00Z",
-              "available_at_utc": "2026-12-19T01:34:00Z",
+              "observed_at_utc": "2026-12-19T01:42:00Z",
+              "available_at_utc": "2026-12-19T01:43:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.025,
+              "lat": 0.009928135,
+              "lon": 0.018264463,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_JS_DEMO",
-              "river_km": 1.23,
-              "cross_track_offset_m": 4.0
+              "river_km": 1.62,
+              "cross_track_offset_m": -8.0
             },
             {
-              "observed_at_utc": "2026-12-19T01:39:00Z",
-              "available_at_utc": "2026-12-19T01:40:00Z",
+              "observed_at_utc": "2026-12-19T01:43:30Z",
+              "available_at_utc": "2026-12-19T01:44:30Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.02518,
+              "lat": 0.009928135,
+              "lon": 0.015186669,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_JS_DEMO",
-              "river_km": 1.248,
-              "cross_track_offset_m": 4.0
+              "river_km": 1.27738,
+              "cross_track_offset_m": -8.0
             },
             {
               "observed_at_utc": "2026-12-19T01:45:00Z",
               "available_at_utc": "2026-12-19T01:46:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.02536,
+              "lat": 0.009928135,
+              "lon": 0.012108875,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_JS_DEMO",
-              "river_km": 1.266,
-              "cross_track_offset_m": 4.0
+              "river_km": 0.93476,
+              "cross_track_offset_m": -8.0
             }
           ]
         }
@@ -1054,13 +1064,12 @@
         "version_seq": 1,
         "status": "active",
         "clock_source": "archive_published_date",
-        "signed_at_utc": "2026-12-07T00:00:00Z",
+        "signed_at_utc": null,
         "observed_at_utc": "2026-12-07T09:39:00Z",
         "source_published_at_utc": "2026-12-07T09:39:00Z",
         "available_at_utc": "2026-12-07T09:39:00Z",
         "valid_from_utc": "2026-12-07T16:00:00Z",
         "valid_to_utc": "2027-01-25T16:00:00Z",
-        "doc_ref": "苏航通〔2026〕1667号",
         "issuing_authority": "张家港海事局",
         "measure_type": "construction",
         "legal_basis": "交海规〔2021〕1号",
@@ -1070,8 +1079,19 @@
           ]
         },
         "superseded_by": null,
-        "applies_to_vessel_classes": [],
+        "applies_to_vessel_classes": [
+          "cargo",
+          "container_feeder",
+          "bulk_carrier",
+          "tanker",
+          "tanker_hazmat",
+          "tug_barge_train",
+          "passenger",
+          "engineering",
+          "unknown"
+        ],
         "parameters": {
+          "doc_ref": "苏航通〔2026〕1667号",
           "public_area": "福姜沙南水道张家港港务集团码头前沿",
           "requires_caution": true
         }
@@ -1130,46 +1150,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:34:00Z",
-              "available_at_utc": "2026-12-19T01:35:00Z",
+              "observed_at_utc": "2026-12-19T01:43:00Z",
+              "available_at_utc": "2026-12-19T01:44:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01,
+              "lat": 0.010071865,
+              "lon": 0.011257636,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_TG_DEMO",
-              "river_km": 2.0,
-              "cross_track_offset_m": 3.0
+              "river_km": 1.84,
+              "cross_track_offset_m": 8.0
             },
             {
-              "observed_at_utc": "2026-12-19T01:40:00Z",
-              "available_at_utc": "2026-12-19T01:41:00Z",
+              "observed_at_utc": "2026-12-19T01:44:30Z",
+              "available_at_utc": "2026-12-19T01:45:30Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01018,
+              "lat": 0.010071865,
+              "lon": 0.013919511,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_TG_DEMO",
-              "river_km": 2.018,
-              "cross_track_offset_m": 3.0
+              "river_km": 2.13632,
+              "cross_track_offset_m": 8.0
             },
             {
               "observed_at_utc": "2026-12-19T01:46:00Z",
               "available_at_utc": "2026-12-19T01:47:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01036,
+              "lat": 0.010071865,
+              "lon": 0.016581387,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_TG_DEMO",
-              "river_km": 2.036,
-              "cross_track_offset_m": 3.0
+              "river_km": 2.43264,
+              "cross_track_offset_m": 8.0
             }
           ]
         },
@@ -1196,46 +1216,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:34:00Z",
-              "available_at_utc": "2026-12-19T01:35:00Z",
+              "observed_at_utc": "2026-12-19T01:43:00Z",
+              "available_at_utc": "2026-12-19T01:44:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.025,
+              "lat": 0.009928135,
+              "lon": 0.018264463,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_TG_DEMO",
-              "river_km": 2.23,
-              "cross_track_offset_m": 4.0
+              "river_km": 2.62,
+              "cross_track_offset_m": -8.0
             },
             {
-              "observed_at_utc": "2026-12-19T01:40:00Z",
-              "available_at_utc": "2026-12-19T01:41:00Z",
+              "observed_at_utc": "2026-12-19T01:44:30Z",
+              "available_at_utc": "2026-12-19T01:45:30Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.02518,
+              "lat": 0.009928135,
+              "lon": 0.015186669,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_TG_DEMO",
-              "river_km": 2.248,
-              "cross_track_offset_m": 4.0
+              "river_km": 2.27738,
+              "cross_track_offset_m": -8.0
             },
             {
               "observed_at_utc": "2026-12-19T01:46:00Z",
               "available_at_utc": "2026-12-19T01:47:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.02536,
+              "lat": 0.009928135,
+              "lon": 0.012108875,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_TG_DEMO",
-              "river_km": 2.266,
-              "cross_track_offset_m": 4.0
+              "river_km": 1.93476,
+              "cross_track_offset_m": -8.0
             }
           ]
         }
@@ -1510,46 +1530,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:31:00Z",
-              "available_at_utc": "2026-12-19T01:32:00Z",
+              "observed_at_utc": "2026-12-19T01:40:00Z",
+              "available_at_utc": "2026-12-19T01:41:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01,
+              "lat": 0.010071865,
+              "lon": 0.011257636,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_TG_DEMO",
-              "river_km": 2.0,
-              "cross_track_offset_m": 3.0
+              "river_km": 1.84,
+              "cross_track_offset_m": 8.0
             },
             {
-              "observed_at_utc": "2026-12-19T01:37:00Z",
-              "available_at_utc": "2026-12-19T01:38:00Z",
+              "observed_at_utc": "2026-12-19T01:41:30Z",
+              "available_at_utc": "2026-12-19T01:42:30Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01018,
+              "lat": 0.010071865,
+              "lon": 0.013919511,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_TG_DEMO",
-              "river_km": 2.018,
-              "cross_track_offset_m": 3.0
+              "river_km": 2.13632,
+              "cross_track_offset_m": 8.0
             },
             {
               "observed_at_utc": "2026-12-19T01:43:00Z",
               "available_at_utc": "2026-12-19T01:44:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.01,
-              "lon": 0.01036,
+              "lat": 0.010071865,
+              "lon": 0.016581387,
               "sog_kn": 6.4,
               "speed_basis": "sog",
               "cog_deg": 90,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_TG_DEMO",
-              "river_km": 2.036,
-              "cross_track_offset_m": 3.0
+              "river_km": 2.43264,
+              "cross_track_offset_m": 8.0
             }
           ]
         },
@@ -1576,46 +1596,46 @@
           ],
           "records": [
             {
-              "observed_at_utc": "2026-12-19T01:31:00Z",
-              "available_at_utc": "2026-12-19T01:32:00Z",
+              "observed_at_utc": "2026-12-19T01:40:00Z",
+              "available_at_utc": "2026-12-19T01:41:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.025,
+              "lat": 0.009928135,
+              "lon": 0.018264463,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_TG_DEMO",
-              "river_km": 2.23,
-              "cross_track_offset_m": 4.0
+              "river_km": 2.62,
+              "cross_track_offset_m": -8.0
             },
             {
-              "observed_at_utc": "2026-12-19T01:37:00Z",
-              "available_at_utc": "2026-12-19T01:38:00Z",
+              "observed_at_utc": "2026-12-19T01:41:30Z",
+              "available_at_utc": "2026-12-19T01:42:30Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.02518,
+              "lat": 0.009928135,
+              "lon": 0.015186669,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_TG_DEMO",
-              "river_km": 2.248,
-              "cross_track_offset_m": 4.0
+              "river_km": 2.27738,
+              "cross_track_offset_m": -8.0
             },
             {
               "observed_at_utc": "2026-12-19T01:43:00Z",
               "available_at_utc": "2026-12-19T01:44:00Z",
               "clock_source": "synthetic_delay",
-              "lat": 0.011,
-              "lon": 0.02536,
+              "lat": 0.009928135,
+              "lon": 0.012108875,
               "sog_kn": 7.4,
               "speed_basis": "sog",
               "cog_deg": 270,
               "nav_status": "underway_using_engine",
               "mapped_reach_id": "CN_TG_DEMO",
-              "river_km": 2.266,
-              "cross_track_offset_m": 4.0
+              "river_km": 1.93476,
+              "cross_track_offset_m": -8.0
             }
           ]
         }

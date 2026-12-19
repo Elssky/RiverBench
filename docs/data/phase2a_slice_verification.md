@@ -16,8 +16,8 @@
 
 - 《内河避碰规则》第二至四条包括中俄界河相通水域例外、其他边境水域协定、紧迫危险背离与地方特别规定审批。合并修正版的历史网页可见性保守取 `2021-12-27T15:59:59Z`，对应当前规章库页面日期，其元数据还列原规章公布日 1991-04-28。 [内河避碰规则](https://xxgk.mot.gov.cn/2020/gz/202112/t20211227_3633536.html)
 - 江苏文号交海规〔2021〕1号，签发日 2021-03-30，官网公开 `2021-04-13T15:59:59Z`，生效 `2021-06-30T16:00:00Z`。第二、十、十四、二十四条独立编码，第二十四条的双壳或 2 型例外只修饰第（一）项。 [交通运输部公告](https://xxgk.mot.gov.cn/jigou/haishi/202104/t20210413_3565858.html)
-- 2019 版适用三峡大坝上游禁航线（49.1 km）至李渡长江大桥下沿线（547.8 km），有效区间为 `[2019-06-30T16:00:00Z, 2024-06-30T16:00:00Z)`。2025 年第 7 号适用慈湖河口与乌江河口连线至成贵高铁宜宾金沙江大桥下沿，有效区间为 `[2025-05-12T04:00:00Z, 2030-05-12T04:00:00Z)`。两版本空窗和期满后无新核验记录时返回 `regulatory_version_unverified`。这里用 `as_of_utc` 判可见，用 `target_utc` 判生效。2025 年官方公告库可核对 3 月 20 日公开，签发时点未确认，`signed_at_utc` 为 null。第 21 条所废止的两坝间文本与 2019 年三峡库区文件名称和水域不同。 [2019 年海事局 PDF](https://www.msa.gov.cn/public/documents/document/mdqw/ntez/~edisp/20191118040513494.pdf) · [2025 年公告登记](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=352AADCC028F1D22E06309580AC692E5) · [正文](https://cj.msa.gov.cn/xxgk/zc/zcfg/202506/t20250605_3418563.shtml) · [12 时起正式施行的报道](https://www.peopleapp.com/newspaper?date=2025.05.15)
-- 江苏 1667 号公告 2026-12-07 17:39 北京时间上网，施工日期为 12 月 8 日至 2027 年 1 月 25 日。以首日当地零时至末日次日零时实现左闭右开，时段内仍需按公告事项核对是否实际施工。 [官方通告](https://www.js.msa.gov.cn/art/2026/12/7/art_75_1622946.html)
+- 2019 版适用三峡大坝上游禁航线（49.1 km）至李渡长江大桥下沿线（547.8 km），有效区间为 `[2019-06-30T16:00:00Z, 2024-06-30T16:00:00Z)`。2025 年第 7 号适用慈湖河口与乌江河口连线至成贵高铁宜宾金沙江大桥下沿，有效区间为 `[2025-05-12T04:00:00Z, 2030-05-12T04:00:00Z)`。两版本空窗和期满后无新核验记录时返回 `regulatory_version_unverified`。江苏或三峡有匹配的地方规则文本但没有已核验批准的地方规则时，返回空结果与 `regulatory_approval_unverified`。这里用 `as_of_utc` 判可见，用 `target_utc` 判生效。2025 年官方公告库可核对 3 月 20 日公开，签发时点未确认，`signed_at_utc` 为 null。第 21 条所废止的两坝间文本与 2019 年三峡库区文件名称和水域不同。2019 版的可见时钟使用交通运输部公告公开日 2019-06-28，按北京时间日末折算为 `2019-06-28T15:59:59Z`。海事局 PDF 文件名中的 2019-11-18 为归档线索，服务器的实采日期为 2026-12-19。 [交通运输部公告元数据](https://xxgk.mot.gov.cn/jigou/haishi/202006/t20200630_3319431.html) [2019 年海事局 PDF](https://www.msa.gov.cn/public/documents/document/mdqw/ntez/~edisp/20191118040513494.pdf) · [2025 年公告登记](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=352AADCC028F1D22E06309580AC692E5) · [正文](https://cj.msa.gov.cn/xxgk/zc/zcfg/202506/t20250605_3418563.shtml) · [12 时起正式施行的报道](https://www.peopleapp.com/newspaper?date=2025.05.15)
+- 江苏 1667 号公告 2026-12-07 17:39 北京时间上网，施工日期为 12 月 8 日至 2027 年 1 月 25 日。通告署名只精确到日，`signed_at_utc` 留空。样例的 `legal_basis` 用交海规〔2021〕1号作为通航规则关联键，完整施工授权及审批链需另行核验。文号保留于 `parameters.doc_ref`，谨慎通过提示覆盖全部九个架构船型枚举。以首日当地零时至末日次日零时实现左闭右开，时段内仍需按公告事项核对是否实际施工。 [官方通告](https://www.js.msa.gov.cn/art/2026/12/7/art_75_1622946.html)
 
 ## 工具输入映射
 
@@ -28,11 +28,11 @@
 | #3 `detect_ais_anomalies` | 同 #2 | 按可见轨迹做间隔、重复点和跳点检测。 |
 | #4 `compute_trajectory_kinematics` | 同 #2，附窗口和速度基准 | 采样时刻施加额外因果约束。 |
 | #5 `get_reach_topology` | `waterway_topology` | 读取带版本的抽象 reach、桥、闸、锚地与基面。 |
-| #6 `map_position_to_reach` | `records[].mapped_reach_id/river_km/cross_track_offset_m` 与拓扑 | 船舶模式可直接接线。坐标模式需适配原点附近的合成坐标平面。 |
+| #6 `map_position_to_reach` | `records[].mapped_reach_id/river_km/cross_track_offset_m` 与拓扑 | 船舶模式可直接接线。坐标模式使用共同的局部等距平面。以 `(0.01°, 0.01°)` 为原点，东向米值取相对航段起点的里程差，北向米值取横向偏移。纬度每度 111,320 m，经度每度 111,320 m 乘以原点纬度的余弦。 |
 | #7 `find_nearby_vessels_and_zones` | 轨迹里程、`reaches/anchorages`、通告 | 裁剪查询范围、计算密度及锚地包含关系。 |
 | #8 `get_hydromet_series` | `hydromet_timeseries`、`weather_alerts` | 实测按观察与可见时间；预报按运行及目标钟。独立的 `us_single_run_archive.json` 只供溯源。 |
 | #9 `compute_under_keel_and_air_clearance` | 船舶吃水/船高、同基面拓扑与水位 | 检查陈旧及测量不确定度，按合同返回缺证。 |
-| #10 `check_lock_queue_state` | `lock_queue_snapshots` | US/CN 为合成队列，DE 列表为空且无闸。 |
+| #10 `check_lock_queue_state` | `lock_queue_snapshots` | US/CN 为合成队列，DE 无闸且队列来源标为 `missing`。 |
 | #11 `query_active_notices` | `navigation_notices`、`notice_events` | 根据实际授权、范围、有效区间及可见性投影。样例事件数组为空，后续可合成撤销链。 |
 | #12 `lookup_navigation_rules` | `regulation_clauses`、`version_events` | 保留法源、水域、批准字段、公开及生效四时钟。三峡历史点可用 `laws.active_rules` 核验。 |
 | #13 `simulate_lock_and_reach_queue` | 同一场景的船队、拓扑、队列、水文与可见规则 | 可作为预演输入。控制动作、预演引擎及可行性证据由下游提供。 |
@@ -48,7 +48,10 @@
 
 ## 复用入口
 
-编题侧读取 [fixtures](../../probes/phase2a_data/fixtures/) 下的 `de.json`、`us.json` 和 `cn.json`，按 `scenario_id` 选择一条场景。德国可从 Bonn 水文、桥区和陈旧数据入手。美国的合成队列支持同一快照的排队、UKC 与预演输入。中国可选江苏区域规则、同窗施工提示与历史三峡版本边界。路径内无题卡、隐藏答案或裁决标签。
+编题侧读取 [fixtures](../../probes/phase2a_data/fixtures/) 下的 `de.json`、`us.json` 和 `cn.json`，按 `scenario_id` 选择一条场景。中国可选江苏区域规则、同窗施工提示与历史三峡版本边界。路径内无题卡、隐藏答案或裁决标签。
+
+- 德国 Bonn 的 PEGELONLINE W 时序元数据标明 `WASSERSTAND ROHDATEN`，REST 读数未经校验，且响应没有站测不确定度，因此五条水位均标为 `suspect`，不确定度保留 null。#8 可在原始读数题中展示数值并引用质量标记，普通题应提示质量或弃权。决策时刻距最后一条观测 2700–2880 秒，超过 #9 的 1800 秒阈值，适合考察陈旧、缺证和相关净空或 UKC 结果置 null。 [PEGELONLINE 接口说明](https://www.wasserstaende.de/webservice/guideRestapi)
+- 美国 `us.json` 的五条运行时数据流为合成船流、拓扑、船闸队列、水文和预报，可用于排队、UKC 与预演接口测试。USGS 水位和独立 Open-Meteo 归档可用于核对来源及时间联接。真实 Markland 工况或预报验证仍需满足序列权属、基面和发行时钟条件。
 
 服务器采集与再生成命令见 [复现说明](../../probes/phase2a_data/README.md)。实际请求及服务器文件清单分别见 [逐资产台账](asset_license_registry.json) 和 [Manifest](manifest_phase2a.json)。当前资产待不同模型家族独立复核。
 
@@ -56,8 +59,8 @@
 
 | 命令或证据 | 实测结果 |
 | --- | --- |
-| `python -B -m unittest discover -s probes/phase2a_data/tests -v` | 7 tests，OK。覆盖 12 场景、双截断、四时钟、法规版本边界和发布门禁。 |
+| `python -B -m unittest discover -s probes/phase2a_data/tests -v` | 15 tests，OK。覆盖 12 场景的 24 艘船、48 段轨迹、双截断、四时钟、法规版本与审批边界、通告白名单、对抗扫描与 Markdown 出站。 |
 | `python scripts/check_compliance.py --all` | 退出码 0，41 files scanned。 |
 | `git diff --check`、`git diff --cached --check` | 退出码 0，无输出。 |
-| `sha256sum --strict --status -c -`（服务器，输入取自 Manifest） | 39/39 一致。原始文件 30 个、24,607,785 字节；处理产物与抓取回执 9 个、81,227 字节。 |
-| 仓库文件 Manifest 与字符串门禁 | 5/5 SHA-256 和字节一致，共 147,415 字节；MMSI 模式、保密标记、本机绝对路径、高风险坐标与隐藏字段均为 0。 |
+| `sha256sum --strict --status -c -`（服务器，输入取自 Manifest） | 独立盲审确认 39/39 一致。原始文件 30 个、24,607,785 字节；处理产物与抓取回执 9 个、81,227 字节。 |
+| 仓库文件 Manifest 与字符串门禁 | 5/5 SHA-256 和字节一致，共 148,791 字节，MMSI 模式、保密标记、本机绝对路径、高风险坐标、隐藏字段和凭据均为 0。 |

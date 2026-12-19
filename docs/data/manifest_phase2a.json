@@ -4,67 +4,72 @@
   "repository_files": [
     {
       "path": "probes/phase2a_data/fixtures/cn.json",
-      "bytes": 64693,
-      "sha256": "904e6c4f91f372a34f26a5d28e591936fd24b3fa0d2dfe95c6315bd312145165",
+      "bytes": 65437,
+      "sha256": "485a36c953a39abc568d05c3d11b7156f30c790c4a97e4413ac358d38296623f",
       "outbound_scan": {
         "mmsi_patterns": 0,
         "confidential_markers_or_fields": 0,
         "local_paths": 0,
         "coordinate_risks": 0,
         "hidden_fields": 0,
-        "utc_errors": 0
+        "utc_errors": 0,
+        "credentials": 0
       }
     },
     {
       "path": "probes/phase2a_data/fixtures/de.json",
-      "bytes": 41927,
-      "sha256": "200c929dec27a00f6c3f823a8c20e7941324d3abd25889494b594c7ba22dc34d",
+      "bytes": 42107,
+      "sha256": "18eda03537e79bdf9e7f3fe151827e4d7b03d92ce02993e967b1af3d09887770",
       "outbound_scan": {
         "mmsi_patterns": 0,
         "confidential_markers_or_fields": 0,
         "local_paths": 0,
         "coordinate_risks": 0,
         "hidden_fields": 0,
-        "utc_errors": 0
+        "utc_errors": 0,
+        "credentials": 0
       }
     },
     {
       "path": "probes/phase2a_data/fixtures/de_osm_odbl.json",
-      "bytes": 603,
-      "sha256": "baae226fa57244178a4bb0883f84569cecf80f65d69ce5ee0423caef5aeeb015",
+      "bytes": 670,
+      "sha256": "0612e474a78b5863c9f98a6696da58f6da53edfcb8a206bbe71afcd3de553453",
       "outbound_scan": {
         "mmsi_patterns": 0,
         "confidential_markers_or_fields": 0,
         "local_paths": 0,
         "coordinate_risks": 0,
         "hidden_fields": 0,
-        "utc_errors": 0
+        "utc_errors": 0,
+        "credentials": 0
       }
     },
     {
       "path": "probes/phase2a_data/fixtures/us.json",
-      "bytes": 38463,
-      "sha256": "6329593166a814e10f04bda8073e0f8d5199dc6fc77703bff74e2f302d31c6fa",
+      "bytes": 38783,
+      "sha256": "c6448f94f5dc6c1bcb57c64fbe58222914cf36400328a584f9c1fc091b53e9e3",
       "outbound_scan": {
         "mmsi_patterns": 0,
         "confidential_markers_or_fields": 0,
         "local_paths": 0,
         "coordinate_risks": 0,
         "hidden_fields": 0,
-        "utc_errors": 0
+        "utc_errors": 0,
+        "credentials": 0
       }
     },
     {
       "path": "probes/phase2a_data/fixtures/us_single_run_archive.json",
-      "bytes": 1729,
-      "sha256": "308eb5d2a4a8b994f1cecfeeff8761cb22cc2e40ec2580a47653e829bb64428f",
+      "bytes": 1794,
+      "sha256": "b7e40dcb6fb5b05e4656711c308062370a46d2b0877bdf8358a5010da64593e8",
       "outbound_scan": {
         "mmsi_patterns": 0,
         "confidential_markers_or_fields": 0,
         "local_paths": 0,
         "coordinate_risks": 0,
         "hidden_fields": 0,
-        "utc_errors": 0
+        "utc_errors": 0,
+        "credentials": 0
       }
     }
   ],
