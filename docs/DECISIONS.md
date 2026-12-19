@@ -24,3 +24,13 @@ GitHub 远端使用 `Elssky/RiverBench`，待仓库主人在网页创建空仓�
 1. Phase 0 脚手架与合规守卫（`343db0e`）经 Antigravity 跨模型盲审给出 `APPROVE` 结论，已通过 `--no-ff` 合入 `main`（`139a99b`）。
 2. Phase 1 基准调研、场景映射与 v0.1 架构设计（`202d939`）经 Codex Round 7 跨模型盲审给出 `APPROVE` 结论，已通过 `--no-ff` 合入 `main`（`35cd09f`）。
 3. 进入下一阶段前须保持已审 `docs/survey/*.md` 正文与 `scripts/check_compliance.py` 稳定，下一阶段按 Phase 2a（10–15 题端到端最小切片、德/美/中公开数据联接与许可实核、确定性 Verifier + 规则基线、加权误判率 `<=10%` 扩题闸门）推进。
+
+## ADR-003 · Phase 2a 第一波双分支跨模型盲审准入 main
+
+日期：2026-12-19
+状态：已采纳
+
+1. 线 A（`Elssky/phase2a-data-slices`，提交 `4532d2c9`，覆盖 `docs/data/**` 与 `probes/phase2a_data/**` 共 21 个文件，包含德/美/中三组公开数据切片与资产许可台账）经 Antigravity Round 2 跨模型独立盲审签发 `APPROVE`（0 阻塞缺陷），已通过 `--no-ff` 合入 `main`（`a91fd311`）。
+2. 线 B（`Elssky/phase2a-mcp-verifier`，提交 `6113f052`，覆盖 `benchmark/**` 与 `tests/phase2a_core/**` 共 16 个文件，包含 14 个只读 MCP 工具、L1–L3 确定性 Verifier 与 6 类时间回归测试）经 Antigravity Round 2 跨模型独立盲审签发 `APPROVE`（0 阻塞缺陷），已通过 `--no-ff` 合入 `main`（`5c7f11e5`）。
+3. 双分支合入 `main` 后路径完全互斥、零冲突，已通过全仓合规扫描（`python scripts/check_compliance.py --all`，0 拦截）与双套单元测试回归（`probes/phase2a_data/tests` 15/15 PASS、`tests/phase2a_core` 61/61 PASS）。
+4. Phase 2a-3 须以已过审的 `docs/data/`、`probes/phase2a_data/` 与 `benchmark/` 为受控基线，完成三组切片与沙盒/Verifier 端到端接线、10–15 题 L1–L3 最小闭环、确定性规则基线，并通过分层/加权误判率 `<=10%` 扩题闸门后再进入 Phase 2 扩题。
