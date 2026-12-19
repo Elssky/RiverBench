@@ -168,10 +168,12 @@ def summarize(rows):
             "trace_calls": sum(len(run["trace"]) for run in baseline),
             "billed": {key: sum(run["billed"][key] for run in baseline) for key in baseline[0]["billed"]},
             "invalid_claims": sum(run["invalid_claims"] for run in baseline),
+            "passed_invalid_claims": sum(run["invalid_claims"] for run in baseline if run["verdict"]["passed"]),
             "claims": sum(run["claims"] for run in baseline),
             "context_mismatches": sum(run["context_mismatches"] for run in baseline),
         },
-        "oracle": {"total": len(rows), "false_negatives": sum(not row["reference"]["verdict"]["passed"] for row in rows)},
+        "oracle": {"total": len(rows), "false_negatives": sum(not row["reference"]["verdict"]["passed"] for row in rows),
+                   "invalid_claims": sum(row["reference"]["invalid_claims"] for row in rows)},
         "adversaries": {"total": sum(len(row["adversaries"]) for row in rows),
                         "false_positives": sum(a["verdict"]["passed"] for row in rows for a in row["adversaries"])},
     }

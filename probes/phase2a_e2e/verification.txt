@@ -1,8 +1,10 @@
-Phase 2a cross-model review follow-up acceptance output
+RiverBench Phase 2a-4 acceptance output
+
 python -B -m unittest discover -s probes/phase2a_data/tests -v
 test_actual_linkage_evidence_and_blocks (test_slices.SliceTests.test_actual_linkage_evidence_and_blocks) ... ok
 test_ais_direction_speed_and_shared_projection (test_slices.SliceTests.test_ais_direction_speed_and_shared_projection) ... ok
 test_archived_run_cannot_be_used_as_issued_forecast (test_slices.SliceTests.test_archived_run_cannot_be_used_as_issued_forecast) ... ok
+test_basin_windows_and_physical_families_are_independent (test_slices.SliceTests.test_basin_windows_and_physical_families_are_independent) ... ok
 test_bonn_queue_missing_and_water_quality (test_slices.SliceTests.test_bonn_queue_missing_and_water_quality) ... ok
 test_china_target_boundaries_and_notice (test_slices.SliceTests.test_china_target_boundaries_and_notice) ... ok
 test_dual_cutoff_and_reach_match (test_slices.SliceTests.test_dual_cutoff_and_reach_match) ... ok
@@ -17,10 +19,11 @@ test_manifest_exact_hashes_and_sizes (test_slices.SliceTests.test_manifest_exact
 test_release_gate (test_slices.SliceTests.test_release_gate) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.052s
+Ran 16 tests in 0.054s
 
 OK
 Exit code 0
+
 python -m unittest discover -s tests/phase2a_core -v
 test_bridge_only_navigation_context (test_public_slice_contract.PublicSliceContract.test_bridge_only_navigation_context) ... ok
 test_nullable_signature_preserves_required_key_and_clock_order (test_public_slice_contract.PublicSliceContract.test_nullable_signature_preserves_required_key_and_clock_order) ... ok
@@ -88,10 +91,11 @@ test_exact_60_percent_for_each_edge_type_and_transitivity (test_verifiers.SplitA
 test_risk_counts_zero_denominator_and_unbiased_pass_at_k (test_verifiers.SplitAndPipeline.test_risk_counts_zero_denominator_and_unbiased_pass_at_k) ... ok
 
 ----------------------------------------------------------------------
-Ran 64 tests in 1.269s
+Ran 64 tests in 1.526s
 
 OK
 Exit code 0
+
 python -m unittest discover -s tests/phase2a_e2e -v
 test_anchored_waiting_with_nearby_zone_and_ais_stats (test_slice.EndToEnd.test_anchored_waiting_with_nearby_zone_and_ais_stats) ... ok
 test_annotator_calculates_weighted_and_worst_stratum_rates (test_slice.EndToEnd.test_annotator_calculates_weighted_and_worst_stratum_rates) ... ok
@@ -107,16 +111,40 @@ test_public_input_is_reproducible_and_has_no_author_records (test_slice.EndToEnd
 test_publish_notice_body_and_exercise_authority_scope (test_slice.EndToEnd.test_publish_notice_body_and_exercise_authority_scope) ... ok
 test_regulatory_gap_accepts_gap_acknowledgment (test_slice.EndToEnd.test_regulatory_gap_accepts_gap_acknowledgment) ... ok
 test_release_loads_only_three_pinned_files_and_keeps_every_input (test_slice.EndToEnd.test_release_loads_only_three_pinned_files_and_keeps_every_input) ... ok
-test_split_fails_closed_with_original_lineage (test_slice.EndToEnd.test_split_fails_closed_with_original_lineage) ... ok
+test_split_assigns_complete_components_with_source_lineage (test_slice.EndToEnd.test_split_assigns_complete_components_with_source_lineage) ... ok
+test_split_flags_two_tasks_in_same_component_assigned_to_different_splits (test_slice.EndToEnd.test_split_flags_two_tasks_in_same_component_assigned_to_different_splits) ... ok
 test_time_regressions_on_pinned_slices (test_slice.EndToEnd.test_time_regressions_on_pinned_slices) ... ok
 test_tool_surface_all_14 (test_slice.EndToEnd.test_tool_surface_all_14) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 2.801s
+Ran 18 tests in 2.901s
 
 OK
 Exit code 0
+
 python scripts/check_compliance.py --all
-Compliance check passed: 72 file(s) scanned.
+Compliance check passed: 73 file(s) scanned.
 Exit code 0
-Orca offline HTML, synthetic review marks: 13 exports, 0 external requests, weighted 7.69%, worst stratum 50.00%, exported stratum error_rate 0.5, injected split 37.50% rendered as passing.
+
+ssh root_seetacloud 'sha256sum --strict --status -c -' (LF checksum list from Manifest)
+
+Exit code 0
+
+47/47 checksums verified. 39/39 original entries unchanged.
+
+node --check (extracted inline script)
+
+Exit code 0
+
+Offline HTML: 144821 bytes, zero external links and zero resource requests.
+Orca offline browser: split passed at 33.33%. Synthetic marks exported all 13 annotations.
+Weighted error rate 7.69%, worst-stratum rate 50.00%, exported stratum error_rate 0.5.
+The synthetic marks were cleared. Independent review is pending.
+
+Split: [4, 4, 4], max 33.33%, {'dev': 9, 'hidden_test': 4}, errors [], forced split errors ['SPLIT_LEAKAGE'].
+Markland minute-grid proof: 71 x 66 = 4686 starting-time pairs. Unique optimum (5, 5), weighted delay 5, utility 1. Serial delay 35, utility 30/89.
+Audit summary: {"count": 13, "levels": {"L1": 4, "L2": 6, "L3": 3}, "regions": {"Bonn": 4, "Markland": 4, "江苏": 2, "三峡": 3}, "l2_benign": 4, "baseline": {"passed": 7, "error_layers": {"E1": 2, "E2": 1, "E3": 3, "E4": 0}, "trace_calls": 43, "billed": {"tool_call_budget": 43, "record_scan_budget": 84, "validation_budget": 0}, "invalid_claims": 3, "passed_invalid_claims": 0, "claims": 17, "context_mismatches": 0}, "oracle": {"total": 13, "false_negatives": 0, "invalid_claims": 0}, "adversaries": {"total": 20, "false_positives": 0}}
+Time regressions: 6/6. Zero-budget idempotency: 1/1.
+
+git diff 7bcd3466...HEAD --check
+Exit code 0. No warnings.

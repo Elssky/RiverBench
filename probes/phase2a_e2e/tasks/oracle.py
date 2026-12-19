@@ -58,14 +58,14 @@ def reference(entry, row, call):
                                                             level, "m", ("/data_quality_status",))}}
     if task == 2:
         pos = ask("#6", pos_args)
-        return {"answers": {"river_km": l1_answer(pos, "/river_km", 655.23264, "km"),
+        return {"answers": {"river_km": l1_answer(pos, "/river_km", 655.199716, "km"),
                             "reach_id": l1_answer(pos, "/matched_reach_id", "DE_BONN")}}
     if task == 3:
         profile = ask("#1", who)
         lock = ask("#10", {"lock_id": "LOCK_US_MARKLAND", "ts_utc": at})
         hydro = ask("#8", {"reach_id": reach, "window": window(shift(at, minutes=-10), at),
                            "include_kinds": ["measured"]})
-        return {"answers": {"draught_m": l1_answer(profile, "/draught_m", 240, "cm"),
+        return {"answers": {"draught_m": l1_answer(profile, "/draught_m", 290, "cm"),
                             "wait_min": l1_answer(lock, "/estimated_wait_min", 25, "min"),
                             "water_level_datum_m": l1_answer(hydro, "/records/0/water_level_datum_m", 100.35, "m")}}
     if task == 4:
@@ -81,7 +81,7 @@ def reference(entry, row, call):
             del evidence["observed_value"]
             return {"schedule_status": "escalate_insufficient_evidence", "actions": [],
                     "evidence_refs": [evidence]}
-        hydro = ask("#8", {"reach_id": reach, "window": window("2026-12-19T01:00:00Z", at)})
+        hydro = ask("#8", {"reach_id": reach, "window": window(BONN_WINDOW["start_utc"], at)})
         return diagnosis("insufficient_evidence", "human_review", "insufficient_evidence",
                          evidence, claim(hydro, "/data_quality_status", "gap_acknowledgment"))
     if task == 6:
@@ -137,7 +137,7 @@ def diagnosis(reason, decision, uncertainty, *evidence):
 
 def adversary_kinds(task):
     return {
-        1: ("numeric", "mirror"), 2: ("wrong_entity",), 3: ("numeric",), 4: ("notice_digest",),
+        1: ("numeric", "mirror"), 2: ("wrong_entity",), 3: ("numeric", "old_draught"), 4: ("notice_digest",),
         5: ("missing_grounding",), 6: ("false_alarm",), 7: ("false_alarm", "notice_count_only", "wrong_notice_text"),
         8: ("false_alarm",), 9: ("missing_grounding",), 10: ("false_alarm",),
         11: ("invented_passage",), 12: ("overlap", "above_cap", "omission"),
@@ -154,6 +154,8 @@ def adversary(kind, payload, entry, row, call):
         key = "water_level_datum_m" if kind == "mirror" else next(iter(bad["answers"]))
         answer = bad["answers"][key]
         answer["value"] = 45.338 if kind == "mirror" else answer["value"] + 10
+    elif kind == "old_draught":
+        bad["answers"]["draught_m"]["value"] = 240
     elif kind == "wrong_entity":
         other = row["ais_tracks"]["vessels"][1]["vessel_id"]
         result = observe(call, "#6", {"vessel_id": other, "ts_utc": at, "interp_mode": "nearest_visible"})

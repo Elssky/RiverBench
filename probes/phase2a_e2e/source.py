@@ -10,8 +10,7 @@ from benchmark.contracts import require, stamp, utc
 
 FIXTURES = Path(__file__).resolve().parents[1] / "phase2a_data" / "fixtures"
 REGIONS = ("de", "us", "cn")
-VERSION = "phase2a-data-v1"
-FAMILY = "riverbench-phase2a-public"
+VERSION = "phase2a-data-v2"
 
 
 def shift(value, *, minutes=0, seconds=0):
@@ -140,7 +139,8 @@ class ReplaySource:
                         })
             row["motion_routes"] = [
                 {"vessel_id": vessel["vessel_id"], "arrival_utc": shift(at, minutes=5 * i),
-                 "available_at_utc": at, "direction": "downstream", "initial_speed_kn": 6.4,
+                 "available_at_utc": at, "direction": "downstream",
+                 "initial_speed_kn": vessel["records"][-1]["sog_kn"],
                  "initial_anchorage_id": site["anchorage_id"], "speed_basis": "sog",
                  "engine_running": True, "safe_speed_evidence_present": True,
                  "legs": [{"kind": "lock", "facility_id": lock["lock_id"], "reach_id": reach["reach_id"],

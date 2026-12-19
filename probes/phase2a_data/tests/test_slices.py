@@ -1,6 +1,7 @@
 """Regression and release checks; run with Python's unittest discovery."""
 import hashlib
-from itertools import pairwise
+from datetime import timedelta
+from itertools import combinations, pairwise
 import json
 from math import cos, hypot, radians
 from pathlib import Path
@@ -143,17 +144,23 @@ class SliceTests(unittest.TestCase):
                 vessels = case["ais_tracks"]["vessels"]
                 self.assertEqual(len(vessels), 2)
                 anchor = vessels[0]["records"][0]
-                for ship, direction, cog, node in zip(
-                    vessels, (1, -1), (90, 270), ("downstream_node_id", "upstream_node_id"), strict=True
+                family = case["traffic_family_parameters"]
+                for ship, expected, direction, cog, node in zip(
+                    vessels, family["vessels"], (1, -1), (90, 270),
+                    ("downstream_node_id", "upstream_node_id"), strict=True
                 ):
                     with self.subTest(scenario=case["scenario_id"], vessel=ship["vessel_id"]):
                         profile, = ship["static_versions"]
                         self.assertEqual(profile["declared_direction"], "downstream" if direction > 0 else "upstream")
                         self.assertEqual(profile["declared_dest_node"], reach[node])
+                        for key in ("vessel_class", "loa_m", "beam_m", "draught_m", "air_draught_m"):
+                            self.assertEqual(profile[key], expected[key])
                         samples = ship["records"]
                         self.assertEqual(len(samples), 3)
                         for point in samples:
                             self.assertEqual(point["cog_deg"], cog)
+                            self.assertEqual(point["sog_kn"], expected["sog_kn"])
+                            self.assertEqual(point["cross_track_offset_m"], expected["cross_track_offset_m"])
                             self.assertTrue(reach["km_start"] <= point["river_km"] <= reach["km_end"])
                             self.assertAlmostEqual(
                                 (point["lon"] - anchor["lon"]) * metres_per_lon_degree,
@@ -165,7 +172,7 @@ class SliceTests(unittest.TestCase):
                             )
                         for first, last in pairwise(samples):
                             dt = (timestamp(last["observed_at_utc"]) - timestamp(first["observed_at_utc"])).total_seconds()
-                            self.assertEqual(dt, 90)
+                            self.assertEqual(dt, family["sampling_interval_s"])
                             along_m = (last["river_km"] - first["river_km"]) * 1000
                             east_m = (last["lon"] - first["lon"]) * metres_per_lon_degree
                             north_m = (last["lat"] - first["lat"]) * metres_per_lat_degree
@@ -175,6 +182,24 @@ class SliceTests(unittest.TestCase):
                             expected_m = first["sog_kn"] * dt * 1852 / 3600
                             for distance in (abs(along_m), hypot(east_m, north_m)):
                                 self.assertAlmostEqual(distance, expected_m, delta=expected_m * 0.01)
+
+    def test_basin_windows_and_physical_families_are_independent(self):
+        for group, rows in self.groups.items():
+            windows = list(self.manifest["historical_windows"].items())
+            documented = [bounds for key, bounds in windows if key == group or key.startswith(group + "_")]
+            for row in rows:
+                self.assertIn(row["window"], documented)
+                self.assertEqual(row["traffic_family_parameters"], rows[0]["traffic_family_parameters"])
+        for left, right in combinations(self.groups.values(), 2):
+            a, b = [rows[0]["traffic_family_parameters"] for rows in (left, right)]
+            self.assertNotEqual(a["sampling_interval_s"], b["sampling_interval_s"])
+            for key in ("loa_m", "beam_m", "draught_m", "air_draught_m", "sog_kn", "cross_track_offset_m"):
+                self.assertTrue({row[key] for row in a["vessels"]}.isdisjoint(row[key] for row in b["vessels"]))
+            for first in left:
+                for second in right:
+                    earlier, later = sorted([first["window"], second["window"]], key=lambda row: row["start_utc"])
+                    self.assertGreaterEqual(timestamp(later["start_utc"]) - timestamp(earlier["end_utc"]),
+                                            timedelta(hours=72))
 
     def test_bonn_queue_missing_and_water_quality(self):
         for case in self.groups["de"]:
@@ -205,10 +230,13 @@ class SliceTests(unittest.TestCase):
         self.assertEqual(read(HERE / "fixtures/de_osm_odbl.json")["license_url"],
                          "https://opendatacommons.org/licenses/odbl/1-0/")
         self.assertEqual(len(archive["records"]), 4)
+        us_window = self.manifest["historical_windows"]["us"]
         for row in archive["records"]:
             self.assertIsNone(row["issued_at_utc"])
             self.assertEqual(row["run_utc"], row["init_time_utc"])
             self.assertLess(timestamp(row["run_utc"]), timestamp(row["target_utc"]))
+            self.assertTrue(us_window["start_utc"] <= row["target_utc"] < us_window["end_utc"])
+            self.assertGreater(row["available_at_utc"], us_window["end_utc"])
         self.assertFalse(any(row.get("run_id", "").startswith("ECMWF") for scenario in self.groups["us"]
                              for row in scenario["hydromet_timeseries"]))
 
@@ -256,9 +284,12 @@ class SliceTests(unittest.TestCase):
                 blocked = [dict(row, approved_by_authority=False) if row["corridor_id"] == corridor else row
                            for row in rows]
                 result = active_rules(blocked, corridor, cutoff, cutoff)
-                self.assertEqual(result[0], [])
-                self.assertEqual(result[1], "regulatory_approval_unverified")
-                self.assertIsNone(active_rules([*blocked, *rows], corridor, cutoff, cutoff)[1])
+                actual = active_rules(rows, corridor, cutoff, cutoff)
+                if actual[1] == "regulatory_version_unverified":
+                    self.assertEqual(result, actual)
+                else:
+                    self.assertEqual(result, ([], "regulatory_approval_unverified"))
+                    self.assertIsNone(active_rules([*blocked, *rows], corridor, cutoff, cutoff)[1])
                 unavailable = [dict(row, available_at_utc="2026-12-20T00:00:00Z") for row in blocked
                                if row["corridor_id"] == corridor]
                 self.assertEqual(active_rules(unavailable, corridor, cutoff, cutoff)[1],
@@ -271,14 +302,23 @@ class SliceTests(unittest.TestCase):
         self.assertGreater(joins["DE_BONN"]["observations_in_window"], 0)
         self.assertGreater(joins["US_MARKLAND"]["usgs_points_in_window"], 0)
         self.assertFalse(joins["US_MARKLAND"]["lpms_aggregate_acquired"])
-        self.assertEqual(joins["US_MARKLAND"]["cwms_points_in_window"], 0)
+        self.assertEqual(joins["US_MARKLAND"]["original_cwms_points_in_window"], 0)
         self.assertEqual(len(joins["CN_JS_DEMO"]["scenarios"]), 2)
         for row in joins["CN_JS_DEMO"]["scenarios"]:
             self.assertIn("CN03", row["applicable_clause_ids"])
             self.assertEqual(row["matching_notice_refs"], ["苏航通〔2026〕1667号"])
-        for row in joins["CN_TG_DEMO"]["scenarios"]:
-            self.assertIn("CN07", row["applicable_clause_ids"])
-            self.assertIsNone(row["legal_window_status"])
+        gap, active = joins["CN_TG_DEMO"]["scenarios"]
+        self.assertEqual(gap["applicable_clause_ids"], ["CN01"])
+        self.assertEqual(gap["legal_window_status"], "regulatory_version_unverified")
+        self.assertEqual(active["applicable_clause_ids"], ["CN01", "CN07"])
+        self.assertIsNone(active["legal_window_status"])
+        for asset in ("de_pegel_historical", "us_usgs_historical", "us_forecast_historical"):
+            self.assertGreater(self.manifest["coverage"][asset]["count"], 0)
+            receipts = [row for entry in self.registry["assets"] for row in entry["fetch_attempts"]
+                        if row["asset_id"] == asset and row["file"]]
+            receipt, = receipts
+            self.assertEqual(receipt["http_status"], 200)
+            self.assertIn(receipt["file"], self.manifest["server_files"])
         self.assertEqual(self.manifest["coverage"]["de_pegel_old"]["count"], 0)
         assets = {row["asset_id"]: row for row in self.registry["assets"]}
         for held in ("DE_ELWIS", "US_USGS", "US_CWMS", "US_LPMS"):

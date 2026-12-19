@@ -1,5 +1,5 @@
 {
-  "version": "phase2a-data-v1",
+  "version": "phase2a-data-v2",
   "assets": [
     {
       "asset_id": "DE_ELWIS",
@@ -167,13 +167,13 @@
         "https://www.govdata.de/dl-de/zero-2-0"
       ],
       "redistributable_in_repo": true,
-      "transformation": "WSV Bonn W, keep timestamps and water level; cm to m and +42.713 m NHN, discard contact and station geometry.",
+      "transformation": "WSV Bonn W, keep timestamps and water level; cm to m and +42.713 m NHN, discard contact and station geometry. December 16 samples arrived after their target window and remain server-only.",
       "outbound_scan_status": "passed_for_listed_repo_files",
       "repository_slices": [
         {
           "path": "probes/phase2a_data/fixtures/de.json",
-          "bytes": 42107,
-          "sha256": "18eda03537e79bdf9e7f3fe151827e4d7b03d92ce02993e967b1af3d09887770",
+          "bytes": 44315,
+          "sha256": "7c873a671c88ef2f039fdad196182f2624bf18a41bd57c90fd75ed887dcc40e4",
           "outbound_scan": {
             "mmsi_patterns": 0,
             "confidential_markers_or_fields": 0,
@@ -399,6 +399,38 @@
             "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
           },
           "capture": "20261219c"
+        },
+        {
+          "asset_id": "de_pegel_historical",
+          "url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/593647aa-9fea-43ec-a7d6-6476a76ae868/W/measurements.json?start=2026-12-16T00%3A00%3A00Z&end=2026-12-16T04%3A00%3A00Z",
+          "final_url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/593647aa-9fea-43ec-a7d6-6476a76ae868/W/measurements.json?start=2026-12-16T00%3A00%3A00Z&end=2026-12-16T04%3A00%3A00Z",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T03:28:32Z",
+          "fetched_at_utc": "2026-12-19T03:28:32Z",
+          "http_status": null,
+          "curl_exit": 35,
+          "content_type": null,
+          "error": "curl: (35) error:0A000126:SSL routines::unexpected eof while reading",
+          "file": null,
+          "capture": "phase2a4-20261219"
+        },
+        {
+          "asset_id": "de_pegel_historical",
+          "url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/593647aa-9fea-43ec-a7d6-6476a76ae868/W/measurements.json?start=2026-12-16T00%3A00%3A00Z&end=2026-12-16T04%3A00%3A00Z",
+          "final_url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/593647aa-9fea-43ec-a7d6-6476a76ae868/W/measurements.json?start=2026-12-16T00%3A00%3A00Z&end=2026-12-16T04%3A00%3A00Z",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T03:28:46Z",
+          "fetched_at_utc": "2026-12-19T03:28:48Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/json;charset=UTF-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/phase2a4-20261219-direct/de_pegel_historical.json",
+            "bytes": 1260,
+            "sha256": "5d734b473df5c79e23a33beddd159cb2b2785715a18c64b1a871fd86ed9520bd"
+          },
+          "capture": "phase2a4-20261219-direct"
         }
       ]
     },
@@ -930,6 +962,38 @@
             "sha256": "c9cb0be2f795959da416557e8ee5608e42f0efa9800716a9f3ac415b918087ee"
           },
           "capture": "20261219b"
+        },
+        {
+          "asset_id": "us_usgs_historical",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-03277200&parameter_code=00065&time=2026-11-24T00%3A00%3A00Z%2F2026-11-24T04%3A00%3A00Z&f=json&limit=200",
+          "final_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-03277200&parameter_code=00065&time=2026-11-24T00%3A00%3A00Z%2F2026-11-24T04%3A00%3A00Z&f=json&limit=200",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T03:28:32Z",
+          "fetched_at_utc": "2026-12-19T03:28:33Z",
+          "http_status": null,
+          "curl_exit": 35,
+          "content_type": null,
+          "error": "curl: (35) error:0A000126:SSL routines::unexpected eof while reading",
+          "file": null,
+          "capture": "phase2a4-20261219"
+        },
+        {
+          "asset_id": "us_usgs_historical",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-03277200&parameter_code=00065&time=2026-11-24T00%3A00%3A00Z%2F2026-11-24T04%3A00%3A00Z&f=json&limit=200",
+          "final_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-03277200&parameter_code=00065&time=2026-11-24T00%3A00%3A00Z%2F2026-11-24T04%3A00%3A00Z&f=json&limit=200",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T03:28:46Z",
+          "fetched_at_utc": "2026-12-19T03:28:47Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/json; charset=utf-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/phase2a4-20261219-direct/us_usgs_historical.json",
+            "bytes": 9710,
+            "sha256": "a959c471e0b1cb0fd771af2bc004b23525306f85837cae93d4920f739e312f3a"
+          },
+          "capture": "phase2a4-20261219-direct"
         }
       ]
     },
@@ -1085,8 +1149,8 @@
       "repository_slices": [
         {
           "path": "probes/phase2a_data/fixtures/us_single_run_archive.json",
-          "bytes": 1794,
-          "sha256": "b7e40dcb6fb5b05e4656711c308062370a46d2b0877bdf8358a5010da64593e8",
+          "bytes": 1796,
+          "sha256": "ad35f621545223085b8c85841b41dd9771ca95e24ebed14a6d1d851bdc0b6447",
           "outbound_scan": {
             "mmsi_patterns": 0,
             "confidential_markers_or_fields": 0,
@@ -1130,6 +1194,38 @@
             "sha256": "c085733ee1b668026502f8c0ed99bb1b04ff45c8013aaadaf423858672e25de8"
           },
           "capture": "20261219b"
+        },
+        {
+          "asset_id": "us_forecast_historical",
+          "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=38.77&longitude=-84.96&run=2026-11-23T18%3A00&models=ecmwf_ifs&timezone=GMT&hourly=visibility%2Cwind_speed_10m&wind_speed_unit=ms&forecast_days=2",
+          "final_url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=38.77&longitude=-84.96&run=2026-11-23T18%3A00&models=ecmwf_ifs&timezone=GMT&hourly=visibility%2Cwind_speed_10m&wind_speed_unit=ms&forecast_days=2",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T03:28:32Z",
+          "fetched_at_utc": "2026-12-19T03:28:32Z",
+          "http_status": null,
+          "curl_exit": 35,
+          "content_type": null,
+          "error": "curl: (35) error:0A000126:SSL routines::unexpected eof while reading",
+          "file": null,
+          "capture": "phase2a4-20261219"
+        },
+        {
+          "asset_id": "us_forecast_historical",
+          "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=38.77&longitude=-84.96&run=2026-11-23T18%3A00&models=ecmwf_ifs&timezone=GMT&hourly=visibility%2Cwind_speed_10m&wind_speed_unit=ms&forecast_days=2",
+          "final_url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=38.77&longitude=-84.96&run=2026-11-23T18%3A00&models=ecmwf_ifs&timezone=GMT&hourly=visibility%2Cwind_speed_10m&wind_speed_unit=ms&forecast_days=2",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T03:28:46Z",
+          "fetched_at_utc": "2026-12-19T03:28:47Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/json; charset=utf-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/phase2a4-20261219-direct/us_forecast_historical.json",
+            "bytes": 1882,
+            "sha256": "3b6b810663762dfb5083b2ea323babab77eb98db3400381f4bcd199cdd4a2a3c"
+          },
+          "capture": "phase2a4-20261219-direct"
         }
       ]
     },
@@ -1146,8 +1242,8 @@
       "repository_slices": [
         {
           "path": "probes/phase2a_data/fixtures/cn.json",
-          "bytes": 65437,
-          "sha256": "485a36c953a39abc568d05c3d11b7156f30c790c4a97e4413ac358d38296623f",
+          "bytes": 67793,
+          "sha256": "e85fc8fb53f7b8f6e1809ed1646cd1d72e8e9862285d345455f7ff933816b9bd",
           "outbound_scan": {
             "mmsi_patterns": 0,
             "confidential_markers_or_fields": 0,
@@ -1207,8 +1303,8 @@
       "repository_slices": [
         {
           "path": "probes/phase2a_data/fixtures/cn.json",
-          "bytes": 65437,
-          "sha256": "485a36c953a39abc568d05c3d11b7156f30c790c4a97e4413ac358d38296623f",
+          "bytes": 67793,
+          "sha256": "e85fc8fb53f7b8f6e1809ed1646cd1d72e8e9862285d345455f7ff933816b9bd",
           "outbound_scan": {
             "mmsi_patterns": 0,
             "confidential_markers_or_fields": 0,
@@ -1269,8 +1365,8 @@
       "repository_slices": [
         {
           "path": "probes/phase2a_data/fixtures/cn.json",
-          "bytes": 65437,
-          "sha256": "485a36c953a39abc568d05c3d11b7156f30c790c4a97e4413ac358d38296623f",
+          "bytes": 67793,
+          "sha256": "e85fc8fb53f7b8f6e1809ed1646cd1d72e8e9862285d345455f7ff933816b9bd",
           "outbound_scan": {
             "mmsi_patterns": 0,
             "confidential_markers_or_fields": 0,
@@ -1402,8 +1498,8 @@
       "repository_slices": [
         {
           "path": "probes/phase2a_data/fixtures/cn.json",
-          "bytes": 65437,
-          "sha256": "485a36c953a39abc568d05c3d11b7156f30c790c4a97e4413ac358d38296623f",
+          "bytes": 67793,
+          "sha256": "e85fc8fb53f7b8f6e1809ed1646cd1d72e8e9862285d345455f7ff933816b9bd",
           "outbound_scan": {
             "mmsi_patterns": 0,
             "confidential_markers_or_fields": 0,
@@ -1514,8 +1610,8 @@
       "repository_slices": [
         {
           "path": "probes/phase2a_data/fixtures/cn.json",
-          "bytes": 65437,
-          "sha256": "485a36c953a39abc568d05c3d11b7156f30c790c4a97e4413ac358d38296623f",
+          "bytes": 67793,
+          "sha256": "e85fc8fb53f7b8f6e1809ed1646cd1d72e8e9862285d345455f7ff933816b9bd",
           "outbound_scan": {
             "mmsi_patterns": 0,
             "confidential_markers_or_fields": 0,
@@ -1590,8 +1686,8 @@
       "repository_slices": [
         {
           "path": "probes/phase2a_data/fixtures/de.json",
-          "bytes": 42107,
-          "sha256": "18eda03537e79bdf9e7f3fe151827e4d7b03d92ce02993e967b1af3d09887770",
+          "bytes": 44315,
+          "sha256": "7c873a671c88ef2f039fdad196182f2624bf18a41bd57c90fd75ed887dcc40e4",
           "outbound_scan": {
             "mmsi_patterns": 0,
             "confidential_markers_or_fields": 0,
@@ -1604,8 +1700,8 @@
         },
         {
           "path": "probes/phase2a_data/fixtures/us.json",
-          "bytes": 38783,
-          "sha256": "c6448f94f5dc6c1bcb57c64fbe58222914cf36400328a584f9c1fc091b53e9e3",
+          "bytes": 41095,
+          "sha256": "5f1ff8bf60816c8c4c834aae69a5435d6175fac7274fca9ff9f573cecda0e764",
           "outbound_scan": {
             "mmsi_patterns": 0,
             "confidential_markers_or_fields": 0,
@@ -1618,8 +1714,8 @@
         },
         {
           "path": "probes/phase2a_data/fixtures/cn.json",
-          "bytes": 65437,
-          "sha256": "485a36c953a39abc568d05c3d11b7156f30c790c4a97e4413ac358d38296623f",
+          "bytes": 67793,
+          "sha256": "e85fc8fb53f7b8f6e1809ed1646cd1d72e8e9862285d345455f7ff933816b9bd",
           "outbound_scan": {
             "mmsi_patterns": 0,
             "confidential_markers_or_fields": 0,

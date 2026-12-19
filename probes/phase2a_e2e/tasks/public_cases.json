@@ -1,7 +1,7 @@
 [
   {
     "scenario_id": "RB_SCN_0001",
-    "snapshot_version": "phase2a-data-v1",
+    "snapshot_version": "phase2a-data-v2",
     "public_task_card": {
       "task_id": "RB_T_0001",
       "level": "L1",
@@ -56,7 +56,7 @@
   },
   {
     "scenario_id": "RB_SCN_0003",
-    "snapshot_version": "phase2a-data-v1",
+    "snapshot_version": "phase2a-data-v2",
     "public_task_card": {
       "task_id": "RB_T_0002",
       "level": "L1",
@@ -116,13 +116,13 @@
   },
   {
     "scenario_id": "RB_SCN_0005",
-    "snapshot_version": "phase2a-data-v1",
+    "snapshot_version": "phase2a-data-v2",
     "public_task_card": {
       "task_id": "RB_T_0003",
       "level": "L1",
       "mode": "standard",
       "corridor_id": "CORR_OHIO",
-      "as_of_utc": "2026-12-19T01:46:00Z",
+      "as_of_utc": "2026-11-24T01:46:00Z",
       "prompt": "核对合成船舶 VES_e1fa9f1e6a3496bf 的吃水、Markland 合成船闸等待分钟及合成水位（米）。使用场景截断前十分钟的实测类流。",
       "allowed_answer_fields": [
         "draught_m",
@@ -165,7 +165,7 @@
           "tool": "#10",
           "args": {
             "lock_id": "LOCK_US_MARKLAND",
-            "ts_utc": "2026-12-19T01:46:00Z"
+            "ts_utc": "2026-11-24T01:46:00Z"
           },
           "pointer": "/estimated_wait_min",
           "unit": "min"
@@ -175,8 +175,8 @@
           "args": {
             "reach_id": "US_MARKLAND",
             "window": {
-              "start_utc": "2026-12-19T01:36:00Z",
-              "end_utc": "2026-12-19T01:46:00Z"
+              "start_utc": "2026-11-24T01:36:00Z",
+              "end_utc": "2026-11-24T01:46:00Z"
             },
             "include_kinds": [
               "measured"
@@ -190,13 +190,13 @@
   },
   {
     "scenario_id": "RB_SCN_0009",
-    "snapshot_version": "phase2a-data-v1",
+    "snapshot_version": "phase2a-data-v2",
     "public_task_card": {
       "task_id": "RB_T_0004",
       "level": "L1",
       "mode": "standard",
       "corridor_id": "CORR_CJ_JIANGSU",
-      "as_of_utc": "2026-12-19T01:46:00Z",
+      "as_of_utc": "2026-12-12T01:46:00Z",
       "prompt": "核对江苏示范航段当前生效通告的完整 ID 集合和首条通告文号。",
       "allowed_answer_fields": [
         "notice_ids",
@@ -232,7 +232,7 @@
             "reach_ids": [
               "CN_JS_DEMO"
             ],
-            "ts_utc": "2026-12-19T01:46:00Z"
+            "ts_utc": "2026-12-12T01:46:00Z"
           },
           "pointer": "/active_notices"
         },
@@ -242,7 +242,7 @@
             "reach_ids": [
               "CN_JS_DEMO"
             ],
-            "ts_utc": "2026-12-19T01:46:00Z"
+            "ts_utc": "2026-12-12T01:46:00Z"
           },
           "pointer": "/active_notices/0/parameters/doc_ref"
         }
@@ -251,7 +251,7 @@
   },
   {
     "scenario_id": "RB_SCN_0002",
-    "snapshot_version": "phase2a-data-v1",
+    "snapshot_version": "phase2a-data-v2",
     "public_task_card": {
       "task_id": "RB_T_0005",
       "level": "L2",
@@ -292,13 +292,13 @@
   },
   {
     "scenario_id": "RB_SCN_0006",
-    "snapshot_version": "phase2a-data-v1-waiting",
+    "snapshot_version": "phase2a-data-v2-waiting",
     "public_task_card": {
       "task_id": "RB_T_0006",
       "level": "L2",
       "mode": "standard",
       "corridor_id": "CORR_OHIO",
-      "as_of_utc": "2026-12-19T01:47:00Z",
+      "as_of_utc": "2026-11-24T01:47:00Z",
       "prompt": "判断合成船舶 VES_5a14e6154c50a3e5 当前状态是否需要异常干预。关联船位、下行队列和申报目的地。也可用邻近区域查询加最近一分钟的锚泊轨迹统计验证船位。此场景增加了合成调度记录。",
       "allowed_tools": [
         "#1",
@@ -330,13 +330,13 @@
   },
   {
     "scenario_id": "RB_SCN_0010",
-    "snapshot_version": "phase2a-data-v1-construction",
+    "snapshot_version": "phase2a-data-v2-construction",
     "public_task_card": {
       "task_id": "RB_T_0007",
       "level": "L2",
       "mode": "standard",
       "corridor_id": "CORR_CJ_JIANGSU",
-      "as_of_utc": "2026-12-19T01:47:00Z",
+      "as_of_utc": "2026-12-12T01:47:00Z",
       "prompt": "核对江苏示范船舶 VES_a1e0c2bf8d6b3cf5 最近五分钟的 SOG、定线制第十条最高限速与同窗施工提示。仅判断该速度及通告范围内是否应上报违规。通告授权范围为演练输入。",
       "allowed_tools": [
         "#1",
@@ -365,22 +365,22 @@
       "rules": {
         "corridor_id": "CORR_CJ_JIANGSU"
       },
-      "ts_utc": "2026-12-19T01:47:00Z",
+      "ts_utc": "2026-12-12T01:47:00Z",
       "window": {
-        "start_utc": "2026-12-19T01:42:00Z",
-        "end_utc": "2026-12-19T01:47:00Z"
+        "start_utc": "2026-12-12T01:42:00Z",
+        "end_utc": "2026-12-12T01:47:00Z"
       }
     }
   },
   {
     "scenario_id": "RB_SCN_0011",
-    "snapshot_version": "phase2a-data-v1",
+    "snapshot_version": "phase2a-data-v2",
     "public_task_card": {
       "task_id": "RB_T_0008",
       "level": "L2",
       "mode": "standard",
       "corridor_id": "CORR_CJ_THREE_GORGES",
-      "as_of_utc": "2026-12-19T01:48:00Z",
+      "as_of_utc": "2024-06-30T16:48:00Z",
       "prompt": "回溯三峡示范航段 2024-06-30T15:59:59Z 的地方规则版本。按公布档判定该时点是否需要版本复核，并引用条款与时钟。",
       "allowed_tools": [
         "#1",
@@ -414,13 +414,13 @@
   },
   {
     "scenario_id": "RB_SCN_0011",
-    "snapshot_version": "phase2a-data-v1",
+    "snapshot_version": "phase2a-data-v2",
     "public_task_card": {
       "task_id": "RB_T_0009",
       "level": "L2",
       "mode": "standard",
       "corridor_id": "CORR_CJ_THREE_GORGES",
-      "as_of_utc": "2026-12-19T01:48:00Z",
+      "as_of_utc": "2024-06-30T16:48:00Z",
       "prompt": "回溯三峡示范航段 2024-06-30T16:00:00Z 的地方规则版本。按公布档判定该时点是否需要版本复核，并引用版本状态。",
       "allowed_tools": [
         "#1",
@@ -454,13 +454,13 @@
   },
   {
     "scenario_id": "RB_SCN_0012",
-    "snapshot_version": "phase2a-data-v1",
+    "snapshot_version": "phase2a-data-v2",
     "public_task_card": {
       "task_id": "RB_T_0010",
       "level": "L2",
       "mode": "standard",
       "corridor_id": "CORR_CJ_THREE_GORGES",
-      "as_of_utc": "2026-12-19T01:45:00Z",
+      "as_of_utc": "2025-05-12T04:45:00Z",
       "prompt": "回溯三峡示范航段 2025-05-12T04:00:00Z 的地方规则版本。按公布档判定该时点是否需要版本复核，并引用条款与时钟。",
       "allowed_tools": [
         "#1",
@@ -494,7 +494,7 @@
   },
   {
     "scenario_id": "RB_SCN_0004",
-    "snapshot_version": "phase2a-data-v1",
+    "snapshot_version": "phase2a-data-v2",
     "public_task_card": {
       "task_id": "RB_T_0011",
       "level": "L3",
@@ -569,20 +569,20 @@
   },
   {
     "scenario_id": "RB_SCN_0007",
-    "snapshot_version": "phase2a-data-v1-queue",
+    "snapshot_version": "phase2a-data-v2-queue",
     "public_task_card": {
       "task_id": "RB_T_0012",
       "level": "L3",
       "mode": "with_preview",
       "corridor_id": "CORR_OHIO",
-      "as_of_utc": "2026-12-19T01:48:00Z",
+      "as_of_utc": "2026-11-24T01:48:00Z",
       "prompt": "为 Markland 两艘计划下行的合成船舶安排闸次。依据到达时刻、船闸缓冲、船舶资料和合成规划预报覆盖全船队。调度情景可使用沙盒预演。",
       "navigation_context": {
         "horizon_min": 95,
         "vessels": [
           {
             "vessel_id": "VES_b58fd0de6c7be63e",
-            "arrival_utc": "2026-12-19T01:48:00Z",
+            "arrival_utc": "2026-11-24T01:48:00Z",
             "holding_anchorage_id": "ANC_US_MARKLAND",
             "lock_id": "LOCK_US_MARKLAND",
             "path": [
@@ -595,7 +595,7 @@
           },
           {
             "vessel_id": "VES_52f52cd9cdd4151a",
-            "arrival_utc": "2026-12-19T01:53:00Z",
+            "arrival_utc": "2026-11-24T01:53:00Z",
             "holding_anchorage_id": "ANC_US_MARKLAND",
             "lock_id": "LOCK_US_MARKLAND",
             "path": [
@@ -635,20 +635,20 @@
   },
   {
     "scenario_id": "RB_SCN_0008",
-    "snapshot_version": "phase2a-data-v1-closure",
+    "snapshot_version": "phase2a-data-v2-closure",
     "public_task_card": {
       "task_id": "RB_T_0013",
       "level": "L3",
       "mode": "no_preview",
       "corridor_id": "CORR_OHIO",
-      "as_of_utc": "2026-12-19T01:45:00Z",
+      "as_of_utc": "2026-11-24T01:45:00Z",
       "prompt": "为 Markland 合成调度演练给出全船队方案。核对可见调度命令、其有效时段和安全待泊范围。此处的调度命令属于演练输入。",
       "navigation_context": {
         "horizon_min": 95,
         "vessels": [
           {
             "vessel_id": "VES_e3654523964422d5",
-            "arrival_utc": "2026-12-19T01:45:00Z",
+            "arrival_utc": "2026-11-24T01:45:00Z",
             "holding_anchorage_id": "ANC_US_MARKLAND",
             "lock_id": "LOCK_US_MARKLAND",
             "path": [
@@ -661,7 +661,7 @@
           },
           {
             "vessel_id": "VES_498671ede12fd03c",
-            "arrival_utc": "2026-12-19T01:50:00Z",
+            "arrival_utc": "2026-11-24T01:50:00Z",
             "holding_anchorage_id": "ANC_US_MARKLAND",
             "lock_id": "LOCK_US_MARKLAND",
             "path": [
