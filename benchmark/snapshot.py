@@ -50,7 +50,8 @@ FIELDS = {
     "event": "event_id event_seq target_version_id op superseding_version_id observed_at_utc available_at_utc clock_source",
 }
 NOTICE_PARAMETERS = ("max_speed_kn min_speed_kn max_draught_m direction branch_id "
-                     "visibility_threshold_m affected_clause_ids max_cross_current_mps")
+                     "visibility_threshold_m affected_clause_ids max_cross_current_mps "
+                     "doc_ref public_area requires_caution")
 AUXILIARY_FIELDS = {
     "universal_obligations": "max_speed_kn drifting_with_stopped_engine_banned inherited_by_all_zone_types",
     "predicates": "small_vessel_default adjacent_outer_allowed_iff "
@@ -311,7 +312,8 @@ class VisibleSnapshot:
         if kind in {"notice", "rule"}:
             published = utc(row["source_published_at_utc"])
             require(published <= utc(row["available_at_utc"]))
-            require(utc(row["signed_at_utc"]) <= published)
+            signed = row["signed_at_utc"]
+            require(signed is None or utc(signed) <= published)
         if kind in {"ais", "profile", "topology", "queue", "hydro", "event"} and "observed_at_utc" in row:
             return utc(row["observed_at_utc"]) <= self.as_of
         return True

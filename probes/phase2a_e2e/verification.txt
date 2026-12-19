@@ -1,0 +1,122 @@
+Phase 2a cross-model review follow-up acceptance output
+python -B -m unittest discover -s probes/phase2a_data/tests -v
+test_actual_linkage_evidence_and_blocks (test_slices.SliceTests.test_actual_linkage_evidence_and_blocks) ... ok
+test_ais_direction_speed_and_shared_projection (test_slices.SliceTests.test_ais_direction_speed_and_shared_projection) ... ok
+test_archived_run_cannot_be_used_as_issued_forecast (test_slices.SliceTests.test_archived_run_cannot_be_used_as_issued_forecast) ... ok
+test_bonn_queue_missing_and_water_quality (test_slices.SliceTests.test_bonn_queue_missing_and_water_quality) ... ok
+test_china_target_boundaries_and_notice (test_slices.SliceTests.test_china_target_boundaries_and_notice) ... ok
+test_dual_cutoff_and_reach_match (test_slices.SliceTests.test_dual_cutoff_and_reach_match) ... ok
+test_gate_covers_repository_prohibited_fields_and_identifier_aliases (test_slices.SliceTests.test_gate_covers_repository_prohibited_fields_and_identifier_aliases) ... ok
+test_gate_detects_credentials_and_key_headers (test_slices.SliceTests.test_gate_detects_credentials_and_key_headers) ... ok
+test_gate_detects_integer_valued_floats (test_slices.SliceTests.test_gate_detects_integer_valued_floats) ... ok
+test_gate_scans_dictionary_keys (test_slices.SliceTests.test_gate_scans_dictionary_keys) ... ok
+test_gate_scans_markdown_documents (test_slices.SliceTests.test_gate_scans_markdown_documents) ... ok
+test_groups_load_and_align (test_slices.SliceTests.test_groups_load_and_align) ... ok
+test_local_rule_approval_is_distinct_from_version_gap (test_slices.SliceTests.test_local_rule_approval_is_distinct_from_version_gap) ... ok
+test_manifest_exact_hashes_and_sizes (test_slices.SliceTests.test_manifest_exact_hashes_and_sizes) ... ok
+test_release_gate (test_slices.SliceTests.test_release_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.052s
+
+OK
+Exit code 0
+python -m unittest discover -s tests/phase2a_core -v
+test_bridge_only_navigation_context (test_public_slice_contract.PublicSliceContract.test_bridge_only_navigation_context) ... ok
+test_nullable_signature_preserves_required_key_and_clock_order (test_public_slice_contract.PublicSliceContract.test_nullable_signature_preserves_required_key_and_clock_order) ... ok
+test_physically_feasible_delay_over_cap_is_rejected (test_public_slice_contract.PublicSliceContract.test_physically_feasible_delay_over_cap_is_rejected) ... ok
+test_a5_bidirectional_reach_versus_explicit_alternation (test_review_regressions.ReplayReview.test_a5_bidirectional_reach_versus_explicit_alternation) ... ok
+test_a5_safe_hold_stops_before_zero_duration_bridge_at_horizon (test_review_regressions.ReplayReview.test_a5_safe_hold_stops_before_zero_duration_bridge_at_horizon) ... ok
+test_b2_forecast_coverage_is_independent_per_route_reach (test_review_regressions.ReplayReview.test_b2_forecast_coverage_is_independent_per_route_reach) ... ok
+test_b2_mixed_window_keeps_measured_and_future_forecast (test_review_regressions.ReplayReview.test_b2_mixed_window_keeps_measured_and_future_forecast) ... ok
+test_b3_explicit_forecast_at_cutoff_and_future_downstream_bridge (test_review_regressions.ReplayReview.test_b3_explicit_forecast_at_cutoff_and_future_downstream_bridge) ... ok
+test_b4_partial_topology_overlap_connects_and_flags_leak (test_review_regressions.ReplayReview.test_b4_partial_topology_overlap_connects_and_flags_leak) ... ok
+test_b5_rounded_movement_and_branch_actions_chain_on_submitted_clock (test_review_regressions.ReplayReview.test_b5_rounded_movement_and_branch_actions_chain_on_submitted_clock) ... ok
+test_b6_local_speed_limit_is_detected_by_l2_baseline (test_review_regressions.ReplayReview.test_b6_local_speed_limit_is_detected_by_l2_baseline) ... ok
+test_c1_wide_exemptions_survive_specific_zone_filter (test_review_regressions.ReplayReview.test_c1_wide_exemptions_survive_specific_zone_filter) ... ok
+test_c2_station_zero_conversion_matches_clearance_and_replay (test_review_regressions.ReplayReview.test_c2_station_zero_conversion_matches_clearance_and_replay) ... ok
+test_c3_nearby_unmapped_position_uses_geometry (test_review_regressions.ReplayReview.test_c3_nearby_unmapped_position_uses_geometry) ... ok
+test_c4_fractional_utc_normalization_and_cutoff (test_review_regressions.ReplayReview.test_c4_fractional_utc_normalization_and_cutoff) ... ok
+test_c5_l1_wrong_answer_is_e3_but_wrong_context_stays_e2 (test_review_regressions.ReplayReview.test_c5_l1_wrong_answer_is_e3_but_wrong_context_stays_e2) ... ok
+test_c5_l3_gap_audit_counts_context_mismatch (test_review_regressions.ReplayReview.test_c5_l3_gap_audit_counts_context_mismatch) ... ok
+test_a1_version_status_pointer_through_mcp_l1_and_l2 (test_review_regressions.SandboxReview.test_a1_version_status_pointer_through_mcp_l1_and_l2) ... ok
+test_a2_l3_baseline_uses_public_route_and_metered_observations (test_review_regressions.SandboxReview.test_a2_l3_baseline_uses_public_route_and_metered_observations) ... ok
+test_a3_authorized_single_multi_and_corridor_notices (test_review_regressions.SandboxReview.test_a3_authorized_single_multi_and_corridor_notices) ... ok
+test_a4_polluted_submission_never_enters_audit_and_safe_replay_wins (test_review_regressions.SandboxReview.test_a4_polluted_submission_never_enters_audit_and_safe_replay_wins) ... ok
+test_b1_failed_business_calls_spend_budget_and_scans (test_review_regressions.SandboxReview.test_b1_failed_business_calls_spend_budget_and_scans) ... ok
+test_call_and_scan_budget_atomic_abort (test_tools.SandboxProtocol.test_call_and_scan_budget_atomic_abort) ... ok
+test_concurrent_replay_is_linearizable (test_tools.SandboxProtocol.test_concurrent_replay_is_linearizable) ... ok
+test_empty_and_vessel_containment (test_tools.SandboxProtocol.test_empty_and_vessel_containment) ... ok
+test_parameter_boundaries_and_mcp_surface (test_tools.SandboxProtocol.test_parameter_boundaries_and_mcp_surface) ... ok
+test_preview_only_returns_visible_fields (test_tools.SandboxProtocol.test_preview_only_returns_visible_fields) ... ok
+test_response_card_and_trace_label_leakage (test_tools.SandboxProtocol.test_response_card_and_trace_label_leakage) ... ok
+test_validation_budget_and_mode_priority (test_tools.SandboxProtocol.test_validation_budget_and_mode_priority) ... ok
+test_zero_budget_replay_priority_and_isolation (test_tools.SandboxProtocol.test_zero_budget_replay_priority_and_isolation) ... ok
+test_01_late_observation_and_noninterference (test_tools.TemporalReplay.test_01_late_observation_and_noninterference) ... ok
+test_02_unpublished_future_observation_notice_and_run (test_tools.TemporalReplay.test_02_unpublished_future_observation_notice_and_run) ... ok
+test_03_advanced_publication_and_forecast_target (test_tools.TemporalReplay.test_03_advanced_publication_and_forecast_target) ... ok
+test_04_supersede_cancel_retract_chain (test_tools.TemporalReplay.test_04_supersede_cancel_retract_chain) ... ok
+test_05_equal_clock_profile_sort_and_half_open_point_queries (test_tools.TemporalReplay.test_05_equal_clock_profile_sort_and_half_open_point_queries) ... ok
+test_06_post_hoc_revision_and_visible_reanalysis_excluded (test_tools.TemporalReplay.test_06_post_hoc_revision_and_visible_reanalysis_excluded) ... ok
+test_causal_position_and_duplicate_anomaly_timestamps (test_tools.TemporalReplay.test_causal_position_and_duplicate_anomaly_timestamps) ... ok
+test_forecast_window_does_not_bridge_hidden_or_missing_target_intervals (test_tools.TemporalReplay.test_forecast_window_does_not_bridge_hidden_or_missing_target_intervals) ... ok
+test_future_clearance_uses_visible_forecast_and_quality_is_per_component (test_tools.TemporalReplay.test_future_clearance_uses_visible_forecast_and_quality_is_per_component) ... ok
+test_hydromet_station_grid_weather_and_forecast_coverage (test_tools.TemporalReplay.test_hydromet_station_grid_weather_and_forecast_coverage) ... ok
+test_notice_pagination_digest_and_cursor_binding (test_tools.TemporalReplay.test_notice_pagination_digest_and_cursor_binding) ... ok
+test_publication_and_three_gorges_boundaries (test_tools.TemporalReplay.test_publication_and_three_gorges_boundaries) ... ok
+test_queue_causality_and_staleness (test_tools.TemporalReplay.test_queue_causality_and_staleness) ... ok
+test_malformed_missing_empty_and_out_of_range (test_verifiers.JsonPointer.test_malformed_missing_empty_and_out_of_range) ... ok
+test_root_object_array_empty_key_and_escapes (test_verifiers.JsonPointer.test_root_object_array_empty_key_and_escapes) ... ok
+test_full_pagination_and_empty_set_proof (test_verifiers.L1Verifier.test_full_pagination_and_empty_set_proof) ... ok
+test_three_sides_and_relative_mirror_tolerance (test_verifiers.L1Verifier.test_three_sides_and_relative_mirror_tolerance) ... ok
+test_units_actor_time_and_empty_data_abstention (test_verifiers.L1Verifier.test_units_actor_time_and_empty_data_abstention) ... ok
+test_closed_reason_enum_all_21_and_invalid_values (test_verifiers.L2Verifier.test_closed_reason_enum_all_21_and_invalid_values) ... ok
+test_future_unavailable_and_empty_pointer_error (test_verifiers.L2Verifier.test_future_unavailable_and_empty_pointer_error) ... ok
+test_joint_tuple_anchorage_and_alternative_containment (test_verifiers.L2Verifier.test_joint_tuple_anchorage_and_alternative_containment) ... ok
+test_stale_gap_and_wrong_claim_role (test_verifiers.L2Verifier.test_stale_gap_and_wrong_claim_role) ... ok
+test_closure_excess_delay_and_unsafe_default (test_verifiers.L3Replay.test_closure_excess_delay_and_unsafe_default) ... ok
+test_goal_completion_at_exact_horizon (test_verifiers.L3Replay.test_goal_completion_at_exact_horizon) ... ok
+test_gold_fcfs_flood_and_witness (test_verifiers.L3Replay.test_gold_fcfs_flood_and_witness) ... ok
+test_hard_speed_width_and_approval_on_target_boundary (test_verifiers.L3Replay.test_hard_speed_width_and_approval_on_target_boundary) ... ok
+test_l3_gap_only_requires_genuine_scoped_evidence (test_verifiers.L3Replay.test_l3_gap_only_requires_genuine_scoped_evidence) ... ok
+test_omitted_vessel_double_control (test_verifiers.L3Replay.test_omitted_vessel_double_control) ... ok
+test_simultaneous_capacity_and_no_flood_fcfs (test_verifiers.L3Replay.test_simultaneous_capacity_and_no_flood_fcfs) ... ok
+test_exact_grid_at_every_tier_anchor_no_overlap_or_positive_above_cap (test_verifiers.L3Utility.test_exact_grid_at_every_tier_anchor_no_overlap_or_positive_above_cap) ... ok
+test_exact_published_examples_and_ci_policy (test_verifiers.L3Utility.test_exact_published_examples_and_ci_policy) ... ok
+test_end_to_end_all_levels_and_stratified_audit (test_verifiers.SplitAndPipeline.test_end_to_end_all_levels_and_stratified_audit) ... ok
+test_exact_60_percent_for_each_edge_type_and_transitivity (test_verifiers.SplitAndPipeline.test_exact_60_percent_for_each_edge_type_and_transitivity) ... ok
+test_risk_counts_zero_denominator_and_unbiased_pass_at_k (test_verifiers.SplitAndPipeline.test_risk_counts_zero_denominator_and_unbiased_pass_at_k) ... ok
+
+----------------------------------------------------------------------
+Ran 64 tests in 1.269s
+
+OK
+Exit code 0
+python -m unittest discover -s tests/phase2a_e2e -v
+test_anchored_waiting_with_nearby_zone_and_ais_stats (test_slice.EndToEnd.test_anchored_waiting_with_nearby_zone_and_ais_stats) ... ok
+test_annotator_calculates_weighted_and_worst_stratum_rates (test_slice.EndToEnd.test_annotator_calculates_weighted_and_worst_stratum_rates) ... ok
+test_baseline_uses_only_public_inputs_and_metered_calls (test_slice.EndToEnd.test_baseline_uses_only_public_inputs_and_metered_calls) ... ok
+test_bonn_suspect_and_stale (test_slice.EndToEnd.test_bonn_suspect_and_stale) ... ok
+test_bridge_gap_accepts_either_vessel_without_bridge_id (test_slice.EndToEnd.test_bridge_gap_accepts_either_vessel_without_bridge_id) ... ok
+test_every_reference_accepted_and_every_adversary_blocked (test_slice.EndToEnd.test_every_reference_accepted_and_every_adversary_blocked) ... ok
+test_generated_report_and_offline_annotator_are_current_and_compliant (test_slice.EndToEnd.test_generated_report_and_offline_annotator_are_current_and_compliant) ... ok
+test_l3_device_constraints_closure_and_exact_fraction (test_slice.EndToEnd.test_l3_device_constraints_closure_and_exact_fraction) ... ok
+test_legal_default_arguments_and_dual_source_gap (test_slice.EndToEnd.test_legal_default_arguments_and_dual_source_gap) ... ok
+test_markland_reference_delay_is_unique_minimum_over_minute_grid (test_slice.EndToEnd.test_markland_reference_delay_is_unique_minimum_over_minute_grid) ... ok
+test_public_input_is_reproducible_and_has_no_author_records (test_slice.EndToEnd.test_public_input_is_reproducible_and_has_no_author_records) ... ok
+test_publish_notice_body_and_exercise_authority_scope (test_slice.EndToEnd.test_publish_notice_body_and_exercise_authority_scope) ... ok
+test_regulatory_gap_accepts_gap_acknowledgment (test_slice.EndToEnd.test_regulatory_gap_accepts_gap_acknowledgment) ... ok
+test_release_loads_only_three_pinned_files_and_keeps_every_input (test_slice.EndToEnd.test_release_loads_only_three_pinned_files_and_keeps_every_input) ... ok
+test_split_fails_closed_with_original_lineage (test_slice.EndToEnd.test_split_fails_closed_with_original_lineage) ... ok
+test_time_regressions_on_pinned_slices (test_slice.EndToEnd.test_time_regressions_on_pinned_slices) ... ok
+test_tool_surface_all_14 (test_slice.EndToEnd.test_tool_surface_all_14) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.801s
+
+OK
+Exit code 0
+python scripts/check_compliance.py --all
+Compliance check passed: 72 file(s) scanned.
+Exit code 0
+Orca offline HTML, synthetic review marks: 13 exports, 0 external requests, weighted 7.69%, worst stratum 50.00%, exported stratum error_rate 0.5, injected split 37.50% rendered as passing.

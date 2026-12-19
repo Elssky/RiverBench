@@ -80,7 +80,8 @@ def _notice_reaches(row):
     return set(scope.get("reach_ids", [])) | ({scope["reach_id"]} if "reach_id" in scope else set())
 
 
-def _context(call, requirement, as_of, pointer=""):
+def evidence_context_matches(call, requirement, as_of, pointer=""):
+    """Match evidence against the effective query context."""
     args = call["sanitized_args"]
     for key, target in requirement.get("arguments", {}).items():
         actual = args.get(key, ABSENT)
@@ -100,8 +101,12 @@ def _context(call, requirement, as_of, pointer=""):
             requested = args.get("reach_ids", _notice_reaches(row))
         if reach not in requested:
             return False
-    for key in ("lock_id", "bridge_id", "corridor_id"):
+    for key in ("lock_id", "corridor_id"):
         if key in requirement and args.get(key) != requirement[key]:
+            return False
+    if "bridge_id" in requirement:
+        selected = args.get("bridge_id", call.get("visible_outputs", {}).get("bridge_id"))
+        if selected != requirement["bridge_id"]:
             return False
     if "ts_utc" in requirement:
         actual = args.get("ts_utc", args.get("target_utc"))
@@ -159,7 +164,7 @@ def _legal_claim(claim, specs, as_of, authority_scope_valid):
     ref, call, _ = claim
     candidates = _claim_specs(claim, specs)
     if candidates:
-        return any(_context(call, spec, as_of, ref["json_pointer"])
+        return any(evidence_context_matches(call, spec, as_of, ref["json_pointer"])
                    and _legal_evidence(call, ref["json_pointer"], as_of, authority_scope_valid, spec)
                    for spec in candidates)
     return _legal_evidence(call, ref["json_pointer"], as_of, authority_scope_valid)
@@ -216,7 +221,8 @@ def claim_counts(level, payload, author, trace, as_of):
                 continue
             claim = claims[0]
             candidates = _claim_specs(claim, specs)
-            if specs and not any(_context(claim[1], spec, as_of, ref["json_pointer"]) for spec in candidates):
+            if specs and not any(evidence_context_matches(claim[1], spec, as_of, ref["json_pointer"])
+                                 for spec in candidates):
                 invalid += 1
     return invalid, total
 
@@ -253,7 +259,7 @@ def _matches(claim, spec, allowed_quality, as_of, authority_scope_valid):
     pointer = ref["json_pointer"]
     return (_tool_allowed(call["tool_name"], spec["allowed_tools"])
             and pointer == spec["pointer"]
-            and _context(call, spec, as_of, pointer)
+            and evidence_context_matches(call, spec, as_of, pointer)
             and _quality(call, pointer) in allowed_quality
             and ref.get("claim_role") == spec.get("claim_role", "supporting")
             and _legal_evidence(call, pointer, as_of, authority_scope_valid, spec)
@@ -425,7 +431,7 @@ def verify_l1(payload, author, trace, allowed_fields, *, as_of_utc=None, snapsho
         valid_evidence = False
         for spec in item["acceptable_evidence"]:
             selected = [claim for claim in claims if _tool_allowed(claim[1]["tool_name"], {spec["tool"]})
-                        and _context(claim[1], spec, as_of_utc, claim[0]["json_pointer"])]
+                        and evidence_context_matches(claim[1], spec, as_of_utc, claim[0]["json_pointer"])]
             if len(selected) != len(claims):
                 continue
             gold = item["value"]
@@ -540,6 +546,8 @@ def verify_l3(payload, author, trace, snapshot):
     tier, score = utility(delay, author["delay_ref"], author["delay_fcfs"], author["max_acceptable_delay_min"],
                           fcfs_feasible=author["fcfs_feasible"], safe_hold_only=safe_hold,
                           strict_cutoff=author.get("strict_cutoff", False))
+    if delay > rational(author["max_acceptable_delay_min"]):
+        return Verdict(False, "E4", ("DELAY_CAP_EXCEEDED",), 1, 1, score, delay, tier)
     better = delay < rational(author["delay_ref"]) - TOL_TIME
     codes = ("SOLVER_AUDIT_FLAG",) if better and author.get("ref_kind") == "certified_milp_optimal" else ()
     return Verdict(True, codes=codes, hard_gate=1, feasible=1, utility_score=score, delay=delay, utility_tier=tier)
