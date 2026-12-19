@@ -6,11 +6,11 @@
 | --- | --- | --- |
 | Phase 0 | 仓库分区、立项治理、提交拦截、公开数据服务器目录 | 已完成并合入 `main`（`343db0e` → `139a99b`，Antigravity 盲审 `APPROVE`） |
 | Phase 1 | 调研相关基准、公开数据与交通约束，形成场景和评测设计 | 已完成并合入 `main`（`202d939` → `35cd09f`，Codex Round 7 盲审 `APPROVE`） |
-| Phase 2a | 10–15 题端到端最小切片、德/美/中三组公开数据联接与资产许可实核、确定性 Verifier + 规则基线与加权误判率 `<=10%` 扩题闸门 | 第一波已完成并合入 `main`（线 A 公开数据切片/许可台账 `4532d2c9` → `a91fd311`，线 B 14 只读 MCP 工具/L1–L3 确定性 Verifier `6113f052` → `5c7f11e5`，均经 Antigravity Round 2 盲审 `APPROVE`）；当前推进 Phase 2a-3（三组切片与沙盒/Verifier 端到端接线、10–15 题最小闭环、确定性规则基线与分层误判率 `<=10%` 扩题闸门） |
-| Phase 2 | 完成 30–50 题 MVP，跑通基线、Verifier 和四类门禁 | 待 Phase 2a 扩题闸门通过后展开 |
+| Phase 2a | 10–15 题端到端最小切片、德/美/中三组公开数据联接与资产许可实核、确定性 Verifier + 规则基线与加权误判率 `<=10%` 扩题闸门 | 第一波（线 A 公开数据切片/许可台账 `4532d2c9` → `a91fd311`，线 B 14 只读 MCP 工具/L1–L3 确定性 Verifier `6113f052` → `5c7f11e5`）与 Phase 2a-3 端到端闭环（`Elssky/phase2a-e2e-slice`，`32ed7147` → `1dcf4dc1`，13 题/Oracle 13/13/规则基线 7/13/对抗 19/19）均经 Antigravity Round 2 跨模型盲审 `APPROVE` 并 `--no-ff` 合入 `main`；扩题前剩余两项收口门槛：（1）补采 2–3 个不重叠历史 UTC 时段公开切片与独立合成交通参数家族，打破 `split_audit` 12/12 = 100% 连通分量 fail-closed 至 `<=60%`；（2）用离线 HTML 标注器完成人工抽检确认加权误判率 `<=10%` |
+| Phase 2 | 完成 30–50 题 MVP，跑通基线、Verifier 和四类门禁 | 待 Phase 2a 两项扩题收口门槛通过后展开 Phase 2b |
 | Phase 3 | 冻结评测资产，扩展实验，准备开源与论文证据 | 待启动 |
 
-GitHub 远端仓为 `Elssky/RiverBench`（`main` 为受控集成主干）。
+GitHub 远端仓为 `Elssky/RiverBench`（`main` 为受控集成主干；开发期经仓库主人批准保持 Public，每次合入 `main` 与推送 `origin/main` 必经 `scripts/check_compliance.py --all` 全仓合规扫描与跨模型独立盲审，详见 ADR-004）。
 
 当前无冻结资产。锁定时在这里记录目录、资产版本、提交 SHA 和复核人。
 
@@ -25,7 +25,6 @@ GitHub 远端仓为 `Elssky/RiverBench`（`main` 为受控集成主干）。
 
 ## 高优先队列
 
-1. 推进 Phase 2a-3 端到端接线：以已合入的 `docs/data/`、`probes/phase2a_data/` 与 `benchmark/` 为基线，打通德/美/中三组公开数据切片与只读沙盒、L1–L3 Verifier 的端到端链路。
-2. 构建 10–15 题 L1–L3 最小闭环与确定性规则基线，运行端到端复现验证。
-3. 执行人工标注抽查与分层误差审计，验证 Verifier 分层/加权误判率 `<=10%` 扩题闸门。
-4. 通过 Phase 2a 扩题闸门后扩展至 30–50 题 MVP 并跑通四类放行门禁。
+1. 补采 2–3 个不重叠历史 UTC 时段公开切片并引入独立合成交通参数家族，打破 100% 连通分量，使 `split_audit` 达到单连通分量 `<=60%` 零泄漏切分。
+2. 使用 `probes/phase2a_e2e/review_annotator.html` 完成人工抽检，确认 Verifier 加权误判率 `<=10%`。
+3. 上述两项扩题闸门全部通过后，进入 Phase 2b 扩展至 30–50 题 MVP 并跑通四类放行门禁。
