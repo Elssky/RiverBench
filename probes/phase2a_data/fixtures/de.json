@@ -1,0 +1,1262 @@
+[
+  {
+    "scenario_id": "RB_SCN_0001",
+    "snapshot_version": "phase2a-data-v1",
+    "as_of_utc": "2026-12-19T01:46:00Z",
+    "region": "Bonn",
+    "corridor_id": "CORR_RHEIN",
+    "reach_id": "DE_BONN",
+    "window": {
+      "start_utc": "2026-12-19T00:00:00Z",
+      "end_utc": "2026-12-19T04:00:00Z"
+    },
+    "origins": {
+      "traffic": "fully_synthetic",
+      "topology": "synthetic_parameters",
+      "queue": "missing",
+      "forecast": "missing",
+      "hydrology": "de_pegel"
+    },
+    "ais_tracks": {
+      "scenario_id": "RB_SCN_0001",
+      "snapshot_version": "phase2a-data-v1",
+      "anonymization_policy": {
+        "vessel_id_mode": "scenario_scoped_random_pseudonym",
+        "data_origin": "fully_synthetic",
+        "timestamp_shifted": false,
+        "pii_stripped": true
+      },
+      "vessels": [
+        {
+          "vessel_id": "VES_bbb3a384e90eedb2",
+          "static_versions": [
+            {
+              "version_id": "VES_bbb3a384e90eedb2_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:56:00Z",
+              "available_at_utc": "2026-12-19T00:56:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "downstream",
+              "declared_dest_node": "N_DOWN",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:41:00Z",
+              "available_at_utc": "2026-12-19T01:42:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.011257636,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 654.64,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:42:30Z",
+              "available_at_utc": "2026-12-19T01:43:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.013919511,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 654.93632,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:44:00Z",
+              "available_at_utc": "2026-12-19T01:45:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.016581387,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 655.23264,
+              "cross_track_offset_m": 8.0
+            }
+          ]
+        },
+        {
+          "vessel_id": "VES_61b6ed1d86646668",
+          "static_versions": [
+            {
+              "version_id": "VES_61b6ed1d86646668_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:56:00Z",
+              "available_at_utc": "2026-12-19T00:56:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "upstream",
+              "declared_dest_node": "N_UP",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:41:00Z",
+              "available_at_utc": "2026-12-19T01:42:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.018264463,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 655.42,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:42:30Z",
+              "available_at_utc": "2026-12-19T01:43:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.015186669,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 655.07738,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:44:00Z",
+              "available_at_utc": "2026-12-19T01:45:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.012108875,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 654.73476,
+              "cross_track_offset_m": -8.0
+            }
+          ]
+        }
+      ],
+      "version_events": []
+    },
+    "waterway_topology": {
+      "version_id": "TOPO_RB_SCN_0001",
+      "version_seq": 1,
+      "status": "active",
+      "observed_at_utc": "2026-12-19T00:46:00Z",
+      "available_at_utc": "2026-12-19T00:46:00Z",
+      "clock_source": "synthetic_delay",
+      "topology_version": "TOPO_RB_SCN_0001",
+      "datum_name": "NHN",
+      "effective_from_utc": "2026-12-19T00:46:00Z",
+      "effective_to_utc": null,
+      "nodes": [
+        {
+          "node_id": "N_UP"
+        },
+        {
+          "node_id": "N_DOWN"
+        }
+      ],
+      "reaches": [
+        {
+          "reach_id": "DE_BONN",
+          "km_start": 654.5,
+          "km_end": 655.5,
+          "upstream_node_id": "N_UP",
+          "downstream_node_id": "N_DOWN",
+          "maintained_depth_m": 4.6,
+          "reference_zero_level_datum_m": 45.2,
+          "zone_type": "traffic_lane"
+        }
+      ],
+      "bridges": [
+        {
+          "bridge_id": "BRIDGE_DE_BONN",
+          "reach_id": "DE_BONN",
+          "river_km": 654.92,
+          "deck_bottom_elev_m": 55.2,
+          "required_safety_margin_m": 0.5,
+          "navigable_span_width_m": 45
+        }
+      ],
+      "locks": [],
+      "anchorages": [
+        {
+          "anchorage_id": "ANC_DE_BONN",
+          "reach_id": "DE_BONN",
+          "km_start": 654.58,
+          "km_end": 654.72,
+          "max_berths": 3,
+          "hazmat_allowed": false
+        }
+      ]
+    },
+    "version_events": [],
+    "lock_queue_snapshots": [],
+    "hydromet_timeseries": [
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.343,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T00:00:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      },
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.343,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T00:15:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      },
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.333,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T00:30:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      },
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.333,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T00:45:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      },
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.333,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T01:00:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      }
+    ],
+    "weather_alerts": [],
+    "regulation_clauses": [],
+    "navigation_notices": [],
+    "notice_events": []
+  },
+  {
+    "scenario_id": "RB_SCN_0002",
+    "snapshot_version": "phase2a-data-v1",
+    "as_of_utc": "2026-12-19T01:47:00Z",
+    "region": "Bonn",
+    "corridor_id": "CORR_RHEIN",
+    "reach_id": "DE_BONN",
+    "window": {
+      "start_utc": "2026-12-19T00:00:00Z",
+      "end_utc": "2026-12-19T04:00:00Z"
+    },
+    "origins": {
+      "traffic": "fully_synthetic",
+      "topology": "synthetic_parameters",
+      "queue": "missing",
+      "forecast": "missing",
+      "hydrology": "de_pegel"
+    },
+    "ais_tracks": {
+      "scenario_id": "RB_SCN_0002",
+      "snapshot_version": "phase2a-data-v1",
+      "anonymization_policy": {
+        "vessel_id_mode": "scenario_scoped_random_pseudonym",
+        "data_origin": "fully_synthetic",
+        "timestamp_shifted": false,
+        "pii_stripped": true
+      },
+      "vessels": [
+        {
+          "vessel_id": "VES_63a2d30af275b33a",
+          "static_versions": [
+            {
+              "version_id": "VES_63a2d30af275b33a_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:57:00Z",
+              "available_at_utc": "2026-12-19T00:57:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "downstream",
+              "declared_dest_node": "N_DOWN",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:42:00Z",
+              "available_at_utc": "2026-12-19T01:43:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.011257636,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 654.64,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:43:30Z",
+              "available_at_utc": "2026-12-19T01:44:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.013919511,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 654.93632,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:45:00Z",
+              "available_at_utc": "2026-12-19T01:46:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.016581387,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 655.23264,
+              "cross_track_offset_m": 8.0
+            }
+          ]
+        },
+        {
+          "vessel_id": "VES_ea51d8e750895388",
+          "static_versions": [
+            {
+              "version_id": "VES_ea51d8e750895388_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:57:00Z",
+              "available_at_utc": "2026-12-19T00:57:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "upstream",
+              "declared_dest_node": "N_UP",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:42:00Z",
+              "available_at_utc": "2026-12-19T01:43:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.018264463,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 655.42,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:43:30Z",
+              "available_at_utc": "2026-12-19T01:44:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.015186669,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 655.07738,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:45:00Z",
+              "available_at_utc": "2026-12-19T01:46:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.012108875,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 654.73476,
+              "cross_track_offset_m": -8.0
+            }
+          ]
+        }
+      ],
+      "version_events": []
+    },
+    "waterway_topology": {
+      "version_id": "TOPO_RB_SCN_0002",
+      "version_seq": 1,
+      "status": "active",
+      "observed_at_utc": "2026-12-19T00:47:00Z",
+      "available_at_utc": "2026-12-19T00:47:00Z",
+      "clock_source": "synthetic_delay",
+      "topology_version": "TOPO_RB_SCN_0002",
+      "datum_name": "NHN",
+      "effective_from_utc": "2026-12-19T00:47:00Z",
+      "effective_to_utc": null,
+      "nodes": [
+        {
+          "node_id": "N_UP"
+        },
+        {
+          "node_id": "N_DOWN"
+        }
+      ],
+      "reaches": [
+        {
+          "reach_id": "DE_BONN",
+          "km_start": 654.5,
+          "km_end": 655.5,
+          "upstream_node_id": "N_UP",
+          "downstream_node_id": "N_DOWN",
+          "maintained_depth_m": 4.6,
+          "reference_zero_level_datum_m": 45.2,
+          "zone_type": "traffic_lane"
+        }
+      ],
+      "bridges": [
+        {
+          "bridge_id": "BRIDGE_DE_BONN",
+          "reach_id": "DE_BONN",
+          "river_km": 654.92,
+          "deck_bottom_elev_m": 55.2,
+          "required_safety_margin_m": 0.5,
+          "navigable_span_width_m": 45
+        }
+      ],
+      "locks": [],
+      "anchorages": [
+        {
+          "anchorage_id": "ANC_DE_BONN",
+          "reach_id": "DE_BONN",
+          "km_start": 654.58,
+          "km_end": 654.72,
+          "max_berths": 3,
+          "hazmat_allowed": false
+        }
+      ]
+    },
+    "version_events": [],
+    "lock_queue_snapshots": [],
+    "hydromet_timeseries": [
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.343,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T00:00:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      },
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.343,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T00:15:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      },
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.333,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T00:30:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      },
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.333,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T00:45:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      },
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.333,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T01:00:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      }
+    ],
+    "weather_alerts": [],
+    "regulation_clauses": [],
+    "navigation_notices": [],
+    "notice_events": []
+  },
+  {
+    "scenario_id": "RB_SCN_0003",
+    "snapshot_version": "phase2a-data-v1",
+    "as_of_utc": "2026-12-19T01:48:00Z",
+    "region": "Bonn",
+    "corridor_id": "CORR_RHEIN",
+    "reach_id": "DE_BONN",
+    "window": {
+      "start_utc": "2026-12-19T00:00:00Z",
+      "end_utc": "2026-12-19T04:00:00Z"
+    },
+    "origins": {
+      "traffic": "fully_synthetic",
+      "topology": "synthetic_parameters",
+      "queue": "missing",
+      "forecast": "missing",
+      "hydrology": "de_pegel"
+    },
+    "ais_tracks": {
+      "scenario_id": "RB_SCN_0003",
+      "snapshot_version": "phase2a-data-v1",
+      "anonymization_policy": {
+        "vessel_id_mode": "scenario_scoped_random_pseudonym",
+        "data_origin": "fully_synthetic",
+        "timestamp_shifted": false,
+        "pii_stripped": true
+      },
+      "vessels": [
+        {
+          "vessel_id": "VES_e30a8c4f18341263",
+          "static_versions": [
+            {
+              "version_id": "VES_e30a8c4f18341263_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:58:00Z",
+              "available_at_utc": "2026-12-19T00:58:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "downstream",
+              "declared_dest_node": "N_DOWN",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:43:00Z",
+              "available_at_utc": "2026-12-19T01:44:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.011257636,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 654.64,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:44:30Z",
+              "available_at_utc": "2026-12-19T01:45:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.013919511,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 654.93632,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:46:00Z",
+              "available_at_utc": "2026-12-19T01:47:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.016581387,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 655.23264,
+              "cross_track_offset_m": 8.0
+            }
+          ]
+        },
+        {
+          "vessel_id": "VES_5a970e32e1899d01",
+          "static_versions": [
+            {
+              "version_id": "VES_5a970e32e1899d01_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:58:00Z",
+              "available_at_utc": "2026-12-19T00:58:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "upstream",
+              "declared_dest_node": "N_UP",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:43:00Z",
+              "available_at_utc": "2026-12-19T01:44:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.018264463,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 655.42,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:44:30Z",
+              "available_at_utc": "2026-12-19T01:45:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.015186669,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 655.07738,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:46:00Z",
+              "available_at_utc": "2026-12-19T01:47:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.012108875,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 654.73476,
+              "cross_track_offset_m": -8.0
+            }
+          ]
+        }
+      ],
+      "version_events": []
+    },
+    "waterway_topology": {
+      "version_id": "TOPO_RB_SCN_0003",
+      "version_seq": 1,
+      "status": "active",
+      "observed_at_utc": "2026-12-19T00:48:00Z",
+      "available_at_utc": "2026-12-19T00:48:00Z",
+      "clock_source": "synthetic_delay",
+      "topology_version": "TOPO_RB_SCN_0003",
+      "datum_name": "NHN",
+      "effective_from_utc": "2026-12-19T00:48:00Z",
+      "effective_to_utc": null,
+      "nodes": [
+        {
+          "node_id": "N_UP"
+        },
+        {
+          "node_id": "N_DOWN"
+        }
+      ],
+      "reaches": [
+        {
+          "reach_id": "DE_BONN",
+          "km_start": 654.5,
+          "km_end": 655.5,
+          "upstream_node_id": "N_UP",
+          "downstream_node_id": "N_DOWN",
+          "maintained_depth_m": 4.6,
+          "reference_zero_level_datum_m": 45.2,
+          "zone_type": "traffic_lane"
+        }
+      ],
+      "bridges": [
+        {
+          "bridge_id": "BRIDGE_DE_BONN",
+          "reach_id": "DE_BONN",
+          "river_km": 654.92,
+          "deck_bottom_elev_m": 55.2,
+          "required_safety_margin_m": 0.5,
+          "navigable_span_width_m": 45
+        }
+      ],
+      "locks": [],
+      "anchorages": [
+        {
+          "anchorage_id": "ANC_DE_BONN",
+          "reach_id": "DE_BONN",
+          "km_start": 654.58,
+          "km_end": 654.72,
+          "max_berths": 3,
+          "hazmat_allowed": false
+        }
+      ]
+    },
+    "version_events": [],
+    "lock_queue_snapshots": [],
+    "hydromet_timeseries": [
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.343,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T00:00:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      },
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.343,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T00:15:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      },
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.333,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T00:30:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      },
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.333,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T00:45:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      },
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.333,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T01:00:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      }
+    ],
+    "weather_alerts": [],
+    "regulation_clauses": [],
+    "navigation_notices": [],
+    "notice_events": []
+  },
+  {
+    "scenario_id": "RB_SCN_0004",
+    "snapshot_version": "phase2a-data-v1",
+    "as_of_utc": "2026-12-19T01:45:00Z",
+    "region": "Bonn",
+    "corridor_id": "CORR_RHEIN",
+    "reach_id": "DE_BONN",
+    "window": {
+      "start_utc": "2026-12-19T00:00:00Z",
+      "end_utc": "2026-12-19T04:00:00Z"
+    },
+    "origins": {
+      "traffic": "fully_synthetic",
+      "topology": "synthetic_parameters",
+      "queue": "missing",
+      "forecast": "missing",
+      "hydrology": "de_pegel"
+    },
+    "ais_tracks": {
+      "scenario_id": "RB_SCN_0004",
+      "snapshot_version": "phase2a-data-v1",
+      "anonymization_policy": {
+        "vessel_id_mode": "scenario_scoped_random_pseudonym",
+        "data_origin": "fully_synthetic",
+        "timestamp_shifted": false,
+        "pii_stripped": true
+      },
+      "vessels": [
+        {
+          "vessel_id": "VES_47bddf7ec34827c0",
+          "static_versions": [
+            {
+              "version_id": "VES_47bddf7ec34827c0_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:55:00Z",
+              "available_at_utc": "2026-12-19T00:55:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "downstream",
+              "declared_dest_node": "N_DOWN",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:40:00Z",
+              "available_at_utc": "2026-12-19T01:41:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.011257636,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 654.64,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:41:30Z",
+              "available_at_utc": "2026-12-19T01:42:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.013919511,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 654.93632,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:43:00Z",
+              "available_at_utc": "2026-12-19T01:44:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.016581387,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 655.23264,
+              "cross_track_offset_m": 8.0
+            }
+          ]
+        },
+        {
+          "vessel_id": "VES_7b3449a1918e63c7",
+          "static_versions": [
+            {
+              "version_id": "VES_7b3449a1918e63c7_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:55:00Z",
+              "available_at_utc": "2026-12-19T00:55:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "upstream",
+              "declared_dest_node": "N_UP",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:40:00Z",
+              "available_at_utc": "2026-12-19T01:41:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.018264463,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 655.42,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:41:30Z",
+              "available_at_utc": "2026-12-19T01:42:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.015186669,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 655.07738,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:43:00Z",
+              "available_at_utc": "2026-12-19T01:44:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.012108875,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "DE_BONN",
+              "river_km": 654.73476,
+              "cross_track_offset_m": -8.0
+            }
+          ]
+        }
+      ],
+      "version_events": []
+    },
+    "waterway_topology": {
+      "version_id": "TOPO_RB_SCN_0004",
+      "version_seq": 1,
+      "status": "active",
+      "observed_at_utc": "2026-12-19T00:45:00Z",
+      "available_at_utc": "2026-12-19T00:45:00Z",
+      "clock_source": "synthetic_delay",
+      "topology_version": "TOPO_RB_SCN_0004",
+      "datum_name": "NHN",
+      "effective_from_utc": "2026-12-19T00:45:00Z",
+      "effective_to_utc": null,
+      "nodes": [
+        {
+          "node_id": "N_UP"
+        },
+        {
+          "node_id": "N_DOWN"
+        }
+      ],
+      "reaches": [
+        {
+          "reach_id": "DE_BONN",
+          "km_start": 654.5,
+          "km_end": 655.5,
+          "upstream_node_id": "N_UP",
+          "downstream_node_id": "N_DOWN",
+          "maintained_depth_m": 4.6,
+          "reference_zero_level_datum_m": 45.2,
+          "zone_type": "traffic_lane"
+        }
+      ],
+      "bridges": [
+        {
+          "bridge_id": "BRIDGE_DE_BONN",
+          "reach_id": "DE_BONN",
+          "river_km": 654.92,
+          "deck_bottom_elev_m": 55.2,
+          "required_safety_margin_m": 0.5,
+          "navigable_span_width_m": 45
+        }
+      ],
+      "locks": [],
+      "anchorages": [
+        {
+          "anchorage_id": "ANC_DE_BONN",
+          "reach_id": "DE_BONN",
+          "km_start": 654.58,
+          "km_end": 654.72,
+          "max_berths": 3,
+          "hazmat_allowed": false
+        }
+      ]
+    },
+    "version_events": [],
+    "lock_queue_snapshots": [],
+    "hydromet_timeseries": [
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.343,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T00:00:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      },
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.343,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T00:15:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      },
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.333,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T00:30:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      },
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.333,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T00:45:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      },
+      {
+        "station_id": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+        "reach_id": "DE_BONN",
+        "datum_name": "NHN",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 42.713,
+        "water_level_datum_m": 45.333,
+        "water_level_uncertainty_m": null,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": null,
+        "visibility_source": null,
+        "wind_speed_mps": null,
+        "data_quality_status": "suspect",
+        "observed_at_utc": "2026-12-19T01:00:00Z",
+        "available_at_utc": "2026-12-19T01:13:55Z",
+        "clock_source": "post_hoc_archived"
+      }
+    ],
+    "weather_alerts": [],
+    "regulation_clauses": [],
+    "navigation_notices": [],
+    "notice_events": []
+  }
+]

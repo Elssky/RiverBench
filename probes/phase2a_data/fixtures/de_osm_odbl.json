@@ -1,0 +1,22 @@
+{
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution_url": "https://www.openstreetmap.org/copyright",
+  "description": "Bonn reach. Exact-name deduplication and feature categories only. Geometry omitted.",
+  "reach_id": "DE_BONN",
+  "features": [
+    {
+      "feature": "bridge",
+      "name": "Kennedybrücke",
+      "source_asset_id": "de_osm_bbox",
+      "available_at_utc": "2026-12-19T01:16:09Z"
+    },
+    {
+      "feature": "river",
+      "name": "Rhein",
+      "source_asset_id": "de_osm_bbox",
+      "available_at_utc": "2026-12-19T01:16:09Z"
+    }
+  ]
+}

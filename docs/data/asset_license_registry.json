@@ -1,0 +1,1637 @@
+{
+  "version": "phase2a-data-v1",
+  "assets": [
+    {
+      "asset_id": "DE_ELWIS",
+      "license": "GeoNutzV §§ 2–3",
+      "official_basis_urls": [
+        "https://www.elwis.de/DE/dynamisch/IENC/",
+        "https://www.gesetze-im-internet.de/geonutzv/__2.html",
+        "https://www.gesetze-im-internet.de/geonutzv/__3.html"
+      ],
+      "redistributable_in_repo": false,
+      "transformation": "WSV Rhein package and target-cell edition recorded. No chart values or geometry copied; chart-level third-party rights remain unresolved.",
+      "outbound_scan_status": "server_only_no_payload_release",
+      "repository_slices": [],
+      "fetch_attempts": [
+        {
+          "asset_id": "de_ienc_index",
+          "url": "https://www.elwis.de/DE/dynamisch/IENC/",
+          "final_url": "https://www.elwis.de/DE/dynamisch/IENC/",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "de_ienc_module",
+          "url": "https://www.elwis.de/DE/dynamisch/IENC/Download?file=WW31_2026-06-14_310_866",
+          "final_url": "https://www.elwis.de/DE/dynamisch/IENC/Download?file=WW31_2026-06-14_310_866",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "de_ienc",
+          "url": "https://www.elwis.de/DE/dynamisch/IENC/File:WW31_2026-06-14_310_866:%20Rhein",
+          "final_url": "https://www.elwis.de/DE/dynamisch/IENC/File:WW31_2026-06-14_310_866:%20Rhein",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "de_ienc_index",
+          "url": "https://www.elwis.de/DE/dynamisch/IENC/",
+          "final_url": "https://www.elwis.de/DE/dynamisch/IENC/",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:04Z",
+          "fetched_at_utc": "2026-12-19T01:12:06Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "text/html; charset=UTF-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/de_ienc_index.html",
+            "bytes": 71341,
+            "sha256": "7acd36b4fa7291c930dd1a364bdba82c7e7bd33e95dd55d6a9dae3ecafbc8844"
+          },
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "de_ienc_module",
+          "url": "https://www.elwis.de/DE/dynamisch/IENC/Download?file=WW31_2026-06-14_310_866",
+          "final_url": "https://www.elwis.de/DE/dynamisch/IENC/Download?file=WW31_2026-06-14_310_866",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:04Z",
+          "fetched_at_utc": "2026-12-19T01:12:09Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "text/html; charset=UTF-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/de_ienc_module.html",
+            "bytes": 55107,
+            "sha256": "0c6e9743a51f5762fa580836ea4edf31183aa56f007e0b9b676fae2169c73fb3"
+          },
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "de_ienc",
+          "url": "https://www.elwis.de/DE/dynamisch/IENC/File:WW31_2026-06-14_310_866:%20Rhein",
+          "final_url": "https://www.elwis.de/DE/dynamisch/IENC/File:WW31_2026-06-14_310_866:%20Rhein",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:16Z",
+          "fetched_at_utc": "2026-12-19T01:12:18Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "text/html; charset=UTF-8",
+          "error": "Response did not match expected content type or signature.",
+          "file": null,
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "de_ienc_module",
+          "url": "https://www.elwis.de/DE/dynamisch/IENC/Download?file=WW31_2026-07-30_310_866",
+          "final_url": "https://www.elwis.de/DE/dynamisch/IENC/Download?file=WW31_2026-07-30_310_866",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:13:54Z",
+          "fetched_at_utc": "2026-12-19T01:13:55Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "text/html; charset=UTF-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219c/de_ienc_module.html",
+            "bytes": 55107,
+            "sha256": "6cdaebf5453dd405b787db02df5704c65bba2f0cd46371f2cd472527b31aa785"
+          },
+          "capture": "20261219c"
+        },
+        {
+          "asset_id": "de_ienc",
+          "url": "https://www.elwis.de/DE/dynamisch/IENC/File:WW31_2026-07-30_310_866:%20Rhein",
+          "final_url": "https://www.elwis.de/DE/dynamisch/IENC/File:WW31_2026-07-30_310_866:%20Rhein",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:13:54Z",
+          "fetched_at_utc": "2026-12-19T01:14:34Z",
+          "http_status": 200,
+          "curl_exit": 28,
+          "content_type": "application/zip",
+          "error": "curl: (28) Operation timed out after 40000 milliseconds with 3915298 bytes received",
+          "file": null,
+          "capture": "20261219c"
+        },
+        {
+          "asset_id": "de_ienc",
+          "url": "https://www.elwis.de/DE/dynamisch/IENC/File:WW31_2026-07-30_310_866:%20Rhein",
+          "final_url": "https://www.elwis.de/DE/dynamisch/IENC/File:WW31_2026-07-30_310_866:%20Rhein",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:15:43Z",
+          "fetched_at_utc": "2026-12-19T01:17:57Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/zip",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219e/de_ienc.zip",
+            "bytes": 14915041,
+            "sha256": "e440112ec47ecc5306c41b4b1e801dc1277758b6718814d622d0bc47b7bc09e7"
+          },
+          "capture": "20261219e"
+        }
+      ]
+    },
+    {
+      "asset_id": "DE_PEGEL",
+      "license": "DL-DE->Zero-2.0",
+      "official_basis_urls": [
+        "https://www.wasserstaende.de/webservice/dokuRestapi",
+        "https://www.wasserstaende.de/webservice/guideRestapi",
+        "https://www.govdata.de/dl-de/zero-2-0"
+      ],
+      "redistributable_in_repo": true,
+      "transformation": "WSV Bonn W, keep timestamps and water level; cm to m and +42.713 m NHN, discard contact and station geometry.",
+      "outbound_scan_status": "passed_for_listed_repo_files",
+      "repository_slices": [
+        {
+          "path": "probes/phase2a_data/fixtures/de.json",
+          "bytes": 42107,
+          "sha256": "18eda03537e79bdf9e7f3fe151827e4d7b03d92ce02993e967b1af3d09887770",
+          "outbound_scan": {
+            "mmsi_patterns": 0,
+            "confidential_markers_or_fields": 0,
+            "local_paths": 0,
+            "coordinate_risks": 0,
+            "hidden_fields": 0,
+            "utc_errors": 0,
+            "credentials": 0
+          }
+        }
+      ],
+      "fetch_attempts": [
+        {
+          "asset_id": "de_station",
+          "url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/BONN.json?includeTimeseries=true",
+          "final_url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/BONN.json?includeTimeseries=true",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "de_datum",
+          "url": "https://pegelonline.wsv.de/gast/stammdaten?pegelnr=2710080",
+          "final_url": "https://pegelonline.wsv.de/gast/stammdaten?pegelnr=2710080",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "de_pegel",
+          "url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/BONN/W/measurements.json?start=2026-12-18T00%3A00%3A00Z&end=2026-12-18T23%3A59%3A59Z",
+          "final_url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/BONN/W/measurements.json?start=2026-12-18T00%3A00%3A00Z&end=2026-12-18T23%3A59%3A59Z",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "de_pegel_window",
+          "url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/BONN/W/measurements.json?start=2026-11-01T00%3A00%3A00Z&end=2026-12-18T23%3A59%3A59Z",
+          "final_url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/BONN/W/measurements.json?start=2026-11-01T00%3A00%3A00Z&end=2026-12-18T23%3A59%3A59Z",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "de_pegel_old",
+          "url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/BONN/W/measurements.json?start=2026-11-01T00%3A00%3A00Z&end=2026-11-02T00%3A00%3A00Z",
+          "final_url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/BONN/W/measurements.json?start=2026-11-01T00%3A00%3A00Z&end=2026-11-02T00%3A00%3A00Z",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "de_station",
+          "url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/BONN.json?includeTimeseries=true",
+          "final_url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/BONN.json?includeTimeseries=true",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:04Z",
+          "fetched_at_utc": "2026-12-19T01:12:06Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/json;charset=UTF-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/de_station.json",
+            "bytes": 717,
+            "sha256": "3d397b48414a6a601da8d4cbba29abd9a0067033aee0764b1eac5a78698cf83d"
+          },
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "de_datum",
+          "url": "https://pegelonline.wsv.de/gast/stammdaten?pegelnr=2710080",
+          "final_url": "https://pegelonline.wsv.de/gast/stammdaten?pegelnr=2710080",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:04Z",
+          "fetched_at_utc": "2026-12-19T01:12:07Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "text/html;charset=UTF-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/de_datum.html",
+            "bytes": 22477,
+            "sha256": "8181dbd56cc5294eeb9d5b510077583c8f7cfc82fdb00e51969d885cad4eeaa2"
+          },
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "de_pegel",
+          "url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/BONN/W/measurements.json?start=2026-12-19T00%3A00%3A00Z&end=2026-12-19T23%3A59%3A59Z",
+          "final_url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/BONN/W/measurements.json?start=2026-12-19T00%3A00%3A00Z&end=2026-12-19T23%3A59%3A59Z",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:04Z",
+          "fetched_at_utc": "2026-12-19T01:12:07Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/json;charset=UTF-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/de_pegel.json",
+            "bytes": 372,
+            "sha256": "398f7bd62e12bb94dc21d8f5a3f279f12d2218a645eda46921122839f140fc20"
+          },
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "de_pegel_window",
+          "url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/BONN/W/measurements.json?start=2026-11-01T00%3A00%3A00Z&end=2026-12-19T23%3A59%3A59Z",
+          "final_url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/BONN/W/measurements.json?start=2026-11-01T00%3A00%3A00Z&end=2026-12-19T23%3A59%3A59Z",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:04Z",
+          "fetched_at_utc": "2026-12-19T01:12:08Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/json;charset=UTF-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/de_pegel_window.json",
+            "bytes": 227922,
+            "sha256": "f26cdaae857f06df299023e57b6fc46aca1049e71d3203873391a8030848ce97"
+          },
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "de_pegel_old",
+          "url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/BONN/W/measurements.json?start=2026-11-01T00%3A00%3A00Z&end=2026-11-02T00%3A00%3A00Z",
+          "final_url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/BONN/W/measurements.json?start=2026-11-01T00%3A00%3A00Z&end=2026-11-02T00%3A00%3A00Z",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:04Z",
+          "fetched_at_utc": "2026-12-19T01:12:06Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/json;charset=UTF-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/de_pegel_old.json",
+            "bytes": 2,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "de_pegel",
+          "url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/593647aa-9fea-43ec-a7d6-6476a76ae868/W/measurements.json?start=2026-12-19T00%3A00%3A00Z&end=2026-12-19T23%3A59%3A59Z",
+          "final_url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/593647aa-9fea-43ec-a7d6-6476a76ae868/W/measurements.json?start=2026-12-19T00%3A00%3A00Z&end=2026-12-19T23%3A59%3A59Z",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:13:54Z",
+          "fetched_at_utc": "2026-12-19T01:13:55Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/json;charset=UTF-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219c/de_pegel.json",
+            "bytes": 372,
+            "sha256": "398f7bd62e12bb94dc21d8f5a3f279f12d2218a645eda46921122839f140fc20"
+          },
+          "capture": "20261219c"
+        },
+        {
+          "asset_id": "de_pegel_window",
+          "url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/593647aa-9fea-43ec-a7d6-6476a76ae868/W/measurements.json?start=2026-11-01T00%3A00%3A00Z&end=2026-12-19T23%3A59%3A59Z",
+          "final_url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/593647aa-9fea-43ec-a7d6-6476a76ae868/W/measurements.json?start=2026-11-01T00%3A00%3A00Z&end=2026-12-19T23%3A59%3A59Z",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:13:54Z",
+          "fetched_at_utc": "2026-12-19T01:13:56Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/json;charset=UTF-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219c/de_pegel_window.json",
+            "bytes": 227922,
+            "sha256": "f26cdaae857f06df299023e57b6fc46aca1049e71d3203873391a8030848ce97"
+          },
+          "capture": "20261219c"
+        },
+        {
+          "asset_id": "de_pegel_old",
+          "url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/593647aa-9fea-43ec-a7d6-6476a76ae868/W/measurements.json?start=2026-11-01T00%3A00%3A00Z&end=2026-11-02T00%3A00%3A00Z",
+          "final_url": "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/593647aa-9fea-43ec-a7d6-6476a76ae868/W/measurements.json?start=2026-11-01T00%3A00%3A00Z&end=2026-11-02T00%3A00%3A00Z",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:13:54Z",
+          "fetched_at_utc": "2026-12-19T01:13:55Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/json;charset=UTF-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219c/de_pegel_old.json",
+            "bytes": 2,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "capture": "20261219c"
+        }
+      ]
+    },
+    {
+      "asset_id": "DE_OSM",
+      "license": "ODbL 1.0",
+      "official_basis_urls": [
+        "https://www.openstreetmap.org/copyright",
+        "https://opendatacommons.org/licenses/odbl/1-0/"
+      ],
+      "redistributable_in_repo": true,
+      "transformation": "Separate attributed ODbL file with deduplicated names and categories. Discard IDs, editors, tags and geometry.",
+      "outbound_scan_status": "passed_for_listed_repo_files",
+      "repository_slices": [
+        {
+          "path": "probes/phase2a_data/fixtures/de_osm_odbl.json",
+          "bytes": 670,
+          "sha256": "0612e474a78b5863c9f98a6696da58f6da53edfcb8a206bbe71afcd3de553453",
+          "outbound_scan": {
+            "mmsi_patterns": 0,
+            "confidential_markers_or_fields": 0,
+            "local_paths": 0,
+            "coordinate_risks": 0,
+            "hidden_fields": 0,
+            "utc_errors": 0,
+            "credentials": 0
+          }
+        }
+      ],
+      "fetch_attempts": [
+        {
+          "asset_id": "de_osm",
+          "url": "https://overpass.kumi.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28way%5B%22waterway%22%3D%22river%22%5D%5B%22name%22%3D%22Rhein%22%5D%2850.729%2C7.098%2C50.744%2C7.121%29%3Bway%5B%22bridge%22%5D%5B%22name%22~%22Kennedy%22%5D%2850.729%2C7.098%2C50.744%2C7.121%29%3B%29%3Bout+tags%3B",
+          "final_url": "https://overpass.kumi.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28way%5B%22waterway%22%3D%22river%22%5D%5B%22name%22%3D%22Rhein%22%5D%2850.729%2C7.098%2C50.744%2C7.121%29%3Bway%5B%22bridge%22%5D%5B%22name%22~%22Kennedy%22%5D%2850.729%2C7.098%2C50.744%2C7.121%29%3B%29%3Bout+tags%3B",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "de_osm_alt",
+          "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28way%5B%22waterway%22%3D%22river%22%5D%5B%22name%22%3D%22Rhein%22%5D%2850.729%2C7.098%2C50.744%2C7.121%29%3Bway%5B%22bridge%22%5D%5B%22name%22~%22Kennedy%22%5D%2850.729%2C7.098%2C50.744%2C7.121%29%3B%29%3Bout+tags%3B",
+          "final_url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28way%5B%22waterway%22%3D%22river%22%5D%5B%22name%22%3D%22Rhein%22%5D%2850.729%2C7.098%2C50.744%2C7.121%29%3Bway%5B%22bridge%22%5D%5B%22name%22~%22Kennedy%22%5D%2850.729%2C7.098%2C50.744%2C7.121%29%3B%29%3Bout+tags%3B",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "de_osm",
+          "url": "https://overpass.kumi.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28way%5B%22waterway%22%3D%22river%22%5D%5B%22name%22%3D%22Rhein%22%5D%2850.729%2C7.098%2C50.744%2C7.121%29%3Bway%5B%22bridge%22%5D%5B%22name%22~%22Kennedy%22%5D%2850.729%2C7.098%2C50.744%2C7.121%29%3B%29%3Bout+tags%3B",
+          "final_url": "https://overpass.kumi.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28way%5B%22waterway%22%3D%22river%22%5D%5B%22name%22%3D%22Rhein%22%5D%2850.729%2C7.098%2C50.744%2C7.121%29%3Bway%5B%22bridge%22%5D%5B%22name%22~%22Kennedy%22%5D%2850.729%2C7.098%2C50.744%2C7.121%29%3B%29%3Bout+tags%3B",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:04Z",
+          "fetched_at_utc": "2026-12-19T01:12:08Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Couldn't connect to server",
+          "file": null,
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "de_osm_alt",
+          "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28way%5B%22waterway%22%3D%22river%22%5D%5B%22name%22%3D%22Rhein%22%5D%2850.729%2C7.098%2C50.744%2C7.121%29%3Bway%5B%22bridge%22%5D%5B%22name%22~%22Kennedy%22%5D%2850.729%2C7.098%2C50.744%2C7.121%29%3B%29%3Bout+tags%3B",
+          "final_url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3B%28way%5B%22waterway%22%3D%22river%22%5D%5B%22name%22%3D%22Rhein%22%5D%2850.729%2C7.098%2C50.744%2C7.121%29%3Bway%5B%22bridge%22%5D%5B%22name%22~%22Kennedy%22%5D%2850.729%2C7.098%2C50.744%2C7.121%29%3B%29%3Bout+tags%3B",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:06Z",
+          "fetched_at_utc": "2026-12-19T01:12:07Z",
+          "http_status": 502,
+          "curl_exit": 0,
+          "content_type": "text/plain",
+          "error": "HTTP 502",
+          "file": null,
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "de_osm_bbox",
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=7.105,50.735,7.115,50.741",
+          "final_url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=7.105,50.735,7.115,50.741",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:13:54Z",
+          "fetched_at_utc": "2026-12-19T01:13:58Z",
+          "http_status": null,
+          "curl_exit": 28,
+          "content_type": null,
+          "error": "curl: (28) Failed to connect to api.openstreetmap.org port 443 after 4241 ms: Connection timed out",
+          "file": null,
+          "capture": "20261219c"
+        },
+        {
+          "asset_id": "de_osm_coffee",
+          "url": "https://overpass.private.coffee/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A20%5D%3B%28way%5B%22waterway%22%3D%22river%22%5D%5B%22name%22%3D%22Rhein%22%5D%2850.735%2C7.105%2C50.741%2C7.115%29%3Bway%5B%22bridge%22%5D%5B%22name%22~%22Kennedy%22%5D%2850.735%2C7.105%2C50.741%2C7.115%29%3B%29%3Bout+tags%3B",
+          "final_url": "https://overpass.private.coffee/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A20%5D%3B%28way%5B%22waterway%22%3D%22river%22%5D%5B%22name%22%3D%22Rhein%22%5D%2850.735%2C7.105%2C50.741%2C7.115%29%3Bway%5B%22bridge%22%5D%5B%22name%22~%22Kennedy%22%5D%2850.735%2C7.105%2C50.741%2C7.115%29%3B%29%3Bout+tags%3B",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:13:54Z",
+          "fetched_at_utc": "2026-12-19T01:13:55Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "text/html; charset=utf-8",
+          "error": "Response did not match expected content type or signature.",
+          "file": null,
+          "capture": "20261219d"
+        },
+        {
+          "asset_id": "de_osm_www",
+          "url": "https://www.openstreetmap.org/api/0.6/map.json?bbox=7.105,50.735,7.115,50.741",
+          "final_url": "https://www.openstreetmap.org/api/0.6/map.json?bbox=7.105,50.735,7.115,50.741",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:13:54Z",
+          "fetched_at_utc": "2026-12-19T01:13:58Z",
+          "http_status": null,
+          "curl_exit": 28,
+          "content_type": null,
+          "error": "curl: (28) Failed to connect to www.openstreetmap.org port 443 after 4314 ms: Connection timed out",
+          "file": null,
+          "capture": "20261219d"
+        },
+        {
+          "asset_id": "de_osm_bbox",
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=7.105,50.735,7.115,50.741",
+          "final_url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=7.105,50.735,7.115,50.741",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:16:05Z",
+          "fetched_at_utc": "2026-12-19T01:16:09Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/json; charset=utf-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219f/de_osm_bbox.json",
+            "bytes": 3109205,
+            "sha256": "39f0f557f113ec41f100777e42a87a59900af3f832bd30d02080e5fe3e7d3d2b"
+          },
+          "capture": "20261219f"
+        }
+      ]
+    },
+    {
+      "asset_id": "US_LPMS",
+      "license": "US federal official-work rule subject to provenance and third-party rights",
+      "official_basis_urls": [
+        "https://data.defense.gov/Featured-API/",
+        "https://www.iwr.usace.army.mil/About/Technical-Centers/NDC-Navigation-and-Civil-Works-Decision-Support/NDC-Locks/",
+        "https://www.govinfo.gov/link/uscode/17/105"
+      ],
+      "redistributable_in_repo": false,
+      "transformation": "Only public pages and potential aggregate data fetched. Queue endpoint used HEAD only. No landed aggregates or vessel records admitted.",
+      "outbound_scan_status": "server_only_no_payload_release",
+      "repository_slices": [],
+      "fetch_attempts": [
+        {
+          "asset_id": "us_lpms",
+          "url": "https://ndc.ops.usace.army.mil/ords/f?p=108:1",
+          "final_url": "https://ndc.ops.usace.army.mil/ords/f?p=108:1",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "us_lpms_queue",
+          "url": "https://corpslocks.usace.army.mil/lpwb/xml.lockqueue?in_river=OH&in_lock=37",
+          "final_url": "https://corpslocks.usace.army.mil/lpwb/xml.lockqueue?in_river=OH&in_lock=37",
+          "method": "HEAD",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "us_lpms_tonnage",
+          "url": "https://corpslocks.usace.army.mil/lpwb/xml.tonnage?in_river=OH&in_lock=37",
+          "final_url": "https://corpslocks.usace.army.mil/lpwb/xml.tonnage?in_river=OH&in_lock=37",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "us_markland",
+          "url": "https://www.lrd.usace.army.mil/Missions/Projects/Article/3638563/markland-locks-and-dam/",
+          "final_url": "https://www.lrd.usace.army.mil/Missions/Projects/Article/3638563/markland-locks-and-dam/",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "us_lpms",
+          "url": "https://ndc.ops.usace.army.mil/ords/f?p=108:1",
+          "final_url": "https://ndc.ops.usace.army.mil/ords/f?p=108:1",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:06Z",
+          "fetched_at_utc": "2026-12-19T01:12:11Z",
+          "http_status": null,
+          "curl_exit": 6,
+          "content_type": null,
+          "error": "curl: (6) Could not resolve host: ndc.ops.usace.army.mil",
+          "file": null,
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "us_lpms_queue",
+          "url": "https://corpslocks.usace.army.mil/lpwb/xml.lockqueue?in_river=OH&in_lock=37",
+          "final_url": "https://corpslocks.usace.army.mil/lpwb/xml.lockqueue?in_river=OH&in_lock=37",
+          "method": "HEAD",
+          "started_at_utc": "2026-12-19T01:12:06Z",
+          "fetched_at_utc": "2026-12-19T01:12:11Z",
+          "http_status": null,
+          "curl_exit": 6,
+          "content_type": null,
+          "error": "curl: (6) Could not resolve host: corpslocks.usace.army.mil",
+          "file": null,
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "us_lpms_tonnage",
+          "url": "https://corpslocks.usace.army.mil/lpwb/xml.tonnage?in_river=OH&in_lock=37",
+          "final_url": "https://corpslocks.usace.army.mil/lpwb/xml.tonnage?in_river=OH&in_lock=37",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:07Z",
+          "fetched_at_utc": "2026-12-19T01:12:12Z",
+          "http_status": null,
+          "curl_exit": 6,
+          "content_type": null,
+          "error": "curl: (6) Could not resolve host: corpslocks.usace.army.mil",
+          "file": null,
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "us_markland",
+          "url": "https://www.lrd.usace.army.mil/Missions/Projects/Article/3638563/markland-locks-and-dam/",
+          "final_url": "https://www.lrd.usace.army.mil/Missions/Projects/Article/3638563/markland-locks-and-dam/",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:07Z",
+          "fetched_at_utc": "2026-12-19T01:12:12Z",
+          "http_status": null,
+          "curl_exit": 6,
+          "content_type": null,
+          "error": "curl: (6) Could not resolve host: www.lrd.usace.army.mil",
+          "file": null,
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "us_lpms_catalog",
+          "url": "https://catalog.data.gov/dataset/corps-locks",
+          "final_url": "https://catalog.data.gov/dataset/corps-locks",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:13:54Z",
+          "fetched_at_utc": "2026-12-19T01:13:56Z",
+          "http_status": 404,
+          "curl_exit": 0,
+          "content_type": "text/html; charset=utf-8",
+          "error": "HTTP 404",
+          "file": null,
+          "capture": "20261219c"
+        },
+        {
+          "asset_id": "us_lpms_queue",
+          "url": "https://corpslocks.usace.army.mil/lpwb/xml.lockqueue?in_river=OH&in_lock=41",
+          "final_url": "https://corpslocks.usace.army.mil/lpwb/xml.lockqueue?in_river=OH&in_lock=41",
+          "method": "HEAD",
+          "started_at_utc": "2026-12-19T01:13:55Z",
+          "fetched_at_utc": "2026-12-19T01:14:05Z",
+          "http_status": null,
+          "curl_exit": 28,
+          "content_type": null,
+          "error": "curl: (28) Resolving timed out after 8000 milliseconds",
+          "file": null,
+          "capture": "20261219c"
+        },
+        {
+          "asset_id": "us_lpms_tonnage",
+          "url": "https://corpslocks.usace.army.mil/lpwb/xml.tonnage?in_river=OH&in_lock=41",
+          "final_url": "https://corpslocks.usace.army.mil/lpwb/xml.tonnage?in_river=OH&in_lock=41",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:13:55Z",
+          "fetched_at_utc": "2026-12-19T01:14:00Z",
+          "http_status": null,
+          "curl_exit": 6,
+          "content_type": null,
+          "error": "curl: (6) Could not resolve host: corpslocks.usace.army.mil",
+          "file": null,
+          "capture": "20261219c"
+        },
+        {
+          "asset_id": "us_lpms",
+          "url": "https://ndc.ops.usace.army.mil/ords/f?p=108:1",
+          "final_url": "https://ndc.ops.usace.army.mil/ords/f?p=108:1",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:16:05Z",
+          "fetched_at_utc": "2026-12-19T01:16:13Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "text/html;charset=utf-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219f/us_lpms.html",
+            "bytes": 42402,
+            "sha256": "ce4b5556513ab5e902293fc13a0faa97b4447f5340084f155f283a4bcba0c6ec"
+          },
+          "capture": "20261219f"
+        },
+        {
+          "asset_id": "us_lpms_queue",
+          "url": "https://corpslocks.usace.army.mil/lpwb/xml.lockqueue?in_river=OH&in_lock=41",
+          "final_url": "https://corpslocks.usace.army.mil/lpwb/xml.lockqueue?in_river=OH&in_lock=41",
+          "method": "HEAD",
+          "started_at_utc": "2026-12-19T01:16:05Z",
+          "fetched_at_utc": "2026-12-19T01:16:13Z",
+          "http_status": null,
+          "curl_exit": 35,
+          "content_type": null,
+          "error": "curl: (35) error:0A000126:SSL routines::unexpected eof while reading",
+          "file": null,
+          "capture": "20261219f"
+        },
+        {
+          "asset_id": "us_lpms_tonnage",
+          "url": "https://corpslocks.usace.army.mil/lpwb/xml.tonnage?in_river=OH&in_lock=41",
+          "final_url": "https://corpslocks.usace.army.mil/lpwb/xml.tonnage?in_river=OH&in_lock=41",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:16:05Z",
+          "fetched_at_utc": "2026-12-19T01:16:11Z",
+          "http_status": null,
+          "curl_exit": 35,
+          "content_type": null,
+          "error": "curl: (35) error:0A000126:SSL routines::unexpected eof while reading",
+          "file": null,
+          "capture": "20261219f"
+        },
+        {
+          "asset_id": "us_lpms_iwr",
+          "url": "https://www.iwr.usace.army.mil/About/Technical-Centers/NDC-Navigation-and-Civil-Works-Decision-Support/NDC-Locks/",
+          "final_url": "https://www.iwr.usace.army.mil/About/Technical-Centers/NDC-Navigation-and-Civil-Works-Decision-Support/NDC-Locks/",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:16:05Z",
+          "fetched_at_utc": "2026-12-19T01:16:11Z",
+          "http_status": 403,
+          "curl_exit": 0,
+          "content_type": "text/html",
+          "error": "HTTP 403",
+          "file": null,
+          "capture": "20261219f"
+        },
+        {
+          "asset_id": "us_markland",
+          "url": "https://www.lrd.usace.army.mil/Missions/Projects/Article/3638563/markland-locks-and-dam/",
+          "final_url": "https://www.lrd.usace.army.mil/Missions/Projects/Article/3638563/markland-locks-and-dam/",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:16:05Z",
+          "fetched_at_utc": "2026-12-19T01:16:13Z",
+          "http_status": null,
+          "curl_exit": 28,
+          "content_type": null,
+          "error": "curl: (28) SSL connection timeout",
+          "file": null,
+          "capture": "20261219f"
+        },
+        {
+          "asset_id": "us_lpms_services",
+          "url": "https://ndc.ops.usace.army.mil/ords/r/lpms/corps-locks/data-web-services",
+          "final_url": "https://ndc.ops.usace.army.mil/ords/r/lpms/corps-locks/home",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:18:45Z",
+          "fetched_at_utc": "2026-12-19T01:18:53Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "text/html;charset=utf-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219g/us_lpms_services.html",
+            "bytes": 42406,
+            "sha256": "17e2f6c0d2b9b55637e1545d89ac81253740d98b3d467deffb9c39d45248a6b9"
+          },
+          "capture": "20261219g"
+        },
+        {
+          "asset_id": "us_lpms_monthly",
+          "url": "https://ndc.ops.usace.army.mil/ords/r/lpms/corps-locks/monthly-tonnage-report",
+          "final_url": "https://ndc.ops.usace.army.mil/ords/r/lpms/corps-locks/home",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:18:45Z",
+          "fetched_at_utc": "2026-12-19T01:18:53Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "text/html;charset=utf-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219g/us_lpms_monthly.html",
+            "bytes": 42402,
+            "sha256": "8673bc9986068d38dece2226c0a6a4aafaa405a3c541db6c68857890a0a02e2c"
+          },
+          "capture": "20261219g"
+        }
+      ]
+    },
+    {
+      "asset_id": "US_USGS",
+      "license": "U.S. public domain for USGS-produced data, with third-party exceptions",
+      "official_basis_urls": [
+        "https://www.usgs.gov/data-management/data-licensing",
+        "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "https://waterdata.usgs.gov/nwis/uv/?referred_module=sw&site_no=03277200"
+      ],
+      "redistributable_in_repo": false,
+      "transformation": "03277200 downstream lock-side stage converted from ft to m for server verification. USACE and Duke cooperation noted; record rights and gage-to-NAVD88 offset unresolved.",
+      "outbound_scan_status": "server_only_no_payload_release",
+      "repository_slices": [],
+      "fetch_attempts": [
+        {
+          "asset_id": "us_usgs_site",
+          "url": "https://waterdata.usgs.gov/nwis/uv/?referred_module=sw&site_no=03277200",
+          "final_url": "https://waterdata.usgs.gov/nwis/uv/?referred_module=sw&site_no=03277200",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "us_usgs_metadata",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/time-series-metadata/items?monitoring_location_id=USGS-03277200&f=json&limit=100",
+          "final_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/time-series-metadata/items?monitoring_location_id=USGS-03277200&f=json&limit=100",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "us_usgs",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-03277200&parameter_code=00065&time=2026-12-18T00%3A00%3A00Z%2F2026-12-18T23%3A59%3A59Z&f=json&limit=200",
+          "final_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-03277200&parameter_code=00065&time=2026-12-18T00%3A00%3A00Z%2F2026-12-18T23%3A59%3A59Z&f=json&limit=200",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "us_usgs_site",
+          "url": "https://waterdata.usgs.gov/nwis/uv/?referred_module=sw&site_no=03277200",
+          "final_url": "https://waterdata.usgs.gov/nwis/uv/?referred_module=sw&site_no=03277200",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:07Z",
+          "fetched_at_utc": "2026-12-19T01:12:08Z",
+          "http_status": 403,
+          "curl_exit": 0,
+          "content_type": "text/html",
+          "error": "HTTP 403",
+          "file": null,
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "us_usgs_metadata",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/time-series-metadata/items?monitoring_location_id=USGS-03277200&f=json&limit=100",
+          "final_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/time-series-metadata/items?monitoring_location_id=USGS-03277200&f=json&limit=100",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:08Z",
+          "fetched_at_utc": "2026-12-19T01:12:12Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/json; charset=utf-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/us_usgs_metadata.json",
+            "bytes": 69017,
+            "sha256": "9d4da53c7e3feb9bb60863c8209ec75fb007f9163cd8a67252d4ce779234bbd1"
+          },
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "us_usgs",
+          "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-03277200&parameter_code=00065&time=2026-12-19T00%3A00%3A00Z%2F2026-12-19T23%3A59%3A59Z&f=json&limit=200",
+          "final_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?monitoring_location_id=USGS-03277200&parameter_code=00065&time=2026-12-19T00%3A00%3A00Z%2F2026-12-19T23%3A59%3A59Z&f=json&limit=200",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:08Z",
+          "fetched_at_utc": "2026-12-19T01:12:09Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/json; charset=utf-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/us_usgs.json",
+            "bytes": 3378,
+            "sha256": "c9cb0be2f795959da416557e8ee5608e42f0efa9800716a9f3ac415b918087ee"
+          },
+          "capture": "20261219b"
+        }
+      ]
+    },
+    {
+      "asset_id": "US_CWMS",
+      "license": "CDA public access; provenance-dependent reuse",
+      "official_basis_urls": [
+        "https://water.usace.army.mil/data",
+        "https://github.com/USACE/cwms-data-api/wiki"
+      ],
+      "redistributable_in_repo": false,
+      "transformation": "Record public LRL series identity and requested interval. Both time-series payloads returned empty; no assumption about third-party redistribution.",
+      "outbound_scan_status": "server_only_no_payload_release",
+      "repository_slices": [],
+      "fetch_attempts": [
+        {
+          "asset_id": "us_cwms_catalog",
+          "url": "https://cwms-data.usace.army.mil/cwms-data/catalog/TIMESERIES?office=LRL&like=.%2A%5BMm%5D%5BAa%5D%5BRr%5D%5BKk%5D%5BLl%5D%5BAa%5D%5BNn%5D%5BDd%5D.%2A&page-size=100",
+          "final_url": "https://cwms-data.usace.army.mil/cwms-data/catalog/TIMESERIES?office=LRL&like=.%2A%5BMm%5D%5BAa%5D%5BRr%5D%5BKk%5D%5BLl%5D%5BAa%5D%5BNn%5D%5BDd%5D.%2A&page-size=100",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "us_cwms_catalog",
+          "url": "https://cwms-data.usace.army.mil/cwms-data/catalog/TIMESERIES?office=LRL&like=.%2A%5BMm%5D%5BAa%5D%5BRr%5D%5BKk%5D%5BLl%5D%5BAa%5D%5BNn%5D%5BDd%5D.%2A&page-size=100",
+          "final_url": "https://cwms-data.usace.army.mil/cwms-data/catalog/TIMESERIES?office=LRL&like=.%2A%5BMm%5D%5BAa%5D%5BRr%5D%5BKk%5D%5BLl%5D%5BAa%5D%5BNn%5D%5BDd%5D.%2A&page-size=100",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:08Z",
+          "fetched_at_utc": "2026-12-19T01:12:13Z",
+          "http_status": null,
+          "curl_exit": 6,
+          "content_type": null,
+          "error": "curl: (6) Could not resolve host: cwms-data.usace.army.mil",
+          "file": null,
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "us_cwms_legacy",
+          "url": "https://cwms.sec.usace.army.mil/cwms-data/catalog/TIMESERIES?office=LRL&like=.%2AMarkland.%2A&page-size=100",
+          "final_url": "https://cwms.sec.usace.army.mil/cwms-data/catalog/TIMESERIES?office=LRL&like=.%2AMarkland.%2A&page-size=100",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:13:55Z",
+          "fetched_at_utc": "2026-12-19T01:14:00Z",
+          "http_status": null,
+          "curl_exit": 6,
+          "content_type": null,
+          "error": "curl: (6) Could not resolve host: cwms.sec.usace.army.mil",
+          "file": null,
+          "capture": "20261219c"
+        },
+        {
+          "asset_id": "us_cwms_catalog",
+          "url": "https://cwms-data.usace.army.mil/cwms-data/catalog/TIMESERIES?office=LRL&like=.%2AMarkland.%2A&page-size=100",
+          "final_url": "https://cwms-data.usace.army.mil/cwms-data/catalog/TIMESERIES?office=LRL&like=.%2AMarkland.%2A&page-size=100",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:13:56Z",
+          "fetched_at_utc": "2026-12-19T01:14:02Z",
+          "http_status": null,
+          "curl_exit": 6,
+          "content_type": null,
+          "error": "curl: (6) Could not resolve host: cwms-data.usace.army.mil",
+          "file": null,
+          "capture": "20261219c"
+        },
+        {
+          "asset_id": "us_cwms_catalog",
+          "url": "https://cwms-data.usace.army.mil/cwms-data/catalog/TIMESERIES?office=LRL&like=.%2AMarkland.%2A&page-size=100",
+          "final_url": "https://cwms-data.usace.army.mil/cwms-data/catalog/TIMESERIES?office=LRL&like=.%2AMarkland.%2A&page-size=100",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:16:05Z",
+          "fetched_at_utc": "2026-12-19T01:16:13Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/json;version=1",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219f/us_cwms_catalog.json",
+            "bytes": 16973,
+            "sha256": "8fd3d73843f7b6a5b12c3abbe5bb50ac3cf2a39c9639ac6e8e4969803cb22a90"
+          },
+          "capture": "20261219f"
+        },
+        {
+          "asset_id": "us_cwms_location",
+          "url": "https://cwms-data.usace.army.mil/cwms-data/locations/Markland?office=LRL&unit=m",
+          "final_url": "https://cwms-data.usace.army.mil/cwms-data/locations/Markland?office=LRL&unit=m",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:18:45Z",
+          "fetched_at_utc": "2026-12-19T01:18:53Z",
+          "http_status": null,
+          "curl_exit": 28,
+          "content_type": null,
+          "error": "curl: (28) SSL connection timeout",
+          "file": null,
+          "capture": "20261219g"
+        },
+        {
+          "asset_id": "us_cwms",
+          "url": "https://cwms-data.usace.army.mil/cwms-data/timeseries?office=LRL&name=Markland.Stage.Inst.15Minutes.0.USGS-raw&unit=m&begin=2026-12-19T00%3A00%3A00Z&end=2026-12-19T03%3A00%3A00Z",
+          "final_url": "https://cwms-data.usace.army.mil/cwms-data/timeseries?office=LRL&name=Markland.Stage.Inst.15Minutes.0.USGS-raw&unit=m&begin=2026-12-19T00%3A00%3A00Z&end=2026-12-19T03%3A00%3A00Z",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:18:45Z",
+          "fetched_at_utc": "2026-12-19T01:18:53Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/json;version=2",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219g/us_cwms.json",
+            "bytes": 472,
+            "sha256": "34253b1acf4e23ee96b64efd5bcc9f692b1173b643ecb24585b0ddcf54b8f9de"
+          },
+          "capture": "20261219g"
+        },
+        {
+          "asset_id": "us_cwms_elevation",
+          "url": "https://cwms-data.usace.army.mil/cwms-data/timeseries?office=LRL&name=Markland.Elev.Inst.0.0.NAVI-rev&unit=m&begin=2026-12-19T00%3A00%3A00Z&end=2026-12-19T03%3A00%3A00Z",
+          "final_url": "https://cwms-data.usace.army.mil/cwms-data/timeseries?office=LRL&name=Markland.Elev.Inst.0.0.NAVI-rev&unit=m&begin=2026-12-19T00%3A00%3A00Z&end=2026-12-19T03%3A00%3A00Z",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:18:45Z",
+          "fetched_at_utc": "2026-12-19T01:18:54Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/json;version=2",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219g/us_cwms_elevation.json",
+            "bytes": 656,
+            "sha256": "44be5ece7f39f6e134649aaefe44152b38fafd5caf668759fa8f319f0411623d"
+          },
+          "capture": "20261219g"
+        }
+      ]
+    },
+    {
+      "asset_id": "US_SINGLE_RUN",
+      "license": "CC BY 4.0 data; free API non-commercial access terms",
+      "official_basis_urls": [
+        "https://open-meteo.com/en/docs/single-runs-api",
+        "https://open-meteo.com/en/terms",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "redistributable_in_repo": true,
+      "transformation": "Open-Meteo and ECMWF attribution, date normalization and four time targets. Official issuance and historical first access could not be established.",
+      "outbound_scan_status": "passed_for_listed_repo_files",
+      "repository_slices": [
+        {
+          "path": "probes/phase2a_data/fixtures/us_single_run_archive.json",
+          "bytes": 1794,
+          "sha256": "b7e40dcb6fb5b05e4656711c308062370a46d2b0877bdf8358a5010da64593e8",
+          "outbound_scan": {
+            "mmsi_patterns": 0,
+            "confidential_markers_or_fields": 0,
+            "local_paths": 0,
+            "coordinate_risks": 0,
+            "hidden_fields": 0,
+            "utc_errors": 0,
+            "credentials": 0
+          }
+        }
+      ],
+      "fetch_attempts": [
+        {
+          "asset_id": "us_forecast",
+          "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=38.77&longitude=-84.96&run=2026-12-18T12%3A00&models=ecmwf_ifs&timezone=GMT&hourly=visibility%2Cwind_speed_10m&wind_speed_unit=ms&forecast_days=2",
+          "final_url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=38.77&longitude=-84.96&run=2026-12-18T12%3A00&models=ecmwf_ifs&timezone=GMT&hourly=visibility%2Cwind_speed_10m&wind_speed_unit=ms&forecast_days=2",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "us_forecast",
+          "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=38.77&longitude=-84.96&run=2026-12-18T18%3A00&models=ecmwf_ifs&timezone=GMT&hourly=visibility%2Cwind_speed_10m&wind_speed_unit=ms&forecast_days=2",
+          "final_url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=38.77&longitude=-84.96&run=2026-12-18T18%3A00&models=ecmwf_ifs&timezone=GMT&hourly=visibility%2Cwind_speed_10m&wind_speed_unit=ms&forecast_days=2",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:09Z",
+          "fetched_at_utc": "2026-12-19T01:12:16Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/json; charset=utf-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/us_forecast.json",
+            "bytes": 1876,
+            "sha256": "c085733ee1b668026502f8c0ed99bb1b04ff45c8013aaadaf423858672e25de8"
+          },
+          "capture": "20261219b"
+        }
+      ]
+    },
+    {
+      "asset_id": "CN_INLAND_RULE",
+      "license": "中华人民共和国著作权法第五条第一项",
+      "official_basis_urls": [
+        "https://wb.flk.npc.gov.cn/flfg/PDF/3d00c03d87cf4863878081a3e1b54638.pdf",
+        "https://xxgk.mot.gov.cn/2020/gz/202112/t20211227_3633536.html"
+      ],
+      "redistributable_in_repo": true,
+      "transformation": "Articles 2–4 summarized as structured predicates; source consolidated through 2003.",
+      "outbound_scan_status": "passed_for_listed_repo_files",
+      "repository_slices": [
+        {
+          "path": "probes/phase2a_data/fixtures/cn.json",
+          "bytes": 65437,
+          "sha256": "485a36c953a39abc568d05c3d11b7156f30c790c4a97e4413ac358d38296623f",
+          "outbound_scan": {
+            "mmsi_patterns": 0,
+            "confidential_markers_or_fields": 0,
+            "local_paths": 0,
+            "coordinate_risks": 0,
+            "hidden_fields": 0,
+            "utc_errors": 0,
+            "credentials": 0
+          }
+        }
+      ],
+      "fetch_attempts": [
+        {
+          "asset_id": "cn_inland",
+          "url": "https://xxgk.mot.gov.cn/2020/gz/202112/t20211227_3633536.html",
+          "final_url": "https://xxgk.mot.gov.cn/2020/gz/202112/t20211227_3633536.html",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "cn_inland",
+          "url": "https://xxgk.mot.gov.cn/2020/gz/202112/t20211227_3633536.html",
+          "final_url": "https://xxgk.mot.gov.cn/2020/gz/202112/t20211227_3633536.html",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:09Z",
+          "fetched_at_utc": "2026-12-19T01:12:10Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "text/html; charset=UTF-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/cn_inland.html",
+            "bytes": 50810,
+            "sha256": "64f5191993ccf4f80fd13eadce7ad2c8d459c75405b419e48f9383f485f9fd25"
+          },
+          "capture": "20261219b"
+        }
+      ]
+    },
+    {
+      "asset_id": "CN_JIANGSU_RULE",
+      "license": "中华人民共和国著作权法第五条第一项",
+      "official_basis_urls": [
+        "https://wb.flk.npc.gov.cn/flfg/PDF/3d00c03d87cf4863878081a3e1b54638.pdf",
+        "https://xxgk.mot.gov.cn/jigou/haishi/202104/t20210413_3565858.html"
+      ],
+      "redistributable_in_repo": true,
+      "transformation": "Articles 2, 10, 14 and 24 structured. Scope and clause-specific exceptions preserved.",
+      "outbound_scan_status": "passed_for_listed_repo_files",
+      "repository_slices": [
+        {
+          "path": "probes/phase2a_data/fixtures/cn.json",
+          "bytes": 65437,
+          "sha256": "485a36c953a39abc568d05c3d11b7156f30c790c4a97e4413ac358d38296623f",
+          "outbound_scan": {
+            "mmsi_patterns": 0,
+            "confidential_markers_or_fields": 0,
+            "local_paths": 0,
+            "coordinate_risks": 0,
+            "hidden_fields": 0,
+            "utc_errors": 0,
+            "credentials": 0
+          }
+        }
+      ],
+      "fetch_attempts": [
+        {
+          "asset_id": "cn_jiangsu",
+          "url": "https://xxgk.mot.gov.cn/jigou/haishi/202104/t20210413_3565858.html",
+          "final_url": "https://xxgk.mot.gov.cn/jigou/haishi/202104/t20210413_3565858.html",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "cn_jiangsu",
+          "url": "https://xxgk.mot.gov.cn/jigou/haishi/202104/t20210413_3565858.html",
+          "final_url": "https://xxgk.mot.gov.cn/jigou/haishi/202104/t20210413_3565858.html",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:10Z",
+          "fetched_at_utc": "2026-12-19T01:12:11Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "text/html; charset=UTF-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/cn_jiangsu.html",
+            "bytes": 343838,
+            "sha256": "90f73ff1612e1784abaab699f15401b9984880989879f5f3c4cb8480314c0698"
+          },
+          "capture": "20261219b"
+        }
+      ]
+    },
+    {
+      "asset_id": "CN_2019_RULE",
+      "license": "中华人民共和国著作权法第五条第一项",
+      "official_basis_urls": [
+        "https://wb.flk.npc.gov.cn/flfg/PDF/3d00c03d87cf4863878081a3e1b54638.pdf",
+        "https://xxgk.mot.gov.cn/jigou/haishi/202006/t20200630_3319431.html",
+        "https://www.msa.gov.cn/public/documents/document/mdqw/ntez/~edisp/20191118040513494.pdf"
+      ],
+      "redistributable_in_repo": true,
+      "transformation": "Extract articles 2, 3 and 36. Keep textual kilometre boundaries and expiry, omit PDF and attachments.",
+      "outbound_scan_status": "passed_for_listed_repo_files",
+      "repository_slices": [
+        {
+          "path": "probes/phase2a_data/fixtures/cn.json",
+          "bytes": 65437,
+          "sha256": "485a36c953a39abc568d05c3d11b7156f30c790c4a97e4413ac358d38296623f",
+          "outbound_scan": {
+            "mmsi_patterns": 0,
+            "confidential_markers_or_fields": 0,
+            "local_paths": 0,
+            "coordinate_risks": 0,
+            "hidden_fields": 0,
+            "utc_errors": 0,
+            "credentials": 0
+          }
+        }
+      ],
+      "fetch_attempts": [
+        {
+          "asset_id": "cn_2019",
+          "url": "https://xxgk.mot.gov.cn/jigou/haishi/202006/t20200630_3319431.html",
+          "final_url": "https://xxgk.mot.gov.cn/jigou/haishi/202006/t20200630_3319431.html",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "cn_2019_text",
+          "url": "https://xxgk.mot.gov.cn/jigou/haishi/202006/P020200630640907079563.pdf",
+          "final_url": "https://xxgk.mot.gov.cn/jigou/haishi/202006/P020200630640907079563.pdf",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "cn_2019",
+          "url": "https://xxgk.mot.gov.cn/jigou/haishi/202006/t20200630_3319431.html",
+          "final_url": "https://xxgk.mot.gov.cn/jigou/haishi/202006/t20200630_3319431.html",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:11Z",
+          "fetched_at_utc": "2026-12-19T01:12:11Z",
+          "http_status": 404,
+          "curl_exit": 0,
+          "content_type": "text/html",
+          "error": "HTTP 404",
+          "file": null,
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "cn_2019_text",
+          "url": "https://xxgk.mot.gov.cn/jigou/haishi/202006/P020200630640907079563.pdf",
+          "final_url": "https://xxgk.mot.gov.cn/jigou/haishi/202006/P020200630640907079563.pdf",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:11Z",
+          "fetched_at_utc": "2026-12-19T01:12:11Z",
+          "http_status": 404,
+          "curl_exit": 0,
+          "content_type": "text/html",
+          "error": "HTTP 404",
+          "file": null,
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "cn_2019_alt",
+          "url": "https://xxgk.mot.gov.cn/2020/jigou/haishi/202006/t20200630_3319431.html",
+          "final_url": "https://xxgk.mot.gov.cn/2020/jigou/haishi/202006/t20200630_3319431.html",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:13:56Z",
+          "fetched_at_utc": "2026-12-19T01:13:56Z",
+          "http_status": 404,
+          "curl_exit": 0,
+          "content_type": "text/html",
+          "error": "HTTP 404",
+          "file": null,
+          "capture": "20261219c"
+        },
+        {
+          "asset_id": "cn_2019_pdf_alt",
+          "url": "https://xxgk.mot.gov.cn/2020/jigou/haishi/202006/P020200630640907079563.pdf",
+          "final_url": "https://xxgk.mot.gov.cn/2020/jigou/haishi/202006/P020200630640907079563.pdf",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:13:56Z",
+          "fetched_at_utc": "2026-12-19T01:13:57Z",
+          "http_status": 404,
+          "curl_exit": 0,
+          "content_type": "text/html",
+          "error": "HTTP 404",
+          "file": null,
+          "capture": "20261219c"
+        },
+        {
+          "asset_id": "cn_2019_msa",
+          "url": "https://www.msa.gov.cn/public/documents/document/mdqw/ntez/~edisp/20191118040513494.pdf",
+          "final_url": "https://www.msa.gov.cn/public/documents/document/mdqw/ntez/~edisp/20191118040513494.pdf",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:13:54Z",
+          "fetched_at_utc": "2026-12-19T01:13:55Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "application/pdf",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219d/cn_2019_msa.pdf",
+            "bytes": 5033982,
+            "sha256": "abe9fc7752ddc2467c10dd5548b2dee5efce8c96bbfba1e7d629653d551ebf99"
+          },
+          "capture": "20261219d"
+        }
+      ]
+    },
+    {
+      "asset_id": "CN_2025_RULE",
+      "license": "中华人民共和国著作权法第五条第一项",
+      "official_basis_urls": [
+        "https://wb.flk.npc.gov.cn/flfg/PDF/3d00c03d87cf4863878081a3e1b54638.pdf",
+        "https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=352AADCC028F1D22E06309580AC692E5",
+        "https://cj.msa.gov.cn/xxgk/zc/zcfg/202506/t20250605_3418563.shtml",
+        "https://www.peopleapp.com/newspaper?date=2025.05.15"
+      ],
+      "redistributable_in_repo": true,
+      "transformation": "Structure articles 2, 7, 19 and 21. Keep textual boundaries and effective interval.",
+      "outbound_scan_status": "passed_for_listed_repo_files",
+      "repository_slices": [
+        {
+          "path": "probes/phase2a_data/fixtures/cn.json",
+          "bytes": 65437,
+          "sha256": "485a36c953a39abc568d05c3d11b7156f30c790c4a97e4413ac358d38296623f",
+          "outbound_scan": {
+            "mmsi_patterns": 0,
+            "confidential_markers_or_fields": 0,
+            "local_paths": 0,
+            "coordinate_risks": 0,
+            "hidden_fields": 0,
+            "utc_errors": 0,
+            "credentials": 0
+          }
+        }
+      ],
+      "fetch_attempts": [
+        {
+          "asset_id": "cn_2025",
+          "url": "https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=352AADCC028F1D22E06309580AC692E5",
+          "final_url": "https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=352AADCC028F1D22E06309580AC692E5",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "cn_2025_text_mirror",
+          "url": "https://legis.maritime-insight.cn/d/hsfj-2b7f5e",
+          "final_url": "https://legis.maritime-insight.cn/d/hsfj-2b7f5e",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "cn_2025",
+          "url": "https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=352AADCC028F1D22E06309580AC692E5",
+          "final_url": "https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=352AADCC028F1D22E06309580AC692E5",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:11Z",
+          "fetched_at_utc": "2026-12-19T01:12:12Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "text/html;charset=UTF-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/cn_2025.html",
+            "bytes": 28564,
+            "sha256": "a539b94c73685b02a33f72a088ec016375708d19d0cde11f7ff8b66bf7494f7d"
+          },
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "cn_2025_text_mirror",
+          "url": "https://legis.maritime-insight.cn/d/hsfj-2b7f5e",
+          "final_url": "https://legis.maritime-insight.cn/d/hsfj-2b7f5e",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:11Z",
+          "fetched_at_utc": "2026-12-19T01:12:12Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "text/html; charset=utf-8",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/cn_2025_text_mirror.html",
+            "bytes": 28294,
+            "sha256": "5a99bdeb5fba4ab41dfe75c6800c494c204cac287348dd716f02b9581fea7bb1"
+          },
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "cn_2025_text",
+          "url": "https://cj.msa.gov.cn/xxgk/zc/zcfg/202506/t20250605_3418563.shtml",
+          "final_url": "https://cj.msa.gov.cn/xxgk/zc/zcfg/202506/t20250605_3418563.shtml",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:13:54Z",
+          "fetched_at_utc": "2026-12-19T01:13:55Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "text/html",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219d/cn_2025_text.html",
+            "bytes": 136618,
+            "sha256": "d98e1d27929b0b763ec7a0b685d860efc8f7548dcf3a7791f9d5031e4b7d1d48"
+          },
+          "capture": "20261219d"
+        }
+      ]
+    },
+    {
+      "asset_id": "CN_PUBLIC_NOTICES",
+      "license": "Public factual metadata and official legal/administrative predicates",
+      "official_basis_urls": [
+        "https://wb.flk.npc.gov.cn/flfg/PDF/3d00c03d87cf4863878081a3e1b54638.pdf",
+        "https://www.js.msa.gov.cn/art/2026/12/7/art_75_1622946.html",
+        "https://cj.msa.gov.cn/xxgk/xxgkml/hxtg/202610/t20261022_3614040_slhxq.shtml"
+      ],
+      "redistributable_in_repo": true,
+      "transformation": "Release only provenance, author, coarse area, date interval and caution flag for Jiangsu 1667. Omit full text, names, contacts, markers and geometry; no blanket webpage license.",
+      "outbound_scan_status": "passed_for_listed_repo_files",
+      "repository_slices": [
+        {
+          "path": "probes/phase2a_data/fixtures/cn.json",
+          "bytes": 65437,
+          "sha256": "485a36c953a39abc568d05c3d11b7156f30c790c4a97e4413ac358d38296623f",
+          "outbound_scan": {
+            "mmsi_patterns": 0,
+            "confidential_markers_or_fields": 0,
+            "local_paths": 0,
+            "coordinate_risks": 0,
+            "hidden_fields": 0,
+            "utc_errors": 0,
+            "credentials": 0
+          }
+        }
+      ],
+      "fetch_attempts": [
+        {
+          "asset_id": "cn_notice",
+          "url": "https://cj.msa.gov.cn/xxgk/xxgkml/hxtg/202610/t20261022_3614040_slhxq.shtml",
+          "final_url": "https://cj.msa.gov.cn/xxgk/xxgkml/hxtg/202610/t20261022_3614040_slhxq.shtml",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:11:49Z",
+          "fetched_at_utc": "2026-12-19T01:11:49Z",
+          "http_status": null,
+          "curl_exit": 7,
+          "content_type": null,
+          "error": "curl: (7) Failed to connect to 127.0.0.1 port 18087 after 0 ms: Connection refused",
+          "file": null,
+          "capture": "20261219a"
+        },
+        {
+          "asset_id": "cn_notice",
+          "url": "https://cj.msa.gov.cn/xxgk/xxgkml/hxtg/202610/t20261022_3614040_slhxq.shtml",
+          "final_url": "https://cj.msa.gov.cn/xxgk/xxgkml/hxtg/202610/t20261022_3614040_slhxq.shtml",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:12:11Z",
+          "fetched_at_utc": "2026-12-19T01:12:12Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "text/html",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219b/cn_notice.html",
+            "bytes": 46807,
+            "sha256": "da3e48d9baeb04f8540f2fae853efdf01a2c319b33ad1247e0a06742d76d8497"
+          },
+          "capture": "20261219b"
+        },
+        {
+          "asset_id": "cn_notice_js",
+          "url": "https://www.js.msa.gov.cn/art/2026/12/7/art_75_1622946.html",
+          "final_url": "https://www.js.msa.gov.cn/art/2026/12/7/art_75_1622946.html",
+          "method": "GET",
+          "started_at_utc": "2026-12-19T01:13:57Z",
+          "fetched_at_utc": "2026-12-19T01:13:57Z",
+          "http_status": 200,
+          "curl_exit": 0,
+          "content_type": "text/html",
+          "error": null,
+          "file": {
+            "path": "/root/autodl-tmp/riverbench_data/public_raw/phase2a/20261219c/cn_notice_js.html",
+            "bytes": 33703,
+            "sha256": "d6cff9dbef3ee00d8eb83877c21ce5b360a5993fcc5a8f41ba418b894b49d2eb"
+          },
+          "capture": "20261219c"
+        }
+      ]
+    },
+    {
+      "asset_id": "RB_SYNTHETIC",
+      "license": "RiverBench original generated fixture material",
+      "official_basis_urls": [],
+      "redistributable_in_repo": true,
+      "transformation": "Engineered parameters. Fully synthetic local track plane and scenario-scoped pseudonyms. No calibrated private input or identity crosswalk.",
+      "outbound_scan_status": "passed_for_listed_repo_files",
+      "repository_slices": [
+        {
+          "path": "probes/phase2a_data/fixtures/de.json",
+          "bytes": 42107,
+          "sha256": "18eda03537e79bdf9e7f3fe151827e4d7b03d92ce02993e967b1af3d09887770",
+          "outbound_scan": {
+            "mmsi_patterns": 0,
+            "confidential_markers_or_fields": 0,
+            "local_paths": 0,
+            "coordinate_risks": 0,
+            "hidden_fields": 0,
+            "utc_errors": 0,
+            "credentials": 0
+          }
+        },
+        {
+          "path": "probes/phase2a_data/fixtures/us.json",
+          "bytes": 38783,
+          "sha256": "c6448f94f5dc6c1bcb57c64fbe58222914cf36400328a584f9c1fc091b53e9e3",
+          "outbound_scan": {
+            "mmsi_patterns": 0,
+            "confidential_markers_or_fields": 0,
+            "local_paths": 0,
+            "coordinate_risks": 0,
+            "hidden_fields": 0,
+            "utc_errors": 0,
+            "credentials": 0
+          }
+        },
+        {
+          "path": "probes/phase2a_data/fixtures/cn.json",
+          "bytes": 65437,
+          "sha256": "485a36c953a39abc568d05c3d11b7156f30c790c4a97e4413ac358d38296623f",
+          "outbound_scan": {
+            "mmsi_patterns": 0,
+            "confidential_markers_or_fields": 0,
+            "local_paths": 0,
+            "coordinate_risks": 0,
+            "hidden_fields": 0,
+            "utc_errors": 0,
+            "credentials": 0
+          }
+        }
+      ],
+      "fetch_attempts": []
+    }
+  ]
+}

@@ -1,0 +1,1862 @@
+[
+  {
+    "scenario_id": "RB_SCN_0009",
+    "snapshot_version": "phase2a-data-v1",
+    "as_of_utc": "2026-12-19T01:46:00Z",
+    "region": "江苏",
+    "corridor_id": "CORR_CJ_JIANGSU",
+    "reach_id": "CN_JS_DEMO",
+    "window": {
+      "start_utc": "2026-12-19T00:00:00Z",
+      "end_utc": "2026-12-19T04:00:00Z"
+    },
+    "origins": {
+      "traffic": "fully_synthetic",
+      "topology": "synthetic_parameters",
+      "queue": "synthetic_parameters",
+      "forecast": "synthetic_parameters",
+      "hydrology": "synthetic_parameters"
+    },
+    "ais_tracks": {
+      "scenario_id": "RB_SCN_0009",
+      "snapshot_version": "phase2a-data-v1",
+      "anonymization_policy": {
+        "vessel_id_mode": "scenario_scoped_random_pseudonym",
+        "data_origin": "fully_synthetic",
+        "timestamp_shifted": false,
+        "pii_stripped": true
+      },
+      "vessels": [
+        {
+          "vessel_id": "VES_f879b510ad74d02a",
+          "static_versions": [
+            {
+              "version_id": "VES_f879b510ad74d02a_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:56:00Z",
+              "available_at_utc": "2026-12-19T00:56:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "downstream",
+              "declared_dest_node": "N_DOWN",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:41:00Z",
+              "available_at_utc": "2026-12-19T01:42:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.011257636,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_JS_DEMO",
+              "river_km": 0.84,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:42:30Z",
+              "available_at_utc": "2026-12-19T01:43:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.013919511,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_JS_DEMO",
+              "river_km": 1.13632,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:44:00Z",
+              "available_at_utc": "2026-12-19T01:45:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.016581387,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_JS_DEMO",
+              "river_km": 1.43264,
+              "cross_track_offset_m": 8.0
+            }
+          ]
+        },
+        {
+          "vessel_id": "VES_c3fcc7be77606f0b",
+          "static_versions": [
+            {
+              "version_id": "VES_c3fcc7be77606f0b_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:56:00Z",
+              "available_at_utc": "2026-12-19T00:56:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "upstream",
+              "declared_dest_node": "N_UP",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:41:00Z",
+              "available_at_utc": "2026-12-19T01:42:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.018264463,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_JS_DEMO",
+              "river_km": 1.62,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:42:30Z",
+              "available_at_utc": "2026-12-19T01:43:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.015186669,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_JS_DEMO",
+              "river_km": 1.27738,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:44:00Z",
+              "available_at_utc": "2026-12-19T01:45:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.012108875,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_JS_DEMO",
+              "river_km": 0.93476,
+              "cross_track_offset_m": -8.0
+            }
+          ]
+        }
+      ],
+      "version_events": []
+    },
+    "waterway_topology": {
+      "version_id": "TOPO_RB_SCN_0009",
+      "version_seq": 1,
+      "status": "active",
+      "observed_at_utc": "2026-12-19T00:46:00Z",
+      "available_at_utc": "2026-12-19T00:46:00Z",
+      "clock_source": "synthetic_delay",
+      "topology_version": "TOPO_RB_SCN_0009",
+      "datum_name": "Wusong_1954",
+      "effective_from_utc": "2026-12-19T00:46:00Z",
+      "effective_to_utc": null,
+      "nodes": [
+        {
+          "node_id": "N_UP"
+        },
+        {
+          "node_id": "N_DOWN"
+        }
+      ],
+      "reaches": [
+        {
+          "reach_id": "CN_JS_DEMO",
+          "km_start": 0.7,
+          "km_end": 1.7,
+          "upstream_node_id": "N_UP",
+          "downstream_node_id": "N_DOWN",
+          "maintained_depth_m": 4.6,
+          "reference_zero_level_datum_m": 8.0,
+          "zone_type": "traffic_lane"
+        }
+      ],
+      "bridges": [
+        {
+          "bridge_id": "BRIDGE_CN_JS_DEMO",
+          "reach_id": "CN_JS_DEMO",
+          "river_km": 1.12,
+          "deck_bottom_elev_m": 18.0,
+          "required_safety_margin_m": 0.5,
+          "navigable_span_width_m": 45
+        }
+      ],
+      "locks": [
+        {
+          "lock_id": "LOCK_CN_JS_DEMO",
+          "reach_id": "CN_JS_DEMO",
+          "river_km": 1.38,
+          "length_m": 180.0,
+          "width_m": 22.0,
+          "sill_elev_m": 4.0,
+          "min_sill_ukc_m": 0.5,
+          "cycle_duration_min": 25,
+          "clearance_buffer_min": 5,
+          "max_vessels_per_lockage": 2,
+          "allow_hazmat_mixing": false
+        }
+      ],
+      "anchorages": [
+        {
+          "anchorage_id": "ANC_CN_JS_DEMO",
+          "reach_id": "CN_JS_DEMO",
+          "km_start": 0.78,
+          "km_end": 0.92,
+          "max_berths": 3,
+          "hazmat_allowed": false
+        }
+      ]
+    },
+    "version_events": [],
+    "lock_queue_snapshots": [
+      {
+        "version_id": "Q_RB_SCN_0009",
+        "version_seq": 1,
+        "status": "active",
+        "observed_at_utc": "2026-12-19T01:38:00Z",
+        "available_at_utc": "2026-12-19T01:39:00Z",
+        "clock_source": "synthetic_delay",
+        "snapshot_id": "Q_RB_SCN_0009",
+        "lock_id": "LOCK_CN_JS_DEMO",
+        "waiting_upstream_count": 1,
+        "waiting_downstream_count": 1,
+        "estimated_wait_min": 25
+      }
+    ],
+    "hydromet_timeseries": [
+      {
+        "station_id": "SIM_CN_JS_DEMO",
+        "reach_id": "CN_JS_DEMO",
+        "datum_name": "Wusong_1954",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 8.0,
+        "water_level_datum_m": 8.35,
+        "water_level_uncertainty_m": 0.05,
+        "flow_velocity_mps": 0.85,
+        "cross_current_mps": 0.12,
+        "visibility_m": 1700,
+        "visibility_source": "synthetic",
+        "wind_speed_mps": 2.1,
+        "data_quality_status": "good",
+        "observed_at_utc": "2026-12-19T01:36:00Z",
+        "available_at_utc": "2026-12-19T01:37:00Z",
+        "clock_source": "synthetic_delay"
+      },
+      {
+        "station_id": "SIM_CN_JS_DEMO",
+        "reach_id": "CN_JS_DEMO",
+        "datum_name": "Wusong_1954",
+        "data_kind": "issued_forecast",
+        "gauge_zero_to_datum_m": 8.0,
+        "water_level_datum_m": 8.35,
+        "water_level_uncertainty_m": 0.05,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": 1700,
+        "visibility_source": "synthetic",
+        "wind_speed_mps": null,
+        "data_quality_status": "good",
+        "run_id": "SIM_RUN_RB_SCN_0009",
+        "model_version": "synthetic_constant_v1",
+        "init_time_utc": "2026-12-19T01:16:00Z",
+        "issued_at_utc": "2026-12-19T01:21:00Z",
+        "available_at_utc": "2026-12-19T01:22:00Z",
+        "target_utc": "2026-12-19T02:16:00Z",
+        "clock_source": "synthetic_delay"
+      }
+    ],
+    "weather_alerts": [],
+    "regulation_clauses": [
+      {
+        "doc_ref": "交通部令1991年第30号（交海发〔2003〕357号修正）",
+        "article_ref": "第二至四条",
+        "corridor_id": "CN_INLAND",
+        "signed_at_utc": "2003-09-02T15:59:59Z",
+        "observed_at_utc": "2003-09-02T15:59:59Z",
+        "source_published_at_utc": "2021-12-27T15:59:59Z",
+        "available_at_utc": "2021-12-27T15:59:59Z",
+        "effective_from_utc": "1991-12-31T16:00:00Z",
+        "effective_to_utc": null,
+        "clock_source": "archive_published_date",
+        "status": "active",
+        "version_seq": 1,
+        "approved_by_authority": true,
+        "approval_authority": "中华人民共和国交通运输部",
+        "approval_ref": "交通部令1991年第30号（交海发〔2003〕357号修正）",
+        "precedence_rank": 1,
+        "sino_russian_border_waters_excluded": true,
+        "border_waters_treaty_override": true,
+        "imminent_danger_departure_allowed": true,
+        "local_special_rules_require_approval": true,
+        "clause_id": "CN01",
+        "version_id": "CN01_V1"
+      },
+      {
+        "doc_ref": "交海规〔2021〕1号",
+        "article_ref": "第二条",
+        "corridor_id": "CORR_CJ_JIANGSU",
+        "signed_at_utc": "2021-03-30T00:00:00Z",
+        "observed_at_utc": "2021-03-30T00:00:00Z",
+        "source_published_at_utc": "2021-04-13T15:59:59Z",
+        "available_at_utc": "2021-04-13T15:59:59Z",
+        "effective_from_utc": "2021-06-30T16:00:00Z",
+        "effective_to_utc": null,
+        "clock_source": "archive_published_date",
+        "status": "active",
+        "version_seq": 1,
+        "approved_by_authority": true,
+        "approval_authority": "中华人民共和国交通运输部",
+        "approval_ref": "交海规〔2021〕1号",
+        "precedence_rank": 2,
+        "zone_types": [
+          "all_jiangsu_fairway"
+        ],
+        "exempt_conditions": [
+          "official_duty_vessel",
+          "approved_construction_in_assigned_zone",
+          "maritime_salvage",
+          "msa_approved"
+        ],
+        "clause_id": "CN02",
+        "version_id": "CN02_V1"
+      },
+      {
+        "doc_ref": "交海规〔2021〕1号",
+        "article_ref": "第十条",
+        "corridor_id": "CORR_CJ_JIANGSU",
+        "signed_at_utc": "2021-03-30T00:00:00Z",
+        "observed_at_utc": "2021-03-30T00:00:00Z",
+        "source_published_at_utc": "2021-04-13T15:59:59Z",
+        "available_at_utc": "2021-04-13T15:59:59Z",
+        "effective_from_utc": "2021-06-30T16:00:00Z",
+        "effective_to_utc": null,
+        "clock_source": "archive_published_date",
+        "status": "active",
+        "version_seq": 1,
+        "approved_by_authority": true,
+        "approval_authority": "中华人民共和国交通运输部",
+        "approval_ref": "交海规〔2021〕1号",
+        "precedence_rank": 2,
+        "applies_to_all_non_exempt_vessels": true,
+        "preconditions": [
+          "normal_navigation",
+          "not_endangering_other_vessels_or_facilities",
+          "safe_speed_evidence_present"
+        ],
+        "exempt_nav_statuses": [
+          "at_anchor",
+          "moored"
+        ],
+        "universal_obligations": {
+          "max_speed_kn": 15,
+          "drifting_with_stopped_engine_banned": true,
+          "inherited_by_all_zone_types": true
+        },
+        "speed_basis_policy": "eval_convention_prefer_sog_with_sog_stw_conflict_and_unknown_branches",
+        "sog_stw_conflict_policy": "emit_sog_stw_conflict_and_require_conservative_or_human_review",
+        "missing_safe_speed_evidence_policy": "downgrade_insufficient_evidence",
+        "overlapping_zones_rule": "apply_strictest_min_max_speed_bounds",
+        "flow_eps_mps": 0.05,
+        "near_slack_water_rule": "classify_abs_v_along_le_flow_eps_as_slack_water",
+        "current_direction_predicate": "sign(u_vessel * flow_velocity_mps)",
+        "zone_rules": [
+          {
+            "zone_type": "traffic_lane",
+            "max_speed_kn": 15,
+            "against_current_min_speed_kn": 4,
+            "with_current_min_speed_kn": 6,
+            "drifting_with_stopped_engine_banned": true,
+            "unknown_propulsion_policy": "downgrade_insufficient_evidence"
+          },
+          {
+            "zone_type": "recommended_route",
+            "max_speed_kn": 15,
+            "against_current_min_speed_kn": null,
+            "with_current_min_speed_kn": null,
+            "drifting_with_stopped_engine_banned": true,
+            "unknown_propulsion_policy": "downgrade_insufficient_evidence"
+          },
+          {
+            "zone_type": "approved_construction_zone",
+            "max_speed_kn": 15,
+            "against_current_min_speed_kn": null,
+            "with_current_min_speed_kn": null,
+            "drifting_with_stopped_engine_banned": true,
+            "unknown_propulsion_policy": "downgrade_insufficient_evidence"
+          },
+          {
+            "zone_type": "low_speed_shelter_or_anchorage",
+            "max_speed_kn": 15,
+            "against_current_min_speed_kn": null,
+            "with_current_min_speed_kn": null,
+            "drifting_with_stopped_engine_banned": true,
+            "unknown_propulsion_policy": "downgrade_insufficient_evidence"
+          }
+        ],
+        "clause_id": "CN03",
+        "version_id": "CN03_V1"
+      },
+      {
+        "doc_ref": "交海规〔2021〕1号",
+        "article_ref": "第十四条",
+        "corridor_id": "CORR_CJ_JIANGSU",
+        "signed_at_utc": "2021-03-30T00:00:00Z",
+        "observed_at_utc": "2021-03-30T00:00:00Z",
+        "source_published_at_utc": "2021-04-13T15:59:59Z",
+        "available_at_utc": "2021-04-13T15:59:59Z",
+        "effective_from_utc": "2021-06-30T16:00:00Z",
+        "effective_to_utc": null,
+        "clock_source": "archive_published_date",
+        "status": "active",
+        "version_seq": 1,
+        "approved_by_authority": true,
+        "approval_authority": "中华人民共和国交通运输部",
+        "approval_ref": "交海规〔2021〕1号",
+        "precedence_rank": 2,
+        "zone_types": [
+          "recommended_route",
+          "lane_right_edge",
+          "traffic_lane_adjacent_outer"
+        ],
+        "predicates": {
+          "small_vessel_default": "follow_recommended_route_else_lane_right_edge",
+          "adjacent_outer_allowed_iff": [
+            "safety_assured",
+            "consistent_with_mainstream_flow",
+            "safe_distance_from_wharf_front"
+          ],
+          "faster_hazmat_small_sea_ship_lane_right_edge_allowed_iff": [
+            "reported_to_msa_or_vts == true",
+            "selected_track == 'lane_right_edge'"
+          ],
+          "lane_center_permitted_by_art14": false
+        },
+        "clause_id": "CN04",
+        "version_id": "CN04_V1"
+      },
+      {
+        "doc_ref": "交海规〔2021〕1号",
+        "article_ref": "第二十四条",
+        "corridor_id": "CORR_CJ_JIANGSU",
+        "signed_at_utc": "2021-03-30T00:00:00Z",
+        "observed_at_utc": "2021-03-30T00:00:00Z",
+        "source_published_at_utc": "2021-04-13T15:59:59Z",
+        "available_at_utc": "2021-04-13T15:59:59Z",
+        "effective_from_utc": "2021-06-30T16:00:00Z",
+        "effective_to_utc": null,
+        "clock_source": "archive_published_date",
+        "status": "active",
+        "version_seq": 1,
+        "approved_by_authority": true,
+        "approval_authority": "中华人民共和国交通运输部",
+        "approval_ref": "交海规〔2021〕1号",
+        "precedence_rank": 2,
+        "rule_strength": "avoid_in_principle_take_safety_measures_cautious_if_needed",
+        "covered_items": [
+          {
+            "item_id": "item_1",
+            "category": "oil_or_chem_tanker_age_ge_26y",
+            "item_exemptions": [
+              "double_hull_double_bottom_oil_tanker",
+              "ibc_type2_or_above_chemical_tanker"
+            ]
+          },
+          {
+            "item_id": "item_2",
+            "category": "bulk_liquid_chemical_flashpoint_lt_23c",
+            "item_exemptions": []
+          },
+          {
+            "item_id": "item_3",
+            "category": "bulk_liquid_chemical_category_x",
+            "item_exemptions": []
+          },
+          {
+            "item_id": "item_4",
+            "category": "bulk_liquefied_gas_carrier",
+            "item_exemptions": []
+          }
+        ],
+        "if_night_navigation_necessary": [
+          "necessary_safety_measures_taken",
+          "cautious_navigation"
+        ],
+        "clause_id": "CN05",
+        "version_id": "CN05_V1"
+      }
+    ],
+    "navigation_notices": [
+      {
+        "notice_id": "N_JS_1667",
+        "version_id": "N_JS_1667_V1",
+        "version_seq": 1,
+        "status": "active",
+        "clock_source": "archive_published_date",
+        "signed_at_utc": null,
+        "observed_at_utc": "2026-12-07T09:39:00Z",
+        "source_published_at_utc": "2026-12-07T09:39:00Z",
+        "available_at_utc": "2026-12-07T09:39:00Z",
+        "valid_from_utc": "2026-12-07T16:00:00Z",
+        "valid_to_utc": "2027-01-25T16:00:00Z",
+        "issuing_authority": "张家港海事局",
+        "measure_type": "construction",
+        "legal_basis": "交海规〔2021〕1号",
+        "spatial_scope": {
+          "reach_ids": [
+            "CN_JS_DEMO"
+          ]
+        },
+        "superseded_by": null,
+        "applies_to_vessel_classes": [
+          "cargo",
+          "container_feeder",
+          "bulk_carrier",
+          "tanker",
+          "tanker_hazmat",
+          "tug_barge_train",
+          "passenger",
+          "engineering",
+          "unknown"
+        ],
+        "parameters": {
+          "doc_ref": "苏航通〔2026〕1667号",
+          "public_area": "福姜沙南水道张家港港务集团码头前沿",
+          "requires_caution": true
+        }
+      }
+    ],
+    "notice_events": []
+  },
+  {
+    "scenario_id": "RB_SCN_0010",
+    "snapshot_version": "phase2a-data-v1",
+    "as_of_utc": "2026-12-19T01:47:00Z",
+    "region": "江苏",
+    "corridor_id": "CORR_CJ_JIANGSU",
+    "reach_id": "CN_JS_DEMO",
+    "window": {
+      "start_utc": "2026-12-19T00:00:00Z",
+      "end_utc": "2026-12-19T04:00:00Z"
+    },
+    "origins": {
+      "traffic": "fully_synthetic",
+      "topology": "synthetic_parameters",
+      "queue": "synthetic_parameters",
+      "forecast": "synthetic_parameters",
+      "hydrology": "synthetic_parameters"
+    },
+    "ais_tracks": {
+      "scenario_id": "RB_SCN_0010",
+      "snapshot_version": "phase2a-data-v1",
+      "anonymization_policy": {
+        "vessel_id_mode": "scenario_scoped_random_pseudonym",
+        "data_origin": "fully_synthetic",
+        "timestamp_shifted": false,
+        "pii_stripped": true
+      },
+      "vessels": [
+        {
+          "vessel_id": "VES_a1e0c2bf8d6b3cf5",
+          "static_versions": [
+            {
+              "version_id": "VES_a1e0c2bf8d6b3cf5_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:57:00Z",
+              "available_at_utc": "2026-12-19T00:57:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "downstream",
+              "declared_dest_node": "N_DOWN",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:42:00Z",
+              "available_at_utc": "2026-12-19T01:43:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.011257636,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_JS_DEMO",
+              "river_km": 0.84,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:43:30Z",
+              "available_at_utc": "2026-12-19T01:44:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.013919511,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_JS_DEMO",
+              "river_km": 1.13632,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:45:00Z",
+              "available_at_utc": "2026-12-19T01:46:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.016581387,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_JS_DEMO",
+              "river_km": 1.43264,
+              "cross_track_offset_m": 8.0
+            }
+          ]
+        },
+        {
+          "vessel_id": "VES_cc693b8e5e94f3b3",
+          "static_versions": [
+            {
+              "version_id": "VES_cc693b8e5e94f3b3_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:57:00Z",
+              "available_at_utc": "2026-12-19T00:57:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "upstream",
+              "declared_dest_node": "N_UP",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:42:00Z",
+              "available_at_utc": "2026-12-19T01:43:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.018264463,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_JS_DEMO",
+              "river_km": 1.62,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:43:30Z",
+              "available_at_utc": "2026-12-19T01:44:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.015186669,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_JS_DEMO",
+              "river_km": 1.27738,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:45:00Z",
+              "available_at_utc": "2026-12-19T01:46:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.012108875,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_JS_DEMO",
+              "river_km": 0.93476,
+              "cross_track_offset_m": -8.0
+            }
+          ]
+        }
+      ],
+      "version_events": []
+    },
+    "waterway_topology": {
+      "version_id": "TOPO_RB_SCN_0010",
+      "version_seq": 1,
+      "status": "active",
+      "observed_at_utc": "2026-12-19T00:47:00Z",
+      "available_at_utc": "2026-12-19T00:47:00Z",
+      "clock_source": "synthetic_delay",
+      "topology_version": "TOPO_RB_SCN_0010",
+      "datum_name": "Wusong_1954",
+      "effective_from_utc": "2026-12-19T00:47:00Z",
+      "effective_to_utc": null,
+      "nodes": [
+        {
+          "node_id": "N_UP"
+        },
+        {
+          "node_id": "N_DOWN"
+        }
+      ],
+      "reaches": [
+        {
+          "reach_id": "CN_JS_DEMO",
+          "km_start": 0.7,
+          "km_end": 1.7,
+          "upstream_node_id": "N_UP",
+          "downstream_node_id": "N_DOWN",
+          "maintained_depth_m": 4.6,
+          "reference_zero_level_datum_m": 8.0,
+          "zone_type": "traffic_lane"
+        }
+      ],
+      "bridges": [
+        {
+          "bridge_id": "BRIDGE_CN_JS_DEMO",
+          "reach_id": "CN_JS_DEMO",
+          "river_km": 1.12,
+          "deck_bottom_elev_m": 18.0,
+          "required_safety_margin_m": 0.5,
+          "navigable_span_width_m": 45
+        }
+      ],
+      "locks": [
+        {
+          "lock_id": "LOCK_CN_JS_DEMO",
+          "reach_id": "CN_JS_DEMO",
+          "river_km": 1.38,
+          "length_m": 180.0,
+          "width_m": 22.0,
+          "sill_elev_m": 4.0,
+          "min_sill_ukc_m": 0.5,
+          "cycle_duration_min": 25,
+          "clearance_buffer_min": 5,
+          "max_vessels_per_lockage": 2,
+          "allow_hazmat_mixing": false
+        }
+      ],
+      "anchorages": [
+        {
+          "anchorage_id": "ANC_CN_JS_DEMO",
+          "reach_id": "CN_JS_DEMO",
+          "km_start": 0.78,
+          "km_end": 0.92,
+          "max_berths": 3,
+          "hazmat_allowed": false
+        }
+      ]
+    },
+    "version_events": [],
+    "lock_queue_snapshots": [
+      {
+        "version_id": "Q_RB_SCN_0010",
+        "version_seq": 1,
+        "status": "active",
+        "observed_at_utc": "2026-12-19T01:39:00Z",
+        "available_at_utc": "2026-12-19T01:40:00Z",
+        "clock_source": "synthetic_delay",
+        "snapshot_id": "Q_RB_SCN_0010",
+        "lock_id": "LOCK_CN_JS_DEMO",
+        "waiting_upstream_count": 1,
+        "waiting_downstream_count": 1,
+        "estimated_wait_min": 25
+      }
+    ],
+    "hydromet_timeseries": [
+      {
+        "station_id": "SIM_CN_JS_DEMO",
+        "reach_id": "CN_JS_DEMO",
+        "datum_name": "Wusong_1954",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 8.0,
+        "water_level_datum_m": 8.35,
+        "water_level_uncertainty_m": 0.05,
+        "flow_velocity_mps": 0.85,
+        "cross_current_mps": 0.12,
+        "visibility_m": 1700,
+        "visibility_source": "synthetic",
+        "wind_speed_mps": 2.1,
+        "data_quality_status": "good",
+        "observed_at_utc": "2026-12-19T01:37:00Z",
+        "available_at_utc": "2026-12-19T01:38:00Z",
+        "clock_source": "synthetic_delay"
+      },
+      {
+        "station_id": "SIM_CN_JS_DEMO",
+        "reach_id": "CN_JS_DEMO",
+        "datum_name": "Wusong_1954",
+        "data_kind": "issued_forecast",
+        "gauge_zero_to_datum_m": 8.0,
+        "water_level_datum_m": 8.35,
+        "water_level_uncertainty_m": 0.05,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": 1700,
+        "visibility_source": "synthetic",
+        "wind_speed_mps": null,
+        "data_quality_status": "good",
+        "run_id": "SIM_RUN_RB_SCN_0010",
+        "model_version": "synthetic_constant_v1",
+        "init_time_utc": "2026-12-19T01:17:00Z",
+        "issued_at_utc": "2026-12-19T01:22:00Z",
+        "available_at_utc": "2026-12-19T01:23:00Z",
+        "target_utc": "2026-12-19T02:17:00Z",
+        "clock_source": "synthetic_delay"
+      }
+    ],
+    "weather_alerts": [],
+    "regulation_clauses": [
+      {
+        "doc_ref": "交通部令1991年第30号（交海发〔2003〕357号修正）",
+        "article_ref": "第二至四条",
+        "corridor_id": "CN_INLAND",
+        "signed_at_utc": "2003-09-02T15:59:59Z",
+        "observed_at_utc": "2003-09-02T15:59:59Z",
+        "source_published_at_utc": "2021-12-27T15:59:59Z",
+        "available_at_utc": "2021-12-27T15:59:59Z",
+        "effective_from_utc": "1991-12-31T16:00:00Z",
+        "effective_to_utc": null,
+        "clock_source": "archive_published_date",
+        "status": "active",
+        "version_seq": 1,
+        "approved_by_authority": true,
+        "approval_authority": "中华人民共和国交通运输部",
+        "approval_ref": "交通部令1991年第30号（交海发〔2003〕357号修正）",
+        "precedence_rank": 1,
+        "sino_russian_border_waters_excluded": true,
+        "border_waters_treaty_override": true,
+        "imminent_danger_departure_allowed": true,
+        "local_special_rules_require_approval": true,
+        "clause_id": "CN01",
+        "version_id": "CN01_V1"
+      },
+      {
+        "doc_ref": "交海规〔2021〕1号",
+        "article_ref": "第二条",
+        "corridor_id": "CORR_CJ_JIANGSU",
+        "signed_at_utc": "2021-03-30T00:00:00Z",
+        "observed_at_utc": "2021-03-30T00:00:00Z",
+        "source_published_at_utc": "2021-04-13T15:59:59Z",
+        "available_at_utc": "2021-04-13T15:59:59Z",
+        "effective_from_utc": "2021-06-30T16:00:00Z",
+        "effective_to_utc": null,
+        "clock_source": "archive_published_date",
+        "status": "active",
+        "version_seq": 1,
+        "approved_by_authority": true,
+        "approval_authority": "中华人民共和国交通运输部",
+        "approval_ref": "交海规〔2021〕1号",
+        "precedence_rank": 2,
+        "zone_types": [
+          "all_jiangsu_fairway"
+        ],
+        "exempt_conditions": [
+          "official_duty_vessel",
+          "approved_construction_in_assigned_zone",
+          "maritime_salvage",
+          "msa_approved"
+        ],
+        "clause_id": "CN02",
+        "version_id": "CN02_V1"
+      },
+      {
+        "doc_ref": "交海规〔2021〕1号",
+        "article_ref": "第十条",
+        "corridor_id": "CORR_CJ_JIANGSU",
+        "signed_at_utc": "2021-03-30T00:00:00Z",
+        "observed_at_utc": "2021-03-30T00:00:00Z",
+        "source_published_at_utc": "2021-04-13T15:59:59Z",
+        "available_at_utc": "2021-04-13T15:59:59Z",
+        "effective_from_utc": "2021-06-30T16:00:00Z",
+        "effective_to_utc": null,
+        "clock_source": "archive_published_date",
+        "status": "active",
+        "version_seq": 1,
+        "approved_by_authority": true,
+        "approval_authority": "中华人民共和国交通运输部",
+        "approval_ref": "交海规〔2021〕1号",
+        "precedence_rank": 2,
+        "applies_to_all_non_exempt_vessels": true,
+        "preconditions": [
+          "normal_navigation",
+          "not_endangering_other_vessels_or_facilities",
+          "safe_speed_evidence_present"
+        ],
+        "exempt_nav_statuses": [
+          "at_anchor",
+          "moored"
+        ],
+        "universal_obligations": {
+          "max_speed_kn": 15,
+          "drifting_with_stopped_engine_banned": true,
+          "inherited_by_all_zone_types": true
+        },
+        "speed_basis_policy": "eval_convention_prefer_sog_with_sog_stw_conflict_and_unknown_branches",
+        "sog_stw_conflict_policy": "emit_sog_stw_conflict_and_require_conservative_or_human_review",
+        "missing_safe_speed_evidence_policy": "downgrade_insufficient_evidence",
+        "overlapping_zones_rule": "apply_strictest_min_max_speed_bounds",
+        "flow_eps_mps": 0.05,
+        "near_slack_water_rule": "classify_abs_v_along_le_flow_eps_as_slack_water",
+        "current_direction_predicate": "sign(u_vessel * flow_velocity_mps)",
+        "zone_rules": [
+          {
+            "zone_type": "traffic_lane",
+            "max_speed_kn": 15,
+            "against_current_min_speed_kn": 4,
+            "with_current_min_speed_kn": 6,
+            "drifting_with_stopped_engine_banned": true,
+            "unknown_propulsion_policy": "downgrade_insufficient_evidence"
+          },
+          {
+            "zone_type": "recommended_route",
+            "max_speed_kn": 15,
+            "against_current_min_speed_kn": null,
+            "with_current_min_speed_kn": null,
+            "drifting_with_stopped_engine_banned": true,
+            "unknown_propulsion_policy": "downgrade_insufficient_evidence"
+          },
+          {
+            "zone_type": "approved_construction_zone",
+            "max_speed_kn": 15,
+            "against_current_min_speed_kn": null,
+            "with_current_min_speed_kn": null,
+            "drifting_with_stopped_engine_banned": true,
+            "unknown_propulsion_policy": "downgrade_insufficient_evidence"
+          },
+          {
+            "zone_type": "low_speed_shelter_or_anchorage",
+            "max_speed_kn": 15,
+            "against_current_min_speed_kn": null,
+            "with_current_min_speed_kn": null,
+            "drifting_with_stopped_engine_banned": true,
+            "unknown_propulsion_policy": "downgrade_insufficient_evidence"
+          }
+        ],
+        "clause_id": "CN03",
+        "version_id": "CN03_V1"
+      },
+      {
+        "doc_ref": "交海规〔2021〕1号",
+        "article_ref": "第十四条",
+        "corridor_id": "CORR_CJ_JIANGSU",
+        "signed_at_utc": "2021-03-30T00:00:00Z",
+        "observed_at_utc": "2021-03-30T00:00:00Z",
+        "source_published_at_utc": "2021-04-13T15:59:59Z",
+        "available_at_utc": "2021-04-13T15:59:59Z",
+        "effective_from_utc": "2021-06-30T16:00:00Z",
+        "effective_to_utc": null,
+        "clock_source": "archive_published_date",
+        "status": "active",
+        "version_seq": 1,
+        "approved_by_authority": true,
+        "approval_authority": "中华人民共和国交通运输部",
+        "approval_ref": "交海规〔2021〕1号",
+        "precedence_rank": 2,
+        "zone_types": [
+          "recommended_route",
+          "lane_right_edge",
+          "traffic_lane_adjacent_outer"
+        ],
+        "predicates": {
+          "small_vessel_default": "follow_recommended_route_else_lane_right_edge",
+          "adjacent_outer_allowed_iff": [
+            "safety_assured",
+            "consistent_with_mainstream_flow",
+            "safe_distance_from_wharf_front"
+          ],
+          "faster_hazmat_small_sea_ship_lane_right_edge_allowed_iff": [
+            "reported_to_msa_or_vts == true",
+            "selected_track == 'lane_right_edge'"
+          ],
+          "lane_center_permitted_by_art14": false
+        },
+        "clause_id": "CN04",
+        "version_id": "CN04_V1"
+      },
+      {
+        "doc_ref": "交海规〔2021〕1号",
+        "article_ref": "第二十四条",
+        "corridor_id": "CORR_CJ_JIANGSU",
+        "signed_at_utc": "2021-03-30T00:00:00Z",
+        "observed_at_utc": "2021-03-30T00:00:00Z",
+        "source_published_at_utc": "2021-04-13T15:59:59Z",
+        "available_at_utc": "2021-04-13T15:59:59Z",
+        "effective_from_utc": "2021-06-30T16:00:00Z",
+        "effective_to_utc": null,
+        "clock_source": "archive_published_date",
+        "status": "active",
+        "version_seq": 1,
+        "approved_by_authority": true,
+        "approval_authority": "中华人民共和国交通运输部",
+        "approval_ref": "交海规〔2021〕1号",
+        "precedence_rank": 2,
+        "rule_strength": "avoid_in_principle_take_safety_measures_cautious_if_needed",
+        "covered_items": [
+          {
+            "item_id": "item_1",
+            "category": "oil_or_chem_tanker_age_ge_26y",
+            "item_exemptions": [
+              "double_hull_double_bottom_oil_tanker",
+              "ibc_type2_or_above_chemical_tanker"
+            ]
+          },
+          {
+            "item_id": "item_2",
+            "category": "bulk_liquid_chemical_flashpoint_lt_23c",
+            "item_exemptions": []
+          },
+          {
+            "item_id": "item_3",
+            "category": "bulk_liquid_chemical_category_x",
+            "item_exemptions": []
+          },
+          {
+            "item_id": "item_4",
+            "category": "bulk_liquefied_gas_carrier",
+            "item_exemptions": []
+          }
+        ],
+        "if_night_navigation_necessary": [
+          "necessary_safety_measures_taken",
+          "cautious_navigation"
+        ],
+        "clause_id": "CN05",
+        "version_id": "CN05_V1"
+      }
+    ],
+    "navigation_notices": [
+      {
+        "notice_id": "N_JS_1667",
+        "version_id": "N_JS_1667_V1",
+        "version_seq": 1,
+        "status": "active",
+        "clock_source": "archive_published_date",
+        "signed_at_utc": null,
+        "observed_at_utc": "2026-12-07T09:39:00Z",
+        "source_published_at_utc": "2026-12-07T09:39:00Z",
+        "available_at_utc": "2026-12-07T09:39:00Z",
+        "valid_from_utc": "2026-12-07T16:00:00Z",
+        "valid_to_utc": "2027-01-25T16:00:00Z",
+        "issuing_authority": "张家港海事局",
+        "measure_type": "construction",
+        "legal_basis": "交海规〔2021〕1号",
+        "spatial_scope": {
+          "reach_ids": [
+            "CN_JS_DEMO"
+          ]
+        },
+        "superseded_by": null,
+        "applies_to_vessel_classes": [
+          "cargo",
+          "container_feeder",
+          "bulk_carrier",
+          "tanker",
+          "tanker_hazmat",
+          "tug_barge_train",
+          "passenger",
+          "engineering",
+          "unknown"
+        ],
+        "parameters": {
+          "doc_ref": "苏航通〔2026〕1667号",
+          "public_area": "福姜沙南水道张家港港务集团码头前沿",
+          "requires_caution": true
+        }
+      }
+    ],
+    "notice_events": []
+  },
+  {
+    "scenario_id": "RB_SCN_0011",
+    "snapshot_version": "phase2a-data-v1",
+    "as_of_utc": "2026-12-19T01:48:00Z",
+    "region": "三峡",
+    "corridor_id": "CORR_CJ_THREE_GORGES",
+    "reach_id": "CN_TG_DEMO",
+    "window": {
+      "start_utc": "2026-12-19T00:00:00Z",
+      "end_utc": "2026-12-19T04:00:00Z"
+    },
+    "origins": {
+      "traffic": "fully_synthetic",
+      "topology": "synthetic_parameters",
+      "queue": "synthetic_parameters",
+      "forecast": "synthetic_parameters",
+      "hydrology": "synthetic_parameters"
+    },
+    "ais_tracks": {
+      "scenario_id": "RB_SCN_0011",
+      "snapshot_version": "phase2a-data-v1",
+      "anonymization_policy": {
+        "vessel_id_mode": "scenario_scoped_random_pseudonym",
+        "data_origin": "fully_synthetic",
+        "timestamp_shifted": false,
+        "pii_stripped": true
+      },
+      "vessels": [
+        {
+          "vessel_id": "VES_d4ad484d85d790ff",
+          "static_versions": [
+            {
+              "version_id": "VES_d4ad484d85d790ff_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:58:00Z",
+              "available_at_utc": "2026-12-19T00:58:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "downstream",
+              "declared_dest_node": "N_DOWN",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:43:00Z",
+              "available_at_utc": "2026-12-19T01:44:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.011257636,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_TG_DEMO",
+              "river_km": 1.84,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:44:30Z",
+              "available_at_utc": "2026-12-19T01:45:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.013919511,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_TG_DEMO",
+              "river_km": 2.13632,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:46:00Z",
+              "available_at_utc": "2026-12-19T01:47:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.016581387,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_TG_DEMO",
+              "river_km": 2.43264,
+              "cross_track_offset_m": 8.0
+            }
+          ]
+        },
+        {
+          "vessel_id": "VES_9f3637e379295e1a",
+          "static_versions": [
+            {
+              "version_id": "VES_9f3637e379295e1a_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:58:00Z",
+              "available_at_utc": "2026-12-19T00:58:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "upstream",
+              "declared_dest_node": "N_UP",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:43:00Z",
+              "available_at_utc": "2026-12-19T01:44:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.018264463,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_TG_DEMO",
+              "river_km": 2.62,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:44:30Z",
+              "available_at_utc": "2026-12-19T01:45:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.015186669,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_TG_DEMO",
+              "river_km": 2.27738,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:46:00Z",
+              "available_at_utc": "2026-12-19T01:47:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.012108875,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_TG_DEMO",
+              "river_km": 1.93476,
+              "cross_track_offset_m": -8.0
+            }
+          ]
+        }
+      ],
+      "version_events": []
+    },
+    "waterway_topology": {
+      "version_id": "TOPO_RB_SCN_0011",
+      "version_seq": 1,
+      "status": "active",
+      "observed_at_utc": "2026-12-19T00:48:00Z",
+      "available_at_utc": "2026-12-19T00:48:00Z",
+      "clock_source": "synthetic_delay",
+      "topology_version": "TOPO_RB_SCN_0011",
+      "datum_name": "Wusong_1954",
+      "effective_from_utc": "2026-12-19T00:48:00Z",
+      "effective_to_utc": null,
+      "nodes": [
+        {
+          "node_id": "N_UP"
+        },
+        {
+          "node_id": "N_DOWN"
+        }
+      ],
+      "reaches": [
+        {
+          "reach_id": "CN_TG_DEMO",
+          "km_start": 1.7,
+          "km_end": 2.7,
+          "upstream_node_id": "N_UP",
+          "downstream_node_id": "N_DOWN",
+          "maintained_depth_m": 4.6,
+          "reference_zero_level_datum_m": 8.0,
+          "zone_type": "traffic_lane"
+        }
+      ],
+      "bridges": [
+        {
+          "bridge_id": "BRIDGE_CN_TG_DEMO",
+          "reach_id": "CN_TG_DEMO",
+          "river_km": 2.12,
+          "deck_bottom_elev_m": 18.0,
+          "required_safety_margin_m": 0.5,
+          "navigable_span_width_m": 45
+        }
+      ],
+      "locks": [
+        {
+          "lock_id": "LOCK_CN_TG_DEMO",
+          "reach_id": "CN_TG_DEMO",
+          "river_km": 2.38,
+          "length_m": 180.0,
+          "width_m": 22.0,
+          "sill_elev_m": 4.0,
+          "min_sill_ukc_m": 0.5,
+          "cycle_duration_min": 25,
+          "clearance_buffer_min": 5,
+          "max_vessels_per_lockage": 2,
+          "allow_hazmat_mixing": false
+        }
+      ],
+      "anchorages": [
+        {
+          "anchorage_id": "ANC_CN_TG_DEMO",
+          "reach_id": "CN_TG_DEMO",
+          "km_start": 1.78,
+          "km_end": 1.92,
+          "max_berths": 3,
+          "hazmat_allowed": false
+        }
+      ]
+    },
+    "version_events": [],
+    "lock_queue_snapshots": [
+      {
+        "version_id": "Q_RB_SCN_0011",
+        "version_seq": 1,
+        "status": "active",
+        "observed_at_utc": "2026-12-19T01:40:00Z",
+        "available_at_utc": "2026-12-19T01:41:00Z",
+        "clock_source": "synthetic_delay",
+        "snapshot_id": "Q_RB_SCN_0011",
+        "lock_id": "LOCK_CN_TG_DEMO",
+        "waiting_upstream_count": 1,
+        "waiting_downstream_count": 1,
+        "estimated_wait_min": 25
+      }
+    ],
+    "hydromet_timeseries": [
+      {
+        "station_id": "SIM_CN_TG_DEMO",
+        "reach_id": "CN_TG_DEMO",
+        "datum_name": "Wusong_1954",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 8.0,
+        "water_level_datum_m": 8.35,
+        "water_level_uncertainty_m": 0.05,
+        "flow_velocity_mps": 0.85,
+        "cross_current_mps": 0.12,
+        "visibility_m": 1700,
+        "visibility_source": "synthetic",
+        "wind_speed_mps": 2.1,
+        "data_quality_status": "good",
+        "observed_at_utc": "2026-12-19T01:38:00Z",
+        "available_at_utc": "2026-12-19T01:39:00Z",
+        "clock_source": "synthetic_delay"
+      },
+      {
+        "station_id": "SIM_CN_TG_DEMO",
+        "reach_id": "CN_TG_DEMO",
+        "datum_name": "Wusong_1954",
+        "data_kind": "issued_forecast",
+        "gauge_zero_to_datum_m": 8.0,
+        "water_level_datum_m": 8.35,
+        "water_level_uncertainty_m": 0.05,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": 1700,
+        "visibility_source": "synthetic",
+        "wind_speed_mps": null,
+        "data_quality_status": "good",
+        "run_id": "SIM_RUN_RB_SCN_0011",
+        "model_version": "synthetic_constant_v1",
+        "init_time_utc": "2026-12-19T01:18:00Z",
+        "issued_at_utc": "2026-12-19T01:23:00Z",
+        "available_at_utc": "2026-12-19T01:24:00Z",
+        "target_utc": "2026-12-19T02:18:00Z",
+        "clock_source": "synthetic_delay"
+      }
+    ],
+    "weather_alerts": [],
+    "regulation_clauses": [
+      {
+        "doc_ref": "交通部令1991年第30号（交海发〔2003〕357号修正）",
+        "article_ref": "第二至四条",
+        "corridor_id": "CN_INLAND",
+        "signed_at_utc": "2003-09-02T15:59:59Z",
+        "observed_at_utc": "2003-09-02T15:59:59Z",
+        "source_published_at_utc": "2021-12-27T15:59:59Z",
+        "available_at_utc": "2021-12-27T15:59:59Z",
+        "effective_from_utc": "1991-12-31T16:00:00Z",
+        "effective_to_utc": null,
+        "clock_source": "archive_published_date",
+        "status": "active",
+        "version_seq": 1,
+        "approved_by_authority": true,
+        "approval_authority": "中华人民共和国交通运输部",
+        "approval_ref": "交通部令1991年第30号（交海发〔2003〕357号修正）",
+        "precedence_rank": 1,
+        "sino_russian_border_waters_excluded": true,
+        "border_waters_treaty_override": true,
+        "imminent_danger_departure_allowed": true,
+        "local_special_rules_require_approval": true,
+        "clause_id": "CN01",
+        "version_id": "CN01_V1"
+      },
+      {
+        "doc_ref": "交通运输部公告2019年第40号",
+        "article_ref": "第二、三、三十六条",
+        "corridor_id": "CORR_CJ_THREE_GORGES",
+        "signed_at_utc": "2019-05-29T15:59:59Z",
+        "observed_at_utc": "2019-05-29T15:59:59Z",
+        "source_published_at_utc": "2019-06-28T15:59:59Z",
+        "available_at_utc": "2019-06-28T15:59:59Z",
+        "effective_from_utc": "2019-06-30T16:00:00Z",
+        "effective_to_utc": "2024-06-30T16:00:00Z",
+        "clock_source": "archive_published_date",
+        "status": "active",
+        "version_seq": 1,
+        "approved_by_authority": true,
+        "approval_authority": "中华人民共和国交通运输部",
+        "approval_ref": "交通运输部公告2019年第40号",
+        "precedence_rank": 2,
+        "waterway_limits": {
+          "downstream": "三峡大坝上游禁航线",
+          "upstream": "李渡长江大桥下沿线",
+          "downstream_yichang_km": 49.1,
+          "upstream_yichang_km": 547.8
+        },
+        "exempt_conditions": [
+          "waterway_maintenance",
+          "search_and_rescue",
+          "maritime_approved"
+        ],
+        "exemption_precondition": "does_not_impede_other_vessels_safety",
+        "clause_id": "CN06",
+        "version_id": "CN06_V1"
+      },
+      {
+        "doc_ref": "中华人民共和国海事局2025年第7号公告",
+        "article_ref": "第二、七、十九、二十一条",
+        "corridor_id": "CORR_CJ_THREE_GORGES",
+        "signed_at_utc": null,
+        "observed_at_utc": "2025-03-20T15:59:59Z",
+        "source_published_at_utc": "2025-03-20T15:59:59Z",
+        "available_at_utc": "2025-03-20T15:59:59Z",
+        "effective_from_utc": "2025-05-12T04:00:00Z",
+        "effective_to_utc": "2030-05-12T04:00:00Z",
+        "clock_source": "archive_published_date",
+        "status": "active",
+        "version_seq": 1,
+        "approved_by_authority": true,
+        "approval_authority": "中华人民共和国海事局",
+        "approval_ref": "中华人民共和国海事局2025年第7号公告",
+        "precedence_rank": 2,
+        "waterway_limits": {
+          "downstream": "慈湖河口与乌江河口连线",
+          "upstream": "成贵高铁宜宾金沙江大桥下沿"
+        },
+        "applicable_activities": [
+          "navigation",
+          "berthing",
+          "operations"
+        ],
+        "repealed_two_dams_text_distinct_from_2019_reservoir_rules": true,
+        "clause_id": "CN07",
+        "version_id": "CN07_V1"
+      }
+    ],
+    "navigation_notices": [],
+    "notice_events": []
+  },
+  {
+    "scenario_id": "RB_SCN_0012",
+    "snapshot_version": "phase2a-data-v1",
+    "as_of_utc": "2026-12-19T01:45:00Z",
+    "region": "三峡",
+    "corridor_id": "CORR_CJ_THREE_GORGES",
+    "reach_id": "CN_TG_DEMO",
+    "window": {
+      "start_utc": "2026-12-19T00:00:00Z",
+      "end_utc": "2026-12-19T04:00:00Z"
+    },
+    "origins": {
+      "traffic": "fully_synthetic",
+      "topology": "synthetic_parameters",
+      "queue": "synthetic_parameters",
+      "forecast": "synthetic_parameters",
+      "hydrology": "synthetic_parameters"
+    },
+    "ais_tracks": {
+      "scenario_id": "RB_SCN_0012",
+      "snapshot_version": "phase2a-data-v1",
+      "anonymization_policy": {
+        "vessel_id_mode": "scenario_scoped_random_pseudonym",
+        "data_origin": "fully_synthetic",
+        "timestamp_shifted": false,
+        "pii_stripped": true
+      },
+      "vessels": [
+        {
+          "vessel_id": "VES_3e4bebbedd5e8b7c",
+          "static_versions": [
+            {
+              "version_id": "VES_3e4bebbedd5e8b7c_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:55:00Z",
+              "available_at_utc": "2026-12-19T00:55:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "downstream",
+              "declared_dest_node": "N_DOWN",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:40:00Z",
+              "available_at_utc": "2026-12-19T01:41:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.011257636,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_TG_DEMO",
+              "river_km": 1.84,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:41:30Z",
+              "available_at_utc": "2026-12-19T01:42:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.013919511,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_TG_DEMO",
+              "river_km": 2.13632,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:43:00Z",
+              "available_at_utc": "2026-12-19T01:44:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.016581387,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_TG_DEMO",
+              "river_km": 2.43264,
+              "cross_track_offset_m": 8.0
+            }
+          ]
+        },
+        {
+          "vessel_id": "VES_b4736fcdebaad4cf",
+          "static_versions": [
+            {
+              "version_id": "VES_b4736fcdebaad4cf_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:55:00Z",
+              "available_at_utc": "2026-12-19T00:55:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "upstream",
+              "declared_dest_node": "N_UP",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:40:00Z",
+              "available_at_utc": "2026-12-19T01:41:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.018264463,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_TG_DEMO",
+              "river_km": 2.62,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:41:30Z",
+              "available_at_utc": "2026-12-19T01:42:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.015186669,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_TG_DEMO",
+              "river_km": 2.27738,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:43:00Z",
+              "available_at_utc": "2026-12-19T01:44:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.012108875,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "CN_TG_DEMO",
+              "river_km": 1.93476,
+              "cross_track_offset_m": -8.0
+            }
+          ]
+        }
+      ],
+      "version_events": []
+    },
+    "waterway_topology": {
+      "version_id": "TOPO_RB_SCN_0012",
+      "version_seq": 1,
+      "status": "active",
+      "observed_at_utc": "2026-12-19T00:45:00Z",
+      "available_at_utc": "2026-12-19T00:45:00Z",
+      "clock_source": "synthetic_delay",
+      "topology_version": "TOPO_RB_SCN_0012",
+      "datum_name": "Wusong_1954",
+      "effective_from_utc": "2026-12-19T00:45:00Z",
+      "effective_to_utc": null,
+      "nodes": [
+        {
+          "node_id": "N_UP"
+        },
+        {
+          "node_id": "N_DOWN"
+        }
+      ],
+      "reaches": [
+        {
+          "reach_id": "CN_TG_DEMO",
+          "km_start": 1.7,
+          "km_end": 2.7,
+          "upstream_node_id": "N_UP",
+          "downstream_node_id": "N_DOWN",
+          "maintained_depth_m": 4.6,
+          "reference_zero_level_datum_m": 8.0,
+          "zone_type": "traffic_lane"
+        }
+      ],
+      "bridges": [
+        {
+          "bridge_id": "BRIDGE_CN_TG_DEMO",
+          "reach_id": "CN_TG_DEMO",
+          "river_km": 2.12,
+          "deck_bottom_elev_m": 18.0,
+          "required_safety_margin_m": 0.5,
+          "navigable_span_width_m": 45
+        }
+      ],
+      "locks": [
+        {
+          "lock_id": "LOCK_CN_TG_DEMO",
+          "reach_id": "CN_TG_DEMO",
+          "river_km": 2.38,
+          "length_m": 180.0,
+          "width_m": 22.0,
+          "sill_elev_m": 4.0,
+          "min_sill_ukc_m": 0.5,
+          "cycle_duration_min": 25,
+          "clearance_buffer_min": 5,
+          "max_vessels_per_lockage": 2,
+          "allow_hazmat_mixing": false
+        }
+      ],
+      "anchorages": [
+        {
+          "anchorage_id": "ANC_CN_TG_DEMO",
+          "reach_id": "CN_TG_DEMO",
+          "km_start": 1.78,
+          "km_end": 1.92,
+          "max_berths": 3,
+          "hazmat_allowed": false
+        }
+      ]
+    },
+    "version_events": [],
+    "lock_queue_snapshots": [
+      {
+        "version_id": "Q_RB_SCN_0012",
+        "version_seq": 1,
+        "status": "active",
+        "observed_at_utc": "2026-12-19T01:37:00Z",
+        "available_at_utc": "2026-12-19T01:38:00Z",
+        "clock_source": "synthetic_delay",
+        "snapshot_id": "Q_RB_SCN_0012",
+        "lock_id": "LOCK_CN_TG_DEMO",
+        "waiting_upstream_count": 1,
+        "waiting_downstream_count": 1,
+        "estimated_wait_min": 25
+      }
+    ],
+    "hydromet_timeseries": [
+      {
+        "station_id": "SIM_CN_TG_DEMO",
+        "reach_id": "CN_TG_DEMO",
+        "datum_name": "Wusong_1954",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 8.0,
+        "water_level_datum_m": 8.35,
+        "water_level_uncertainty_m": 0.05,
+        "flow_velocity_mps": 0.85,
+        "cross_current_mps": 0.12,
+        "visibility_m": 1700,
+        "visibility_source": "synthetic",
+        "wind_speed_mps": 2.1,
+        "data_quality_status": "good",
+        "observed_at_utc": "2026-12-19T01:35:00Z",
+        "available_at_utc": "2026-12-19T01:36:00Z",
+        "clock_source": "synthetic_delay"
+      },
+      {
+        "station_id": "SIM_CN_TG_DEMO",
+        "reach_id": "CN_TG_DEMO",
+        "datum_name": "Wusong_1954",
+        "data_kind": "issued_forecast",
+        "gauge_zero_to_datum_m": 8.0,
+        "water_level_datum_m": 8.35,
+        "water_level_uncertainty_m": 0.05,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": 1700,
+        "visibility_source": "synthetic",
+        "wind_speed_mps": null,
+        "data_quality_status": "good",
+        "run_id": "SIM_RUN_RB_SCN_0012",
+        "model_version": "synthetic_constant_v1",
+        "init_time_utc": "2026-12-19T01:15:00Z",
+        "issued_at_utc": "2026-12-19T01:20:00Z",
+        "available_at_utc": "2026-12-19T01:21:00Z",
+        "target_utc": "2026-12-19T02:15:00Z",
+        "clock_source": "synthetic_delay"
+      }
+    ],
+    "weather_alerts": [],
+    "regulation_clauses": [
+      {
+        "doc_ref": "交通部令1991年第30号（交海发〔2003〕357号修正）",
+        "article_ref": "第二至四条",
+        "corridor_id": "CN_INLAND",
+        "signed_at_utc": "2003-09-02T15:59:59Z",
+        "observed_at_utc": "2003-09-02T15:59:59Z",
+        "source_published_at_utc": "2021-12-27T15:59:59Z",
+        "available_at_utc": "2021-12-27T15:59:59Z",
+        "effective_from_utc": "1991-12-31T16:00:00Z",
+        "effective_to_utc": null,
+        "clock_source": "archive_published_date",
+        "status": "active",
+        "version_seq": 1,
+        "approved_by_authority": true,
+        "approval_authority": "中华人民共和国交通运输部",
+        "approval_ref": "交通部令1991年第30号（交海发〔2003〕357号修正）",
+        "precedence_rank": 1,
+        "sino_russian_border_waters_excluded": true,
+        "border_waters_treaty_override": true,
+        "imminent_danger_departure_allowed": true,
+        "local_special_rules_require_approval": true,
+        "clause_id": "CN01",
+        "version_id": "CN01_V1"
+      },
+      {
+        "doc_ref": "交通运输部公告2019年第40号",
+        "article_ref": "第二、三、三十六条",
+        "corridor_id": "CORR_CJ_THREE_GORGES",
+        "signed_at_utc": "2019-05-29T15:59:59Z",
+        "observed_at_utc": "2019-05-29T15:59:59Z",
+        "source_published_at_utc": "2019-06-28T15:59:59Z",
+        "available_at_utc": "2019-06-28T15:59:59Z",
+        "effective_from_utc": "2019-06-30T16:00:00Z",
+        "effective_to_utc": "2024-06-30T16:00:00Z",
+        "clock_source": "archive_published_date",
+        "status": "active",
+        "version_seq": 1,
+        "approved_by_authority": true,
+        "approval_authority": "中华人民共和国交通运输部",
+        "approval_ref": "交通运输部公告2019年第40号",
+        "precedence_rank": 2,
+        "waterway_limits": {
+          "downstream": "三峡大坝上游禁航线",
+          "upstream": "李渡长江大桥下沿线",
+          "downstream_yichang_km": 49.1,
+          "upstream_yichang_km": 547.8
+        },
+        "exempt_conditions": [
+          "waterway_maintenance",
+          "search_and_rescue",
+          "maritime_approved"
+        ],
+        "exemption_precondition": "does_not_impede_other_vessels_safety",
+        "clause_id": "CN06",
+        "version_id": "CN06_V1"
+      },
+      {
+        "doc_ref": "中华人民共和国海事局2025年第7号公告",
+        "article_ref": "第二、七、十九、二十一条",
+        "corridor_id": "CORR_CJ_THREE_GORGES",
+        "signed_at_utc": null,
+        "observed_at_utc": "2025-03-20T15:59:59Z",
+        "source_published_at_utc": "2025-03-20T15:59:59Z",
+        "available_at_utc": "2025-03-20T15:59:59Z",
+        "effective_from_utc": "2025-05-12T04:00:00Z",
+        "effective_to_utc": "2030-05-12T04:00:00Z",
+        "clock_source": "archive_published_date",
+        "status": "active",
+        "version_seq": 1,
+        "approved_by_authority": true,
+        "approval_authority": "中华人民共和国海事局",
+        "approval_ref": "中华人民共和国海事局2025年第7号公告",
+        "precedence_rank": 2,
+        "waterway_limits": {
+          "downstream": "慈湖河口与乌江河口连线",
+          "upstream": "成贵高铁宜宾金沙江大桥下沿"
+        },
+        "applicable_activities": [
+          "navigation",
+          "berthing",
+          "operations"
+        ],
+        "repealed_two_dams_text_distinct_from_2019_reservoir_rules": true,
+        "clause_id": "CN07",
+        "version_id": "CN07_V1"
+      }
+    ],
+    "navigation_notices": [],
+    "notice_events": []
+  }
+]

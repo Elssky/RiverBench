@@ -1,0 +1,1174 @@
+[
+  {
+    "scenario_id": "RB_SCN_0005",
+    "snapshot_version": "phase2a-data-v1",
+    "as_of_utc": "2026-12-19T01:46:00Z",
+    "region": "Markland",
+    "corridor_id": "CORR_OHIO",
+    "reach_id": "US_MARKLAND",
+    "window": {
+      "start_utc": "2026-12-19T00:00:00Z",
+      "end_utc": "2026-12-19T04:00:00Z"
+    },
+    "origins": {
+      "traffic": "fully_synthetic",
+      "topology": "synthetic_parameters",
+      "queue": "synthetic_parameters",
+      "forecast": "synthetic_parameters",
+      "hydrology": "synthetic_parameters"
+    },
+    "ais_tracks": {
+      "scenario_id": "RB_SCN_0005",
+      "snapshot_version": "phase2a-data-v1",
+      "anonymization_policy": {
+        "vessel_id_mode": "scenario_scoped_random_pseudonym",
+        "data_origin": "fully_synthetic",
+        "timestamp_shifted": false,
+        "pii_stripped": true
+      },
+      "vessels": [
+        {
+          "vessel_id": "VES_e1fa9f1e6a3496bf",
+          "static_versions": [
+            {
+              "version_id": "VES_e1fa9f1e6a3496bf_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:56:00Z",
+              "available_at_utc": "2026-12-19T00:56:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "downstream",
+              "declared_dest_node": "N_DOWN",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:41:00Z",
+              "available_at_utc": "2026-12-19T01:42:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.011257636,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 854.84,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:42:30Z",
+              "available_at_utc": "2026-12-19T01:43:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.013919511,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 855.13632,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:44:00Z",
+              "available_at_utc": "2026-12-19T01:45:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.016581387,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 855.43264,
+              "cross_track_offset_m": 8.0
+            }
+          ]
+        },
+        {
+          "vessel_id": "VES_1e147bce2ae325d3",
+          "static_versions": [
+            {
+              "version_id": "VES_1e147bce2ae325d3_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:56:00Z",
+              "available_at_utc": "2026-12-19T00:56:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "upstream",
+              "declared_dest_node": "N_UP",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:41:00Z",
+              "available_at_utc": "2026-12-19T01:42:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.018264463,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 855.62,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:42:30Z",
+              "available_at_utc": "2026-12-19T01:43:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.015186669,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 855.27738,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:44:00Z",
+              "available_at_utc": "2026-12-19T01:45:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.012108875,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 854.93476,
+              "cross_track_offset_m": -8.0
+            }
+          ]
+        }
+      ],
+      "version_events": []
+    },
+    "waterway_topology": {
+      "version_id": "TOPO_RB_SCN_0005",
+      "version_seq": 1,
+      "status": "active",
+      "observed_at_utc": "2026-12-19T00:46:00Z",
+      "available_at_utc": "2026-12-19T00:46:00Z",
+      "clock_source": "synthetic_delay",
+      "topology_version": "TOPO_RB_SCN_0005",
+      "datum_name": "SIM_LOCAL",
+      "effective_from_utc": "2026-12-19T00:46:00Z",
+      "effective_to_utc": null,
+      "nodes": [
+        {
+          "node_id": "N_UP"
+        },
+        {
+          "node_id": "N_DOWN"
+        }
+      ],
+      "reaches": [
+        {
+          "reach_id": "US_MARKLAND",
+          "km_start": 854.7,
+          "km_end": 855.7,
+          "upstream_node_id": "N_UP",
+          "downstream_node_id": "N_DOWN",
+          "maintained_depth_m": 4.6,
+          "reference_zero_level_datum_m": 100.0,
+          "zone_type": "traffic_lane"
+        }
+      ],
+      "bridges": [
+        {
+          "bridge_id": "BRIDGE_US_MARKLAND",
+          "reach_id": "US_MARKLAND",
+          "river_km": 855.12,
+          "deck_bottom_elev_m": 110.0,
+          "required_safety_margin_m": 0.5,
+          "navigable_span_width_m": 45
+        }
+      ],
+      "locks": [
+        {
+          "lock_id": "LOCK_US_MARKLAND",
+          "reach_id": "US_MARKLAND",
+          "river_km": 855.38,
+          "length_m": 180.0,
+          "width_m": 22.0,
+          "sill_elev_m": 96.0,
+          "min_sill_ukc_m": 0.5,
+          "cycle_duration_min": 25,
+          "clearance_buffer_min": 5,
+          "max_vessels_per_lockage": 2,
+          "allow_hazmat_mixing": false
+        }
+      ],
+      "anchorages": [
+        {
+          "anchorage_id": "ANC_US_MARKLAND",
+          "reach_id": "US_MARKLAND",
+          "km_start": 854.78,
+          "km_end": 854.92,
+          "max_berths": 3,
+          "hazmat_allowed": false
+        }
+      ]
+    },
+    "version_events": [],
+    "lock_queue_snapshots": [
+      {
+        "version_id": "Q_RB_SCN_0005",
+        "version_seq": 1,
+        "status": "active",
+        "observed_at_utc": "2026-12-19T01:38:00Z",
+        "available_at_utc": "2026-12-19T01:39:00Z",
+        "clock_source": "synthetic_delay",
+        "snapshot_id": "Q_RB_SCN_0005",
+        "lock_id": "LOCK_US_MARKLAND",
+        "waiting_upstream_count": 1,
+        "waiting_downstream_count": 1,
+        "estimated_wait_min": 25
+      }
+    ],
+    "hydromet_timeseries": [
+      {
+        "station_id": "SIM_US_MARKLAND",
+        "reach_id": "US_MARKLAND",
+        "datum_name": "SIM_LOCAL",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 100.0,
+        "water_level_datum_m": 100.35,
+        "water_level_uncertainty_m": 0.05,
+        "flow_velocity_mps": 0.85,
+        "cross_current_mps": 0.12,
+        "visibility_m": 1700,
+        "visibility_source": "synthetic",
+        "wind_speed_mps": 2.1,
+        "data_quality_status": "good",
+        "observed_at_utc": "2026-12-19T01:36:00Z",
+        "available_at_utc": "2026-12-19T01:37:00Z",
+        "clock_source": "synthetic_delay"
+      },
+      {
+        "station_id": "SIM_US_MARKLAND",
+        "reach_id": "US_MARKLAND",
+        "datum_name": "SIM_LOCAL",
+        "data_kind": "issued_forecast",
+        "gauge_zero_to_datum_m": 100.0,
+        "water_level_datum_m": 100.35,
+        "water_level_uncertainty_m": 0.05,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": 1700,
+        "visibility_source": "synthetic",
+        "wind_speed_mps": null,
+        "data_quality_status": "good",
+        "run_id": "SIM_RUN_RB_SCN_0005",
+        "model_version": "synthetic_constant_v1",
+        "init_time_utc": "2026-12-19T01:16:00Z",
+        "issued_at_utc": "2026-12-19T01:21:00Z",
+        "available_at_utc": "2026-12-19T01:22:00Z",
+        "target_utc": "2026-12-19T02:16:00Z",
+        "clock_source": "synthetic_delay"
+      }
+    ],
+    "weather_alerts": [],
+    "regulation_clauses": [],
+    "navigation_notices": [],
+    "notice_events": []
+  },
+  {
+    "scenario_id": "RB_SCN_0006",
+    "snapshot_version": "phase2a-data-v1",
+    "as_of_utc": "2026-12-19T01:47:00Z",
+    "region": "Markland",
+    "corridor_id": "CORR_OHIO",
+    "reach_id": "US_MARKLAND",
+    "window": {
+      "start_utc": "2026-12-19T00:00:00Z",
+      "end_utc": "2026-12-19T04:00:00Z"
+    },
+    "origins": {
+      "traffic": "fully_synthetic",
+      "topology": "synthetic_parameters",
+      "queue": "synthetic_parameters",
+      "forecast": "synthetic_parameters",
+      "hydrology": "synthetic_parameters"
+    },
+    "ais_tracks": {
+      "scenario_id": "RB_SCN_0006",
+      "snapshot_version": "phase2a-data-v1",
+      "anonymization_policy": {
+        "vessel_id_mode": "scenario_scoped_random_pseudonym",
+        "data_origin": "fully_synthetic",
+        "timestamp_shifted": false,
+        "pii_stripped": true
+      },
+      "vessels": [
+        {
+          "vessel_id": "VES_5a14e6154c50a3e5",
+          "static_versions": [
+            {
+              "version_id": "VES_5a14e6154c50a3e5_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:57:00Z",
+              "available_at_utc": "2026-12-19T00:57:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "downstream",
+              "declared_dest_node": "N_DOWN",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:42:00Z",
+              "available_at_utc": "2026-12-19T01:43:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.011257636,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 854.84,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:43:30Z",
+              "available_at_utc": "2026-12-19T01:44:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.013919511,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 855.13632,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:45:00Z",
+              "available_at_utc": "2026-12-19T01:46:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.016581387,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 855.43264,
+              "cross_track_offset_m": 8.0
+            }
+          ]
+        },
+        {
+          "vessel_id": "VES_26417df66f884541",
+          "static_versions": [
+            {
+              "version_id": "VES_26417df66f884541_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:57:00Z",
+              "available_at_utc": "2026-12-19T00:57:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "upstream",
+              "declared_dest_node": "N_UP",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:42:00Z",
+              "available_at_utc": "2026-12-19T01:43:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.018264463,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 855.62,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:43:30Z",
+              "available_at_utc": "2026-12-19T01:44:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.015186669,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 855.27738,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:45:00Z",
+              "available_at_utc": "2026-12-19T01:46:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.012108875,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 854.93476,
+              "cross_track_offset_m": -8.0
+            }
+          ]
+        }
+      ],
+      "version_events": []
+    },
+    "waterway_topology": {
+      "version_id": "TOPO_RB_SCN_0006",
+      "version_seq": 1,
+      "status": "active",
+      "observed_at_utc": "2026-12-19T00:47:00Z",
+      "available_at_utc": "2026-12-19T00:47:00Z",
+      "clock_source": "synthetic_delay",
+      "topology_version": "TOPO_RB_SCN_0006",
+      "datum_name": "SIM_LOCAL",
+      "effective_from_utc": "2026-12-19T00:47:00Z",
+      "effective_to_utc": null,
+      "nodes": [
+        {
+          "node_id": "N_UP"
+        },
+        {
+          "node_id": "N_DOWN"
+        }
+      ],
+      "reaches": [
+        {
+          "reach_id": "US_MARKLAND",
+          "km_start": 854.7,
+          "km_end": 855.7,
+          "upstream_node_id": "N_UP",
+          "downstream_node_id": "N_DOWN",
+          "maintained_depth_m": 4.6,
+          "reference_zero_level_datum_m": 100.0,
+          "zone_type": "traffic_lane"
+        }
+      ],
+      "bridges": [
+        {
+          "bridge_id": "BRIDGE_US_MARKLAND",
+          "reach_id": "US_MARKLAND",
+          "river_km": 855.12,
+          "deck_bottom_elev_m": 110.0,
+          "required_safety_margin_m": 0.5,
+          "navigable_span_width_m": 45
+        }
+      ],
+      "locks": [
+        {
+          "lock_id": "LOCK_US_MARKLAND",
+          "reach_id": "US_MARKLAND",
+          "river_km": 855.38,
+          "length_m": 180.0,
+          "width_m": 22.0,
+          "sill_elev_m": 96.0,
+          "min_sill_ukc_m": 0.5,
+          "cycle_duration_min": 25,
+          "clearance_buffer_min": 5,
+          "max_vessels_per_lockage": 2,
+          "allow_hazmat_mixing": false
+        }
+      ],
+      "anchorages": [
+        {
+          "anchorage_id": "ANC_US_MARKLAND",
+          "reach_id": "US_MARKLAND",
+          "km_start": 854.78,
+          "km_end": 854.92,
+          "max_berths": 3,
+          "hazmat_allowed": false
+        }
+      ]
+    },
+    "version_events": [],
+    "lock_queue_snapshots": [
+      {
+        "version_id": "Q_RB_SCN_0006",
+        "version_seq": 1,
+        "status": "active",
+        "observed_at_utc": "2026-12-19T01:39:00Z",
+        "available_at_utc": "2026-12-19T01:40:00Z",
+        "clock_source": "synthetic_delay",
+        "snapshot_id": "Q_RB_SCN_0006",
+        "lock_id": "LOCK_US_MARKLAND",
+        "waiting_upstream_count": 1,
+        "waiting_downstream_count": 1,
+        "estimated_wait_min": 25
+      }
+    ],
+    "hydromet_timeseries": [
+      {
+        "station_id": "SIM_US_MARKLAND",
+        "reach_id": "US_MARKLAND",
+        "datum_name": "SIM_LOCAL",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 100.0,
+        "water_level_datum_m": 100.35,
+        "water_level_uncertainty_m": 0.05,
+        "flow_velocity_mps": 0.85,
+        "cross_current_mps": 0.12,
+        "visibility_m": 1700,
+        "visibility_source": "synthetic",
+        "wind_speed_mps": 2.1,
+        "data_quality_status": "good",
+        "observed_at_utc": "2026-12-19T01:37:00Z",
+        "available_at_utc": "2026-12-19T01:38:00Z",
+        "clock_source": "synthetic_delay"
+      },
+      {
+        "station_id": "SIM_US_MARKLAND",
+        "reach_id": "US_MARKLAND",
+        "datum_name": "SIM_LOCAL",
+        "data_kind": "issued_forecast",
+        "gauge_zero_to_datum_m": 100.0,
+        "water_level_datum_m": 100.35,
+        "water_level_uncertainty_m": 0.05,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": 1700,
+        "visibility_source": "synthetic",
+        "wind_speed_mps": null,
+        "data_quality_status": "good",
+        "run_id": "SIM_RUN_RB_SCN_0006",
+        "model_version": "synthetic_constant_v1",
+        "init_time_utc": "2026-12-19T01:17:00Z",
+        "issued_at_utc": "2026-12-19T01:22:00Z",
+        "available_at_utc": "2026-12-19T01:23:00Z",
+        "target_utc": "2026-12-19T02:17:00Z",
+        "clock_source": "synthetic_delay"
+      }
+    ],
+    "weather_alerts": [],
+    "regulation_clauses": [],
+    "navigation_notices": [],
+    "notice_events": []
+  },
+  {
+    "scenario_id": "RB_SCN_0007",
+    "snapshot_version": "phase2a-data-v1",
+    "as_of_utc": "2026-12-19T01:48:00Z",
+    "region": "Markland",
+    "corridor_id": "CORR_OHIO",
+    "reach_id": "US_MARKLAND",
+    "window": {
+      "start_utc": "2026-12-19T00:00:00Z",
+      "end_utc": "2026-12-19T04:00:00Z"
+    },
+    "origins": {
+      "traffic": "fully_synthetic",
+      "topology": "synthetic_parameters",
+      "queue": "synthetic_parameters",
+      "forecast": "synthetic_parameters",
+      "hydrology": "synthetic_parameters"
+    },
+    "ais_tracks": {
+      "scenario_id": "RB_SCN_0007",
+      "snapshot_version": "phase2a-data-v1",
+      "anonymization_policy": {
+        "vessel_id_mode": "scenario_scoped_random_pseudonym",
+        "data_origin": "fully_synthetic",
+        "timestamp_shifted": false,
+        "pii_stripped": true
+      },
+      "vessels": [
+        {
+          "vessel_id": "VES_b58fd0de6c7be63e",
+          "static_versions": [
+            {
+              "version_id": "VES_b58fd0de6c7be63e_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:58:00Z",
+              "available_at_utc": "2026-12-19T00:58:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "downstream",
+              "declared_dest_node": "N_DOWN",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:43:00Z",
+              "available_at_utc": "2026-12-19T01:44:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.011257636,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 854.84,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:44:30Z",
+              "available_at_utc": "2026-12-19T01:45:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.013919511,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 855.13632,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:46:00Z",
+              "available_at_utc": "2026-12-19T01:47:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.016581387,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 855.43264,
+              "cross_track_offset_m": 8.0
+            }
+          ]
+        },
+        {
+          "vessel_id": "VES_52f52cd9cdd4151a",
+          "static_versions": [
+            {
+              "version_id": "VES_52f52cd9cdd4151a_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:58:00Z",
+              "available_at_utc": "2026-12-19T00:58:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "upstream",
+              "declared_dest_node": "N_UP",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:43:00Z",
+              "available_at_utc": "2026-12-19T01:44:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.018264463,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 855.62,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:44:30Z",
+              "available_at_utc": "2026-12-19T01:45:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.015186669,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 855.27738,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:46:00Z",
+              "available_at_utc": "2026-12-19T01:47:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.012108875,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 854.93476,
+              "cross_track_offset_m": -8.0
+            }
+          ]
+        }
+      ],
+      "version_events": []
+    },
+    "waterway_topology": {
+      "version_id": "TOPO_RB_SCN_0007",
+      "version_seq": 1,
+      "status": "active",
+      "observed_at_utc": "2026-12-19T00:48:00Z",
+      "available_at_utc": "2026-12-19T00:48:00Z",
+      "clock_source": "synthetic_delay",
+      "topology_version": "TOPO_RB_SCN_0007",
+      "datum_name": "SIM_LOCAL",
+      "effective_from_utc": "2026-12-19T00:48:00Z",
+      "effective_to_utc": null,
+      "nodes": [
+        {
+          "node_id": "N_UP"
+        },
+        {
+          "node_id": "N_DOWN"
+        }
+      ],
+      "reaches": [
+        {
+          "reach_id": "US_MARKLAND",
+          "km_start": 854.7,
+          "km_end": 855.7,
+          "upstream_node_id": "N_UP",
+          "downstream_node_id": "N_DOWN",
+          "maintained_depth_m": 4.6,
+          "reference_zero_level_datum_m": 100.0,
+          "zone_type": "traffic_lane"
+        }
+      ],
+      "bridges": [
+        {
+          "bridge_id": "BRIDGE_US_MARKLAND",
+          "reach_id": "US_MARKLAND",
+          "river_km": 855.12,
+          "deck_bottom_elev_m": 110.0,
+          "required_safety_margin_m": 0.5,
+          "navigable_span_width_m": 45
+        }
+      ],
+      "locks": [
+        {
+          "lock_id": "LOCK_US_MARKLAND",
+          "reach_id": "US_MARKLAND",
+          "river_km": 855.38,
+          "length_m": 180.0,
+          "width_m": 22.0,
+          "sill_elev_m": 96.0,
+          "min_sill_ukc_m": 0.5,
+          "cycle_duration_min": 25,
+          "clearance_buffer_min": 5,
+          "max_vessels_per_lockage": 2,
+          "allow_hazmat_mixing": false
+        }
+      ],
+      "anchorages": [
+        {
+          "anchorage_id": "ANC_US_MARKLAND",
+          "reach_id": "US_MARKLAND",
+          "km_start": 854.78,
+          "km_end": 854.92,
+          "max_berths": 3,
+          "hazmat_allowed": false
+        }
+      ]
+    },
+    "version_events": [],
+    "lock_queue_snapshots": [
+      {
+        "version_id": "Q_RB_SCN_0007",
+        "version_seq": 1,
+        "status": "active",
+        "observed_at_utc": "2026-12-19T01:40:00Z",
+        "available_at_utc": "2026-12-19T01:41:00Z",
+        "clock_source": "synthetic_delay",
+        "snapshot_id": "Q_RB_SCN_0007",
+        "lock_id": "LOCK_US_MARKLAND",
+        "waiting_upstream_count": 1,
+        "waiting_downstream_count": 1,
+        "estimated_wait_min": 25
+      }
+    ],
+    "hydromet_timeseries": [
+      {
+        "station_id": "SIM_US_MARKLAND",
+        "reach_id": "US_MARKLAND",
+        "datum_name": "SIM_LOCAL",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 100.0,
+        "water_level_datum_m": 100.35,
+        "water_level_uncertainty_m": 0.05,
+        "flow_velocity_mps": 0.85,
+        "cross_current_mps": 0.12,
+        "visibility_m": 1700,
+        "visibility_source": "synthetic",
+        "wind_speed_mps": 2.1,
+        "data_quality_status": "good",
+        "observed_at_utc": "2026-12-19T01:38:00Z",
+        "available_at_utc": "2026-12-19T01:39:00Z",
+        "clock_source": "synthetic_delay"
+      },
+      {
+        "station_id": "SIM_US_MARKLAND",
+        "reach_id": "US_MARKLAND",
+        "datum_name": "SIM_LOCAL",
+        "data_kind": "issued_forecast",
+        "gauge_zero_to_datum_m": 100.0,
+        "water_level_datum_m": 100.35,
+        "water_level_uncertainty_m": 0.05,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": 1700,
+        "visibility_source": "synthetic",
+        "wind_speed_mps": null,
+        "data_quality_status": "good",
+        "run_id": "SIM_RUN_RB_SCN_0007",
+        "model_version": "synthetic_constant_v1",
+        "init_time_utc": "2026-12-19T01:18:00Z",
+        "issued_at_utc": "2026-12-19T01:23:00Z",
+        "available_at_utc": "2026-12-19T01:24:00Z",
+        "target_utc": "2026-12-19T02:18:00Z",
+        "clock_source": "synthetic_delay"
+      }
+    ],
+    "weather_alerts": [],
+    "regulation_clauses": [],
+    "navigation_notices": [],
+    "notice_events": []
+  },
+  {
+    "scenario_id": "RB_SCN_0008",
+    "snapshot_version": "phase2a-data-v1",
+    "as_of_utc": "2026-12-19T01:45:00Z",
+    "region": "Markland",
+    "corridor_id": "CORR_OHIO",
+    "reach_id": "US_MARKLAND",
+    "window": {
+      "start_utc": "2026-12-19T00:00:00Z",
+      "end_utc": "2026-12-19T04:00:00Z"
+    },
+    "origins": {
+      "traffic": "fully_synthetic",
+      "topology": "synthetic_parameters",
+      "queue": "synthetic_parameters",
+      "forecast": "synthetic_parameters",
+      "hydrology": "synthetic_parameters"
+    },
+    "ais_tracks": {
+      "scenario_id": "RB_SCN_0008",
+      "snapshot_version": "phase2a-data-v1",
+      "anonymization_policy": {
+        "vessel_id_mode": "scenario_scoped_random_pseudonym",
+        "data_origin": "fully_synthetic",
+        "timestamp_shifted": false,
+        "pii_stripped": true
+      },
+      "vessels": [
+        {
+          "vessel_id": "VES_e3654523964422d5",
+          "static_versions": [
+            {
+              "version_id": "VES_e3654523964422d5_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:55:00Z",
+              "available_at_utc": "2026-12-19T00:55:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "downstream",
+              "declared_dest_node": "N_DOWN",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:40:00Z",
+              "available_at_utc": "2026-12-19T01:41:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.011257636,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 854.84,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:41:30Z",
+              "available_at_utc": "2026-12-19T01:42:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.013919511,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 855.13632,
+              "cross_track_offset_m": 8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:43:00Z",
+              "available_at_utc": "2026-12-19T01:44:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.010071865,
+              "lon": 0.016581387,
+              "sog_kn": 6.4,
+              "speed_basis": "sog",
+              "cog_deg": 90,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 855.43264,
+              "cross_track_offset_m": 8.0
+            }
+          ]
+        },
+        {
+          "vessel_id": "VES_498671ede12fd03c",
+          "static_versions": [
+            {
+              "version_id": "VES_498671ede12fd03c_V1",
+              "version_seq": 1,
+              "status": "active",
+              "observed_at_utc": "2026-12-19T00:55:00Z",
+              "available_at_utc": "2026-12-19T00:55:00Z",
+              "clock_source": "synthetic_delay",
+              "vessel_class": "cargo",
+              "loa_m": 86,
+              "beam_m": 9.5,
+              "draught_m": 2.4,
+              "air_draught_m": 6.2,
+              "hazmat_declared": "none",
+              "declared_direction": "upstream",
+              "declared_dest_node": "N_UP",
+              "static_eta_utc": null
+            }
+          ],
+          "records": [
+            {
+              "observed_at_utc": "2026-12-19T01:40:00Z",
+              "available_at_utc": "2026-12-19T01:41:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.018264463,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 855.62,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:41:30Z",
+              "available_at_utc": "2026-12-19T01:42:30Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.015186669,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 855.27738,
+              "cross_track_offset_m": -8.0
+            },
+            {
+              "observed_at_utc": "2026-12-19T01:43:00Z",
+              "available_at_utc": "2026-12-19T01:44:00Z",
+              "clock_source": "synthetic_delay",
+              "lat": 0.009928135,
+              "lon": 0.012108875,
+              "sog_kn": 7.4,
+              "speed_basis": "sog",
+              "cog_deg": 270,
+              "nav_status": "underway_using_engine",
+              "mapped_reach_id": "US_MARKLAND",
+              "river_km": 854.93476,
+              "cross_track_offset_m": -8.0
+            }
+          ]
+        }
+      ],
+      "version_events": []
+    },
+    "waterway_topology": {
+      "version_id": "TOPO_RB_SCN_0008",
+      "version_seq": 1,
+      "status": "active",
+      "observed_at_utc": "2026-12-19T00:45:00Z",
+      "available_at_utc": "2026-12-19T00:45:00Z",
+      "clock_source": "synthetic_delay",
+      "topology_version": "TOPO_RB_SCN_0008",
+      "datum_name": "SIM_LOCAL",
+      "effective_from_utc": "2026-12-19T00:45:00Z",
+      "effective_to_utc": null,
+      "nodes": [
+        {
+          "node_id": "N_UP"
+        },
+        {
+          "node_id": "N_DOWN"
+        }
+      ],
+      "reaches": [
+        {
+          "reach_id": "US_MARKLAND",
+          "km_start": 854.7,
+          "km_end": 855.7,
+          "upstream_node_id": "N_UP",
+          "downstream_node_id": "N_DOWN",
+          "maintained_depth_m": 4.6,
+          "reference_zero_level_datum_m": 100.0,
+          "zone_type": "traffic_lane"
+        }
+      ],
+      "bridges": [
+        {
+          "bridge_id": "BRIDGE_US_MARKLAND",
+          "reach_id": "US_MARKLAND",
+          "river_km": 855.12,
+          "deck_bottom_elev_m": 110.0,
+          "required_safety_margin_m": 0.5,
+          "navigable_span_width_m": 45
+        }
+      ],
+      "locks": [
+        {
+          "lock_id": "LOCK_US_MARKLAND",
+          "reach_id": "US_MARKLAND",
+          "river_km": 855.38,
+          "length_m": 180.0,
+          "width_m": 22.0,
+          "sill_elev_m": 96.0,
+          "min_sill_ukc_m": 0.5,
+          "cycle_duration_min": 25,
+          "clearance_buffer_min": 5,
+          "max_vessels_per_lockage": 2,
+          "allow_hazmat_mixing": false
+        }
+      ],
+      "anchorages": [
+        {
+          "anchorage_id": "ANC_US_MARKLAND",
+          "reach_id": "US_MARKLAND",
+          "km_start": 854.78,
+          "km_end": 854.92,
+          "max_berths": 3,
+          "hazmat_allowed": false
+        }
+      ]
+    },
+    "version_events": [],
+    "lock_queue_snapshots": [
+      {
+        "version_id": "Q_RB_SCN_0008",
+        "version_seq": 1,
+        "status": "active",
+        "observed_at_utc": "2026-12-19T01:37:00Z",
+        "available_at_utc": "2026-12-19T01:38:00Z",
+        "clock_source": "synthetic_delay",
+        "snapshot_id": "Q_RB_SCN_0008",
+        "lock_id": "LOCK_US_MARKLAND",
+        "waiting_upstream_count": 1,
+        "waiting_downstream_count": 1,
+        "estimated_wait_min": 25
+      }
+    ],
+    "hydromet_timeseries": [
+      {
+        "station_id": "SIM_US_MARKLAND",
+        "reach_id": "US_MARKLAND",
+        "datum_name": "SIM_LOCAL",
+        "data_kind": "measured",
+        "gauge_zero_to_datum_m": 100.0,
+        "water_level_datum_m": 100.35,
+        "water_level_uncertainty_m": 0.05,
+        "flow_velocity_mps": 0.85,
+        "cross_current_mps": 0.12,
+        "visibility_m": 1700,
+        "visibility_source": "synthetic",
+        "wind_speed_mps": 2.1,
+        "data_quality_status": "good",
+        "observed_at_utc": "2026-12-19T01:35:00Z",
+        "available_at_utc": "2026-12-19T01:36:00Z",
+        "clock_source": "synthetic_delay"
+      },
+      {
+        "station_id": "SIM_US_MARKLAND",
+        "reach_id": "US_MARKLAND",
+        "datum_name": "SIM_LOCAL",
+        "data_kind": "issued_forecast",
+        "gauge_zero_to_datum_m": 100.0,
+        "water_level_datum_m": 100.35,
+        "water_level_uncertainty_m": 0.05,
+        "flow_velocity_mps": null,
+        "cross_current_mps": null,
+        "visibility_m": 1700,
+        "visibility_source": "synthetic",
+        "wind_speed_mps": null,
+        "data_quality_status": "good",
+        "run_id": "SIM_RUN_RB_SCN_0008",
+        "model_version": "synthetic_constant_v1",
+        "init_time_utc": "2026-12-19T01:15:00Z",
+        "issued_at_utc": "2026-12-19T01:20:00Z",
+        "available_at_utc": "2026-12-19T01:21:00Z",
+        "target_utc": "2026-12-19T02:15:00Z",
+        "clock_source": "synthetic_delay"
+      }
+    ],
+    "weather_alerts": [],
+    "regulation_clauses": [],
+    "navigation_notices": [],
+    "notice_events": []
+  }
+]
