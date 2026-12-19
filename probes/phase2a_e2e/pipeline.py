@@ -7,7 +7,8 @@ from benchmark.contracts import utc
 from benchmark.runner import RuleBaselineRunner
 from benchmark.sandbox import SandboxSession
 from benchmark.snapshot import MappingSource, VisibleSnapshot, public_value
-from benchmark.verifier import Verdict, claim_counts, verify_l1, verify_l2, verify_l3
+from benchmark.verifier import (Verdict, claim_counts, evidence_context_matches,
+                                verify_l1, verify_l2, verify_l3)
 
 from .source import ReplaySource, VERSION
 from .tasks.author import record
@@ -63,7 +64,7 @@ def _reference_run(source, entry, row, kind):
     payload = reference(entry, row, session.call)
     if kind == "partial":
         payload = schedule(session.card["navigation_context"], session.card["as_of_utc"],
-                           [[("TRANSIT_LOCK", 40, 65)], [("TRANSIT_LOCK", 5, 30)]])
+                           [[("TRANSIT_LOCK", 35, 60)], [("TRANSIT_LOCK", 5, 30)]])
     elif kind != "oracle":
         payload = adversary(kind, payload, entry, row, session.call)
     receipt = session.call("#14", {"level": session.card["level"], "payload": payload})
@@ -85,7 +86,8 @@ def context_mismatches(entry, author, audit):
     from benchmark.queries import NAMES
 
     payload = audit["submission"] or {}
-    level = entry["public_task_card"]["level"]
+    card = entry["public_task_card"]
+    level = card["level"]
     if level == "L1":
         fields = {item["name"]: item["acceptable_evidence"] for item in author["answer_fields"]}
         pairs = [(ref, fields[field]) for field, answer in payload.get("answers", {}).items()
@@ -102,13 +104,13 @@ def context_mismatches(entry, author, audit):
     mismatches = 0
     for ref, specs in pairs:
         call = calls.get(ref["tool_call_id"])
-        if call is None:
+        if call is None or call["status"] != "ok":
             continue
         name = call["tool_name"]
         tool = f"#{NAMES.index(name) + 1}"
         matching = [spec for spec in specs if tool in spec.get("allowed_tools", [spec.get("tool")])
-                    and (spec["pointer"] == ref["json_pointer"] or spec.get("require_full_pagination_and_digest"))]
-        if matching and not any(all(call["sanitized_args"].get(k) == v for k, v in spec["arguments"].items())
+                    and ref["json_pointer"] in spec.get("required_pointers", [spec["pointer"]])]
+        if matching and not any(evidence_context_matches(call, spec, card["as_of_utc"], ref["json_pointer"])
                                 for spec in matching):
             mismatches += 1
     return mismatches
@@ -124,23 +126,26 @@ def evaluate(base, entry):
                  for name in ("rule_baseline", "no_tools", "public_card_only")}
     snapshot = VisibleSnapshot(source, entry["scenario_id"], card["as_of_utc"], entry["snapshot_version"])
     baseline = baselines["rule_baseline"]
-    invalid, claims = claim_counts(card["level"], baseline["submission"], author, baseline["trace"], card["as_of_utc"])
     reference_audit = _reference_run(source, entry, row, "oracle")
+
+    def audited(run):
+        invalid, claims = claim_counts(card["level"], run["submission"], author, run["trace"], card["as_of_utc"])
+        return {"verdict": asdict(score(entry, author, run, snapshot)), **run,
+                "invalid_claims": invalid, "claims": claims,
+                "context_mismatches": context_mismatches(entry, author, run)}
+
     result = {
         "public_task_card": card, "scenario_id": entry["scenario_id"], "snapshot_version": entry["snapshot_version"],
         "region": row["region"], "origins": row["origins"], "author": author,
-        "rule_baseline": {"verdict": asdict(score(entry, author, baseline, snapshot)), **baseline,
-                          "billed": budget(card, baseline), "invalid_claims": invalid, "claims": claims,
-                          "context_mismatches": context_mismatches(entry, author, baseline)},
+        "rule_baseline": {**audited(baseline), "billed": budget(card, baseline)},
         "controls": {name: asdict(score(entry, author, audits, snapshot))
                      for name, audits in baselines.items() if name != "rule_baseline"},
-        "reference": {"verdict": asdict(score(entry, author, reference_audit, snapshot)), **reference_audit},
+        "reference": audited(reference_audit),
         "adversaries": [],
     }
     for kind in adversary_kinds(task) + (("partial",) if task == 12 else ()):
         audit = _reference_run(source, entry, row, kind)
-        outcome = {"kind": kind, "verdict": asdict(score(entry, author, audit, snapshot)), **audit,
-                   "context_mismatches": context_mismatches(entry, author, audit)}
+        outcome = {"kind": kind, **audited(audit)}
         if kind == "partial":
             result["positive_utility_example"] = outcome
         else:

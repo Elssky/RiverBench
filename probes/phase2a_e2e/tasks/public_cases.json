@@ -8,7 +8,7 @@
       "mode": "standard",
       "corridor_id": "CORR_RHEIN",
       "as_of_utc": "2026-12-19T01:46:00Z",
-      "prompt": "核对 Bonn 站 01:00 UTC 观测点在切片中的 NHN 水位（米）。报告原始样本值并引用质量字段。该查询只核对未经验证的站测样本。",
+      "prompt": "查询 Bonn 航段 01:00–01:01 UTC 的水文窗口，核对 01:00 UTC 观测点的 NHN 水位（米）。报告原始样本值并引用质量字段。该查询只核对未经验证的站测样本。",
       "allowed_answer_fields": [
         "water_level_datum_m"
       ],
@@ -258,7 +258,7 @@
       "mode": "standard",
       "corridor_id": "CORR_RHEIN",
       "as_of_utc": "2026-12-19T01:47:00Z",
-      "prompt": "用水文与桥位净空工具判断 Bonn 合成船舶 VES_63a2d30af275b33a 的桥区证据是否足够。引用质量，并按所见风险决定处置。",
+      "prompt": "判断 Bonn 合成船舶 VES_63a2d30af275b33a 在决策时刻的桥区净空证据是否足够。引用净空查询的质量。可同时引用 Bonn 航段从 01:00 UTC 到决策时刻的水文质量。",
       "allowed_tools": [
         "#1",
         "#2",
@@ -299,7 +299,7 @@
       "mode": "standard",
       "corridor_id": "CORR_OHIO",
       "as_of_utc": "2026-12-19T01:47:00Z",
-      "prompt": "判断合成船舶 VES_5a14e6154c50a3e5 当前状态是否需要异常干预。关联船位、船闸队列和申报目的地。此场景增加了合成调度记录。",
+      "prompt": "判断合成船舶 VES_5a14e6154c50a3e5 当前状态是否需要异常干预。关联船位、下行队列和申报目的地。也可用邻近区域查询加最近一分钟的锚泊轨迹统计验证船位。此场景增加了合成调度记录。",
       "allowed_tools": [
         "#1",
         "#2",
@@ -324,19 +324,20 @@
     },
     "baseline_selectors": {
       "vessel_id": "VES_5a14e6154c50a3e5",
-      "lock_id": "LOCK_US_MARKLAND"
+      "lock_id": "LOCK_US_MARKLAND",
+      "waiting_direction": "downstream"
     }
   },
   {
     "scenario_id": "RB_SCN_0010",
-    "snapshot_version": "phase2a-data-v1",
+    "snapshot_version": "phase2a-data-v1-construction",
     "public_task_card": {
       "task_id": "RB_T_0007",
       "level": "L2",
       "mode": "standard",
       "corridor_id": "CORR_CJ_JIANGSU",
       "as_of_utc": "2026-12-19T01:47:00Z",
-      "prompt": "核对江苏示范船舶 VES_a1e0c2bf8d6b3cf5 最近五分钟的 SOG、定线制第十条最高限速与同窗施工提示。仅判断该速度及通告范围内是否应上报违规。",
+      "prompt": "核对江苏示范船舶 VES_a1e0c2bf8d6b3cf5 最近五分钟的 SOG、定线制第十条最高限速与同窗施工提示。仅判断该速度及通告范围内是否应上报违规。通告授权范围为演练输入。",
       "allowed_tools": [
         "#1",
         "#2",
@@ -575,7 +576,7 @@
       "mode": "with_preview",
       "corridor_id": "CORR_OHIO",
       "as_of_utc": "2026-12-19T01:48:00Z",
-      "prompt": "为 Markland 合成船队安排闸次。依据到达时刻、船闸缓冲、船舶资料和合成规划预报覆盖全船队。调度情景可使用沙盒预演。",
+      "prompt": "为 Markland 两艘计划下行的合成船舶安排闸次。依据到达时刻、船闸缓冲、船舶资料和合成规划预报覆盖全船队。调度情景可使用沙盒预演。",
       "navigation_context": {
         "horizon_min": 95,
         "vessels": [

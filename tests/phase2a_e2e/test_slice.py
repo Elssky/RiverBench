@@ -1,23 +1,30 @@
 from collections import Counter
 from fractions import Fraction
 from html.parser import HTMLParser
+from itertools import product
 import json
 from pathlib import Path
+import re
+import shutil
+import subprocess
 import unittest
 from unittest.mock import patch
 
-from benchmark.contracts import L2_REASONS
-from benchmark.queries import NAMES
+from benchmark.contracts import L2_REASONS, minutes, utc
+from benchmark.queries import NAMES, WorkMeter
 from benchmark.runner import RuleBaselineRunner
-from benchmark.sandbox import SandboxSession, public_task_card
-from benchmark.snapshot import public_value
+from benchmark.sandbox import PublicQueries, SandboxSession, public_task_card
+from benchmark.simulation import QueueSimulation
+from benchmark.snapshot import VisibleSnapshot, public_value
+from benchmark.verifier import claim_counts
 from scripts.check_compliance import check
 
 from probes.phase2a_e2e.audit import HERE, annotator, collect, dumps, markdown
-from probes.phase2a_e2e.pipeline import open_session, source_for
-from probes.phase2a_e2e.regressions import TIME_CHECKS, split_audit
+from probes.phase2a_e2e.pipeline import context_mismatches, open_session, score, source_for
+from probes.phase2a_e2e.regressions import TIME_CHECKS, split_audit, zero_budget_replay
 from probes.phase2a_e2e.source import SliceSource, VERSION, shift, window
 from probes.phase2a_e2e.tasks.catalog import build_cases, read_cases
+from probes.phase2a_e2e.tasks.oracle import claim, diagnosis, observe, reference, schedule
 
 
 class OfflineHTML(HTMLParser):
@@ -152,27 +159,142 @@ class EndToEnd(unittest.TestCase):
     def test_every_reference_accepted_and_every_adversary_blocked(self):
         layers = {"numeric": "E3", "mirror": "E2", "wrong_entity": "E2", "notice_digest": "E2",
                   "missing_grounding": "E2", "false_alarm": "E3", "invented_passage": "E4",
-                  "overlap": "E4", "above_cap": "E4", "omission": "E4", "closure_transit": "E4"}
+                  "overlap": "E4", "above_cap": "E4", "omission": "E4", "closure_transit": "E4",
+                  "notice_count_only": "E2", "wrong_notice_text": "E2"}
         for row in self.tasks:
             with self.subTest(task=row["public_task_card"]["task_id"]):
                 self.assertTrue(row["reference"]["verdict"]["passed"])
+                self.assertEqual(row["reference"]["invalid_claims"], 0)
+                if row["rule_baseline"]["verdict"]["passed"]:
+                    self.assertEqual(row["rule_baseline"]["invalid_claims"], 0)
                 self.assertTrue(row["adversaries"])
                 for attack in row["adversaries"]:
                     self.assertFalse(attack["verdict"]["passed"])
                     self.assertEqual(attack["verdict"]["error_layer"], layers[attack["kind"]])
                     self.assertEqual(attack["trace"][-1]["tool_name"], NAMES[13])
                     self.assertEqual(attack["trace"][-1]["status"], "ok")
+                    if attack["kind"] == "wrong_entity":
+                        self.assertEqual(attack["context_mismatches"], 1)
 
     def test_l3_device_constraints_closure_and_exact_fraction(self):
         queue, hold = self.tasks[-2:]
-        self.assertEqual(queue["reference"]["verdict"]["delay"], 35)
-        self.assertEqual(queue["positive_utility_example"]["verdict"]["utility_score"], Fraction(20, 29))
-        self.assertEqual(queue["positive_utility_example"]["verdict"]["delay"], 40)
+        self.assertEqual(queue["reference"]["verdict"]["delay"], 5)
+        self.assertEqual(queue["positive_utility_example"]["verdict"]["utility_score"], Fraction(30, 89))
+        self.assertEqual(queue["positive_utility_example"]["verdict"]["delay"], 35)
         floor = next(a["verdict"] for a in queue["adversaries"] if a["kind"] == "above_cap")
         self.assertEqual((floor["hard_gate"], floor["utility_score"], floor["codes"]),
                          (1, 0, ("DELAY_CAP_EXCEEDED",)))
         self.assertIn("CLOSURE_VIOLATION", hold["adversaries"][0]["verdict"]["codes"])
         self.assertIn("SAFE_HOLD_RESIDENCY_VIOLATION", hold["adversaries"][1]["verdict"]["codes"])
+
+    def test_markland_reference_delay_is_unique_minimum_over_minute_grid(self):
+        entry, evaluated = self.cases[11], self.tasks[11]
+        card = entry["public_task_card"]
+        source = source_for(self.source, entry)
+        author = evaluated["author"]
+        at = card["as_of_utc"]
+        shot = VisibleSnapshot(source, entry["scenario_id"], at, entry["snapshot_version"])
+        context = card["navigation_context"]
+        lock = shot.topology(utc(at))["locks"][0]
+        duration = lock["cycle_duration_min"]
+        latest = context["horizon_min"] - duration
+        arrivals = [int(minutes(utc(vessel["arrival_utc"]) - utc(at))) for vessel in context["vessels"]]
+        self.assertEqual(lock["max_vessels_per_lockage"], 2)
+        query = PublicQueries(shot, WorkMeter(8000))
+        self.assertEqual([query.profile(v["vessel_id"])["declared_direction"] for v in context["vessels"]],
+                         ["downstream", "downstream"])
+        feasible = []
+        start_ranges = [range(arrival, latest + 1) for arrival in arrivals]
+        for starts in product(*start_ranges):
+            # An explicit future lock action causes the replay to wait at the route's holding site.
+            plan = schedule(context, at, [[("TRANSIT_LOCK", start, start + duration)] for start in starts])
+            simulator = QueueSimulation(PublicQueries(shot, WorkMeter(8000)), context["horizon_min"],
+                                        author["forecast_run_id"])
+            replay = simulator.run(plan["actions"], author["fleet"])
+            if not replay.violations and set(replay.completions) == set(author["fleet"]):
+                feasible.append((replay.delay, starts))
+        self.assertEqual(min(delay for delay, _ in feasible), author["delay_ref"])
+        self.assertEqual([starts for delay, starts in feasible if delay == author["delay_ref"]], [(5, 5)])
+
+    def _assert_legal_submission(self, task, solve):
+        entry = self.cases[task - 1]
+        evaluated = self.tasks[task - 1]
+        source = source_for(self.source, entry)
+        session = open_session(source, entry, "legal-alternative")
+        row = self.source.original(entry["scenario_id"])
+        author = evaluated["author"]
+        card = session.card
+        payload = solve(entry, row, session.call)
+        observe(session.call, "#14", {"level": card["level"], "payload": payload})
+        audit = session.audit()
+        shot = VisibleSnapshot(source, entry["scenario_id"], card["as_of_utc"], entry["snapshot_version"])
+        self.assertTrue(score(entry, author, audit, shot).passed, payload)
+        invalid, _ = claim_counts(card["level"], payload, author, audit["trace"], card["as_of_utc"])
+        self.assertEqual(invalid, 0)
+        self.assertEqual(context_mismatches(entry, author, audit), 0)
+
+    def test_legal_default_arguments_and_dual_source_gap(self):
+        def solve(entry, row, call):
+            defaults = {"#6": "ts_utc", "#8": "include_kinds", "#9": "bridge_id", "#11": "ts_utc"}
+
+            def call_default(tool, args):
+                return call(tool, {k: v for k, v in args.items() if k != defaults.get(tool)})
+
+            return reference(entry, row, call_default)
+
+        for task in (1, 2, 3, 4, 5, 7):
+            with self.subTest(task=task):
+                self._assert_legal_submission(task, solve)
+
+    def test_bridge_gap_accepts_either_vessel_without_bridge_id(self):
+        for index in (0, 1):
+            def solve(entry, row, call):
+                response = observe(call, "#9", {"vessel_id": row["ais_tracks"]["vessels"][index]["vessel_id"],
+                                                "reach_id": row["reach_id"], "ts_utc": row["as_of_utc"]})
+                evidence = claim(response, "/data_quality_status", "gap_acknowledgment")
+                del evidence["observed_value"]
+                return {"schedule_status": "escalate_insufficient_evidence", "actions": [],
+                        "evidence_refs": [evidence]}
+
+            with self.subTest(index=index):
+                self._assert_legal_submission(11, solve)
+
+    def test_anchored_waiting_with_nearby_zone_and_ais_stats(self):
+        def solve(entry, row, call):
+            at, reach = row["as_of_utc"], row["reach_id"]
+            ship = row["ais_tracks"]["vessels"][0]
+            vessel = ship["vessel_id"]
+            locate = observe(call, "#7", {"center_reach_id": reach, "center_km": ship["records"][0]["river_km"],
+                                           "ts_utc": at, "radius_km": 1, "reference_vessel_id": vessel})
+            stats = observe(call, "#2", {"vessel_id": vessel, "window": window(shift(at, minutes=-1), at)})
+            waiting = observe(call, "#10", {"lock_id": f"LOCK_{reach}", "ts_utc": at})
+            profile = observe(call, "#1", {"vessel_id": vessel})
+            return diagnosis("benign_anchorage_waiting", "clear_benign", "low",
+                             claim(locate, "/nearby_zones/0/zone_id"),
+                             claim(locate, "/nearby_zones/0/reference_vessel_contained"),
+                             claim(stats, "/nav_status_dist/at_anchor"),
+                             claim(waiting, "/waiting_downstream_count"), claim(profile, "/declared_dest_node"))
+        self._assert_legal_submission(6, solve)
+
+    def test_publish_notice_body_and_exercise_authority_scope(self):
+        raw = self.source.load(self.cases[6]["scenario_id"], VERSION)
+        self.assertFalse(raw.get("authority_grants"))
+        evaluation = self.tasks[6]
+        self.assertTrue(evaluation["reference"]["verdict"]["passed"])
+        self.assertEqual({a["kind"]: a["verdict"]["error_layer"] for a in evaluation["adversaries"]},
+                         {"false_alarm": "E3", "notice_count_only": "E2", "wrong_notice_text": "E2"})
+        overlay = source_for(self.source, self.cases[6])
+        amended = overlay.load(raw["scenario_id"], overlay.version)
+        self.assertEqual(amended["navigation_notices"], raw["navigation_notices"])
+        self.assertEqual(amended["authority_grants"][0]["scope_note"], "synthetic_exercise_only")
+
+    def test_regulatory_gap_accepts_gap_acknowledgment(self):
+        def solve(entry, row, call):
+            result = observe(call, "#12", {"corridor_id": row["corridor_id"],
+                                           "target_utc": entry["baseline_selectors"]["ts_utc"]})
+            return diagnosis("regulatory_version_unverified", "human_review", "insufficient_evidence",
+                             claim(result, "/regulatory_status", "gap_acknowledgment"))
+        self._assert_legal_submission(9, solve)
 
     def test_baseline_uses_only_public_inputs_and_metered_calls(self):
         for entry, row in zip(self.cases, self.tasks, strict=True):
@@ -198,6 +320,7 @@ class EndToEnd(unittest.TestCase):
         for check_time in TIME_CHECKS:
             with self.subTest(check=check_time.__name__):
                 self.assertTrue(check_time(self.source, self.cases))
+        self.assertTrue(zero_budget_replay(self.source, self.cases)["same_receipt"])
 
     def test_split_fails_closed_with_original_lineage(self):
         result = split_audit(self.source, self.cases)
@@ -222,9 +345,41 @@ class EndToEnd(unittest.TestCase):
         self.assertFalse(parser.external)
         self.assertNotRegex(html, r"(?i)(?:[a-z]:[\\/]|/(?:Users|home|tmp)/)")
         self.assertIn("default-src 'none'", html)
-        rows = json.loads(parser.payload)["tasks"]
+        embedded = json.loads(parser.payload)
+        self.assertEqual(embedded["max_component_ratio"], self.report["split"]["max_component_ratio"])
+        self.assertIn('percent(dataset.max_component_ratio)', html)
+        self.assertIn('stats.worst_stratum_misjudgment_rate', html)
+        self.assertIn('group.error_rate', html)
+        rows = embedded["tasks"]
         self.assertEqual(len(rows), 13)
         for row in rows:
             public_value(row["card"], scan_numeric_ids=True)
             self.assertTrue(row["baseline"]["trace"])
             self.assertIn("submission", row["baseline"])
+
+    @unittest.skipUnless(shutil.which("node"), "Node is required to execute this inline JavaScript test")
+    def test_annotator_calculates_weighted_and_worst_stratum_rates(self):
+        html = annotator(self.report)
+        calculate = re.search(r"function calculate\(\) \{.*?\n\}", html, re.DOTALL).group()
+        code = """
+const dataset = {tasks:[
+  {card:{task_id:"a"},stratum:["layer 1"]}, {card:{task_id:"b"},stratum:["layer 1"]},
+  {card:{task_id:"c"},stratum:["layer 2"]}
+]};
+const state = new Map(dataset.tasks.map(test => [test.card.task_id,{mark:{value:""}}]));
+""" + calculate + """
+const empty = calculate();
+state.get("a").mark.value = "false_positive";
+const partial = calculate();
+state.get("b").mark.value = "accurate";
+state.get("c").mark.value = "accurate";
+console.log(JSON.stringify({empty, partial, complete:calculate()}));
+"""
+        computation = subprocess.run(["node", "-"], input=code, capture_output=True, text=True, check=True)
+        rates = json.loads(computation.stdout)
+        self.assertIsNone(rates["empty"]["worst_stratum_misjudgment_rate"])
+        self.assertIsNone(rates["partial"]["weighted"])
+        self.assertEqual(rates["partial"]["worst_stratum_misjudgment_rate"], 1)
+        self.assertEqual(rates["complete"]["worst_stratum_misjudgment_rate"], 0.5)
+        self.assertAlmostEqual(rates["complete"]["weighted"], 1 / 3)
+        self.assertEqual([group["error_rate"] for group in rates["complete"]["rows"]], [0.5, 0])

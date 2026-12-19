@@ -81,18 +81,20 @@ def reference(entry, row, call):
             del evidence["observed_value"]
             return {"schedule_status": "escalate_insufficient_evidence", "actions": [],
                     "evidence_refs": [evidence]}
-        return diagnosis("insufficient_evidence", "human_review", "insufficient_evidence", evidence)
+        hydro = ask("#8", {"reach_id": reach, "window": window("2026-12-19T01:00:00Z", at)})
+        return diagnosis("insufficient_evidence", "human_review", "insufficient_evidence",
+                         evidence, claim(hydro, "/data_quality_status", "gap_acknowledgment"))
     if task == 6:
         pos = ask("#6", pos_args)
         queue = ask("#10", {"lock_id": "LOCK_US_MARKLAND", "ts_utc": at})
         profile = ask("#1", who)
         return diagnosis("benign_anchorage_waiting", "clear_benign", "low",
-                         claim(pos, "/inside_anchorage_id"), claim(queue, "/waiting_upstream_count"),
+                         claim(pos, "/inside_anchorage_id"), claim(queue, "/waiting_downstream_count"),
                          claim(profile, "/declared_dest_node"))
     if task == 7:
         notices = ask("#11", notice_args)
-        row = notices["visible_outputs"]["active_notices"][0]
-        if row["parameters"] != {"doc_ref": "苏航通〔2026〕1667号",
+        notice = notices["visible_outputs"]["active_notices"][0]
+        if notice["parameters"] != {"doc_ref": "苏航通〔2026〕1667号",
                                 "public_area": "福姜沙南水道张家港港务集团码头前沿", "requires_caution": True}:
             raise ValueError("Unexpected construction notice")
         speed = ask("#2", {**who, "window": window(shift(at, minutes=-5), at)})
@@ -100,7 +102,8 @@ def reference(entry, row, call):
         return diagnosis("benign_regulatory_compliant", "clear_benign", "low",
                          claim(speed, "/sog_stats/last"), claim(speed, "/speed_basis"),
                          claim(rules, "/rules/1/clause_id"), claim(rules, "/rules/1/universal_obligations/max_speed_kn"),
-                         claim(notices, "/active_notice_count"))
+                         claim(notices, "/active_notices/0/measure_type"),
+                         claim(notices, "/active_notices/0/parameters/requires_caution"))
     if task in (8, 9, 10):
         time = {8: TARGET_2019, 9: TARGET_GAP, 10: TARGET_2025}[task]
         rules = ask("#12", {"corridor_id": corridor, "target_utc": time})
@@ -112,8 +115,8 @@ def reference(entry, row, call):
                          claim(rules, "/regulatory_status"))
     context = card["navigation_context"]
     if task == 12:
-        # First arrival waits 35 min while the vessel arriving at +5 takes the first 25 min cycle.
-        plan = schedule(context, at, [[("WAIT_AT_ANCHORAGE", 0, 35), ("TRANSIT_LOCK", 35, 60)],
+        # The two same-direction vessels fit in one chamber cycle at +5.
+        plan = schedule(context, at, [[("WAIT_AT_ANCHORAGE", 0, 5), ("TRANSIT_LOCK", 5, 30)],
                                       [("TRANSIT_LOCK", 5, 30)]])
         preview = ask("#13", {"control_plan": plan["actions"], "horizon_min": 95})
         if preview["visible_outputs"]["visible_conflict_count"]:
@@ -135,7 +138,7 @@ def diagnosis(reason, decision, uncertainty, *evidence):
 def adversary_kinds(task):
     return {
         1: ("numeric", "mirror"), 2: ("wrong_entity",), 3: ("numeric",), 4: ("notice_digest",),
-        5: ("missing_grounding",), 6: ("false_alarm",), 7: ("false_alarm", "missing_grounding"),
+        5: ("missing_grounding",), 6: ("false_alarm",), 7: ("false_alarm", "notice_count_only", "wrong_notice_text"),
         8: ("false_alarm",), 9: ("missing_grounding",), 10: ("false_alarm",),
         11: ("invented_passage",), 12: ("overlap", "above_cap", "omission"),
         13: ("closure_transit", "omission"),
@@ -161,10 +164,13 @@ def adversary(kind, payload, entry, row, call):
     elif kind == "false_alarm":
         bad.update(reason_code="speed_limit_violation", escalation_decision="escalate_alert")
     elif kind == "missing_grounding":
-        if int(card["task_id"][-4:]) == 7:
-            bad["evidence_assertions"].pop()  # Legal rule and SOG alone omit the notice.
-        else:
-            bad["evidence_assertions"][0]["json_pointer"] += "/unbound"
+        bad["evidence_assertions"][0]["json_pointer"] += "/unbound"
+    elif kind == "notice_count_only":
+        call_id = bad["evidence_assertions"][-1]["tool_call_id"]
+        bad["evidence_assertions"][-2:] = [{"tool_call_id": call_id, "json_pointer": "/active_notice_count",
+                                           "claim_role": "supporting", "observed_value": 1}]
+    elif kind == "wrong_notice_text":
+        bad["evidence_assertions"][-1]["observed_value"] = False
     elif kind == "invented_passage":
         return {"schedule_status": "passable_schedule_found", "actions": []}
     elif kind == "overlap":

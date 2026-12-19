@@ -1,4 +1,4 @@
-Phase 2a local acceptance output
+Phase 2a cross-model review follow-up acceptance output
 python -B -m unittest discover -s probes/phase2a_data/tests -v
 test_actual_linkage_evidence_and_blocks (test_slices.SliceTests.test_actual_linkage_evidence_and_blocks) ... ok
 test_ais_direction_speed_and_shared_projection (test_slices.SliceTests.test_ais_direction_speed_and_shared_projection) ... ok
@@ -22,6 +22,9 @@ Ran 15 tests in 0.052s
 OK
 Exit code 0
 python -m unittest discover -s tests/phase2a_core -v
+test_bridge_only_navigation_context (test_public_slice_contract.PublicSliceContract.test_bridge_only_navigation_context) ... ok
+test_nullable_signature_preserves_required_key_and_clock_order (test_public_slice_contract.PublicSliceContract.test_nullable_signature_preserves_required_key_and_clock_order) ... ok
+test_physically_feasible_delay_over_cap_is_rejected (test_public_slice_contract.PublicSliceContract.test_physically_feasible_delay_over_cap_is_rejected) ... ok
 test_a5_bidirectional_reach_versus_explicit_alternation (test_review_regressions.ReplayReview.test_a5_bidirectional_reach_versus_explicit_alternation) ... ok
 test_a5_safe_hold_stops_before_zero_duration_bridge_at_horizon (test_review_regressions.ReplayReview.test_a5_safe_hold_stops_before_zero_duration_bridge_at_horizon) ... ok
 test_b2_forecast_coverage_is_independent_per_route_reach (test_review_regressions.ReplayReview.test_b2_forecast_coverage_is_independent_per_route_reach) ... ok
@@ -85,27 +88,35 @@ test_exact_60_percent_for_each_edge_type_and_transitivity (test_verifiers.SplitA
 test_risk_counts_zero_denominator_and_unbiased_pass_at_k (test_verifiers.SplitAndPipeline.test_risk_counts_zero_denominator_and_unbiased_pass_at_k) ... ok
 
 ----------------------------------------------------------------------
-Ran 61 tests in 1.241s
+Ran 64 tests in 1.269s
 
 OK
 Exit code 0
 python -m unittest discover -s tests/phase2a_e2e -v
+test_anchored_waiting_with_nearby_zone_and_ais_stats (test_slice.EndToEnd.test_anchored_waiting_with_nearby_zone_and_ais_stats) ... ok
+test_annotator_calculates_weighted_and_worst_stratum_rates (test_slice.EndToEnd.test_annotator_calculates_weighted_and_worst_stratum_rates) ... ok
 test_baseline_uses_only_public_inputs_and_metered_calls (test_slice.EndToEnd.test_baseline_uses_only_public_inputs_and_metered_calls) ... ok
 test_bonn_suspect_and_stale (test_slice.EndToEnd.test_bonn_suspect_and_stale) ... ok
+test_bridge_gap_accepts_either_vessel_without_bridge_id (test_slice.EndToEnd.test_bridge_gap_accepts_either_vessel_without_bridge_id) ... ok
 test_every_reference_accepted_and_every_adversary_blocked (test_slice.EndToEnd.test_every_reference_accepted_and_every_adversary_blocked) ... ok
 test_generated_report_and_offline_annotator_are_current_and_compliant (test_slice.EndToEnd.test_generated_report_and_offline_annotator_are_current_and_compliant) ... ok
 test_l3_device_constraints_closure_and_exact_fraction (test_slice.EndToEnd.test_l3_device_constraints_closure_and_exact_fraction) ... ok
+test_legal_default_arguments_and_dual_source_gap (test_slice.EndToEnd.test_legal_default_arguments_and_dual_source_gap) ... ok
+test_markland_reference_delay_is_unique_minimum_over_minute_grid (test_slice.EndToEnd.test_markland_reference_delay_is_unique_minimum_over_minute_grid) ... ok
 test_public_input_is_reproducible_and_has_no_author_records (test_slice.EndToEnd.test_public_input_is_reproducible_and_has_no_author_records) ... ok
+test_publish_notice_body_and_exercise_authority_scope (test_slice.EndToEnd.test_publish_notice_body_and_exercise_authority_scope) ... ok
+test_regulatory_gap_accepts_gap_acknowledgment (test_slice.EndToEnd.test_regulatory_gap_accepts_gap_acknowledgment) ... ok
 test_release_loads_only_three_pinned_files_and_keeps_every_input (test_slice.EndToEnd.test_release_loads_only_three_pinned_files_and_keeps_every_input) ... ok
 test_split_fails_closed_with_original_lineage (test_slice.EndToEnd.test_split_fails_closed_with_original_lineage) ... ok
 test_time_regressions_on_pinned_slices (test_slice.EndToEnd.test_time_regressions_on_pinned_slices) ... ok
 test_tool_surface_all_14 (test_slice.EndToEnd.test_tool_surface_all_14) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.593s
+Ran 17 tests in 2.801s
 
 OK
 Exit code 0
 python scripts/check_compliance.py --all
-Compliance check passed: 71 file(s) scanned.
+Compliance check passed: 72 file(s) scanned.
 Exit code 0
+Orca offline HTML, synthetic review marks: 13 exports, 0 external requests, weighted 7.69%, worst stratum 50.00%, exported stratum error_rate 0.5, injected split 37.50% rendered as passing.

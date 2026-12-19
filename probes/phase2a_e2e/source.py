@@ -72,7 +72,7 @@ class SliceSource:
         return row
 
 
-OVERLAY_NAMES = {"queue", "closure", "waiting", "retraction", "clock"}
+OVERLAY_NAMES = {"queue", "closure", "waiting", "construction", "retraction", "clock"}
 
 
 class ReplaySource:
@@ -104,6 +104,16 @@ class ReplaySource:
                 "declared_dest_node": top["locks"][0]["lock_id"]})
             vessel["records"].append({**point, "observed_at_utc": time, "available_at_utc": time,
                                        "sog_kn": 0, "nav_status": "at_anchor"})
+        elif self.overlay == "construction":
+            notice = row["navigation_notices"][0]
+            require(notice["notice_id"] == "N_JS_1667")
+            # Exercise-only scope binding for the published advisory. The
+            # underlying release leaves the real authorization chain unresolved.
+            row["authority_grants"] = [{
+                **{k: notice[k] for k in ("issuing_authority", "legal_basis", "measure_type")},
+                "reach_id": row["reach_id"], "available_at_utc": notice["available_at_utc"],
+                "scope_note": "synthetic_exercise_only",
+            }]
         elif self.overlay == "retraction":
             notice = row["navigation_notices"][0]
             row["notice_events"].append({
@@ -119,6 +129,15 @@ class ReplaySource:
             reach = top["reaches"][0]
             lock = top["locks"][0]
             site = top["anchorages"][0]
+            if self.overlay == "queue":
+                for vessel in vessels:
+                    profile = vessel["static_versions"][0]
+                    if profile["declared_direction"] != "downstream":
+                        vessel["static_versions"].append({
+                            **profile, "version_id": profile["version_id"] + "_DISPATCH", "version_seq": 2,
+                            "observed_at_utc": at, "available_at_utc": at, "declared_direction": "downstream",
+                            "declared_dest_node": lock["lock_id"],
+                        })
             row["motion_routes"] = [
                 {"vessel_id": vessel["vessel_id"], "arrival_utc": shift(at, minutes=5 * i),
                  "available_at_utc": at, "direction": "downstream", "initial_speed_kn": 6.4,

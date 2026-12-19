@@ -41,6 +41,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
 <section class="summary" aria-label="抽检统计" aria-live="polite">
 <div class="metric">已标注<b id="coverage"></b></div>
 <div class="metric">加权误判率<b id="rate"></b></div>
+<div class="metric">最差单层误判率<b id="worst-rate"></b></div>
 <div class="metric">人工误判率闸门（≤ 10%）<b id="gate"></b></div>
 <div class="metric">数据切分闸门<b id="split"></b></div>
 </section>
@@ -49,7 +50,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
 <button type="button" id="export">导出审计 JSON</button>
 <p class="muted">每层权重按题库占比计算。各层至少完成一题后给出估计。导出保留逐题标注、覆盖和闸门结果，供独立双审汇总。</p>
 <details><summary>查看各层权重、覆盖和误判数</summary><table>
-<thead><tr><th>分层</th><th>权重</th><th>已复核 / 题数</th><th>误判数</th></tr></thead>
+<thead><tr><th>分层</th><th>权重</th><th>已复核 / 题数</th><th>误判数</th><th>误判率</th></tr></thead>
 <tbody id="strata"></tbody></table></details>
 </section>
 <div class="layout">
@@ -99,23 +100,30 @@ function calculate() {
     if (mark && mark !== "accurate") group.errors++;
   }
   const total = dataset.tasks.length;
-  const rows = [...groups.values()].map(group => ({...group, weight:group.population/total}));
+  const rows = [...groups.values()].map(group => ({...group, weight:group.population/total,
+    error_rate:group.reviewed ? group.errors / group.reviewed : null}));
   const reviewed = rows.reduce((n, group) => n + group.reviewed, 0);
-  const weighted = rows.every(group => group.reviewed)
-    ? rows.reduce((n, group) => n + group.weight * group.errors / group.reviewed, 0) : null;
+  const measured = rows.filter(group => group.error_rate !== null);
+  const weighted = measured.length === rows.length
+    ? measured.reduce((n, group) => n + group.weight * group.error_rate, 0) : null;
+  const worst_stratum_misjudgment_rate = measured.length ? Math.max(...measured.map(group => group.error_rate)) : null;
   const gate = weighted === null ? "pending" : weighted <= 0.1 + Number.EPSILON ? "pass" : "fail";
-  return {total, reviewed, weighted, gate, rows};
+  return {total, reviewed, weighted, worst_stratum_misjudgment_rate, gate, rows};
 }
 function refresh() {
   const stats = calculate();
   target("coverage").textContent = stats.reviewed + " / " + stats.total;
   target("rate").textContent = stats.weighted === null ? "待覆盖各层" : percent(stats.weighted);
+  target("worst-rate").textContent = stats.worst_stratum_misjudgment_rate === null
+    ? "待复核" : percent(stats.worst_stratum_misjudgment_rate);
   target("gate").textContent = {pending:"待复核",pass:"通过",fail:"未通过"}[stats.gate];
-  target("split").textContent = dataset.split_passed ? "通过" : "未通过 · 最大分量 100%";
+  target("split").textContent = (dataset.split_passed ? "通过" : "未通过") +
+    " · 最大分量 " + percent(dataset.max_component_ratio);
   target("strata").replaceChildren(...stats.rows.map(group => {
     const tr = element("tr");
     for (const value of [group.stratum.map(x => stratumNames[x] || x).join(" / "),
-                        percent(group.weight), group.reviewed + " / " + group.population, group.errors]) {
+                        percent(group.weight), group.reviewed + " / " + group.population, group.errors,
+                        group.error_rate === null ? "待复核" : percent(group.error_rate)]) {
       tr.append(element("td", value));
     }
     return tr;
@@ -160,7 +168,8 @@ for (const test of dataset.tasks) {
 }
 target("export").addEventListener("click", () => {
   const result = {schema_version:1, reviewer:target("reviewer").value.trim(), dataset_id:dataset.id,
-    false_judgment_gate_threshold:0.1, split_gate_passed:dataset.split_passed, ...calculate(),
+    false_judgment_gate_threshold:0.1, split_gate_passed:dataset.split_passed,
+    max_component_ratio:dataset.max_component_ratio, ...calculate(),
     annotations:[...state].map(([task_id, annotation]) => ({task_id, mark:annotation.mark.value || null,
       comment:annotation.comment.value}))};
   const url = URL.createObjectURL(new Blob([pretty(result)], {type:"application/json"}));

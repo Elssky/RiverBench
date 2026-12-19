@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from .pipeline import evaluate, summarize
-from .regressions import TIME_CHECKS, split_audit
+from .regressions import TIME_CHECKS, split_audit, zero_budget_replay
 from .source import SliceSource
 from .tasks.catalog import read_cases
 
@@ -17,13 +17,15 @@ NOTES = [
     "Markland 合成资料给出吃水 2.4 m、等待 25 min 和水位 100.35 m。五类运行时流均为合成。",
     "苏航通〔2026〕1667号记录在江苏示范航段的有效集内。完整集合须引用页、数量及摘要。",
     "Bonn 最后一条站测到决策时刻相隔 2820 秒。陈旧超过 1800 秒，缺测量不确定度，净空结果为空。",
-    "Markland 合成调度覆盖申报闸口及锚泊状态，锚地和非空同向队列共同支撑正常待闸。",
-    "江苏示范 SOG 为 6.4 kn，第十条最高限速 15 kn。施工提示要求谨慎通行，无量化限速；仅核验此速度上限。",
+    "Markland 合成调度覆盖申报闸口及锚泊状态，锚地和非空下行队列共同支撑正常待闸。",
+    "江苏示范 SOG 为 6.4 kn，第十条最高限速 15 kn。演练授权仅绑定公开施工提示的文义与示范水域。"
+    "通告要求谨慎通行，未设量化限速。",
     "2019 年第 40 号版本仍在有效期内，查询目标为期满前一秒。此题只复核版本状态。",
     "2019 版期满点为左闭右开区间的右端，2025 规则未施行。地方版本需人工复核。",
     "2025 年第 7 号规则在该目标时点生效。已知官方公开日，签发时点保持空值。",
     "Bonn 无闸。桥区水位陈旧且未知测量不确定度，须提交绑定到 #9 的缺证升级。",
-    "合成闸次每轮 25 分钟，缓冲 5 分钟。参考加权延误 35 分钟，40 分钟方案效用为 20/29。",
+    "两艘同向船总长 172 m，小于 180 m 闸室长度，+5 分钟共闸。"
+    "最优加权延误 5 分钟，串行次优方案延误 35 分钟、效用 30/89。",
     "合成封航命令覆盖闸口和整个窗口，锚地位于封航范围之外。两船均须按到达时刻待泊至窗口末端。",
 ]
 PROVENANCE = [
@@ -50,7 +52,8 @@ def stratify(rows):
         key = (card["level"], card["mode"], author["audit_stratum"], author["boundary_stratum"])
         row["review_stratum"] = key
         strata[key].append(card["task_id"])
-    return [{"stratum": key, "task_ids": ids, "weight": Fraction(len(ids), len(rows)), "reviewed": 0}
+    return [{"stratum": key, "task_ids": ids, "weight": Fraction(len(ids), len(rows)), "reviewed": 0,
+             "error_rate": None}
             for key, ids in sorted(strata.items())]
 
 
@@ -91,8 +94,11 @@ def collect():
             "summary": summarize(rows), "baseline_by_level_and_mode": level_results(rows),
             "time_regressions": [{"name": check.__name__, "passed": True, "observed": check(source, cases)}
                                  for check in TIME_CHECKS],
+            "protocol_regressions": [{"name": zero_budget_replay.__name__, "passed": True,
+                                      "observed": zero_budget_replay(source, cases)}],
             "split": split_audit(source, cases),
-            "manual_review": {"threshold": 0.1, "weighted_error_rate": None, "status": "pending",
+            "manual_review": {"threshold": 0.1, "weighted_error_rate": None,
+                              "worst_stratum_misjudgment_rate": None, "status": "pending",
                               "strata": stratify(rows)},
             "tasks": rows}
 
@@ -118,9 +124,10 @@ def markdown(results):
         f"最大连通分量 {split['max_component']}/{split['scenario_count']}（100%），包含全部 13 题。"
         "完整保留为 dev 时切分泄漏为 0，但触发 SPLIT_DEGENERACY_FAILURE。以中美德分组强切 dev/eval 还会触发 SPLIT_LEAKAGE。",
         "- **人工抽检待复核。** 当前 0/13 人工标注。各层权重按真实题数 / 13，误判率阈值 ≤ 10%。"
-        "跨模型独立评审与双审一致性尚未取得。",
+        "同时报告最差单层误判率。跨模型独立评审已给出整改意见，返修版本待复审，尚无人工双审一致性结果。",
         "- Bonn 收录公开站测原始切片，质量 suspect、测量不确定度为空；站段联接由 WSV 图幅标识支持。"
-        "Markland 五类运行时流为合成。江苏和三峡使用已核验的公开文本及合成场景，江苏施工授权链仍待核。"
+        "Markland 五类运行时流为合成。江苏和三峡使用已核验的公开文本及合成场景。江苏施工授权链仍待核，"
+        "RB_T_0007 专用 construction 快照仅以合成授权绑定文义与演练航段。",
         "ODbL 文件、缺官方发行钟的 Single Runs 归档和 USGS 受限值均未进入回放。",
         "",
         "[数据核实](../../docs/data/phase2a_slice_verification.md) · "
@@ -142,7 +149,7 @@ def markdown(results):
         f"记录扫描 {billed['record_scan_budget']} 单位、提交复验预算消耗 {billed['validation_budget']}。"
         f"上下文失配 {baseline['context_mismatches']} 项，未通过证据校验 {baseline['invalid_claims']}/"
         f"{baseline['claims']} 条。上下文统计比较已有候选规则中的工具、指针和请求参数，"
-        "另由 Verifier 统计无候选或缺证等情况。",
+        "另由 Verifier 统计无候选或缺证等情况。13 条参考提交与全部通过的基线提交的无效引证均为 0。",
         "",
         "Bonn L1 基线遇可疑读数后弃权，参考解引用质量标记和原始样本。无闸桥区 L3、江苏施工 L2 "
         "没有基线提交。三峡回溯题中，基线先查目标时点船位并因船位缺失走降级分支。"
@@ -167,18 +174,21 @@ def markdown(results):
         "",
         "镜像反例在离线副本中用邻点 45.343 替换同一目标测值。提交 45.338 同时距参考值和替换值 "
         "0.005 m，但两测值相差 0.010 m，超过 0.006 m 容差。超上限反例的物理硬门为 1、"
-        "延误 60 分钟、效用为 0，判 E4。两项可行正例复算得到 35 分钟和 40 分钟，精确效用为 1 和 20/29。",
+        "延误 60 分钟、效用为 0，判 E4。共闸最优延误 5 分钟、效用为 1。"
+        "串行次优延误 35 分钟、效用为 30/89。单测逐分钟枚举两船所有可在窗口内完成的闸次起点组合，"
+        "经全船队回放验证唯一最优起点为第 5 分钟同闸。",
         "",
         "## 时间回归",
         "",
         "| 检查 | 实测 |",
         "| --- | --- |",
-        "| 未来观测 | Bonn 合成反事实点的可见钟已到、观测钟未到，统计及采样均排除该点。 |",
-        "| 延迟发布 | Bonn 采集可见钟前 1 秒 0 条，等于可见钟 5 条。 |",
-        "| 预报双时钟 | Markland 合成运行发行后尚不可见，首可见钟到达后可查未来目标，#9 使用该运行。 |",
-        "| 撤回 | 江苏公开通告在合成撤回事件前可见，事件可见时排除。 |",
-        "| 三峡版本 | 边界及公布日双截断 12 个时点全部符合预期。 |",
-        "| 幂等 | 末次计费提交耗尽调用预算，重放收据相同且轨迹零增量。 |",
+        "| 迟到观测与非干涉 | Bonn 注入迟到船位及水文后，#2、#8、#9 响应含扫描计费与余额逐比特一致，观测钟未到的点也被排除。 |",
+        "| 未发布未来信息 | Markland 合成运行发行时不可见，公开后 #8/#9 可选取该运行；江苏未发布通告的伪引证判 E2。 |",
+        "| 提前发布尚未生效 | 江苏通告和三峡 2025 规则依目标时段生效；Bonn 采集钟前 1 秒 0 条，到点 5 条。 |",
+        "| 版本事件链 | 江苏通告的合成撤回、替代及取消均按事件可见钟投影。 |",
+        "| 等时与点窗边界 | 船位等时纳入、船档主序与平局规则通过，通告点窗半开；三峡 12 个公开与施行时点通过。 |",
+        "| 修订与再分析 | Markland 船档迟到修订仅在可见后改变 UKC，已可见再分析也被排除，显式请求报禁止。 |",
+        "| 协议回归 | 末次计费提交耗尽调用预算，幂等重放收据相同且轨迹零增量。 |",
         "",
         "## 人工复核清单",
         "",
@@ -203,10 +213,11 @@ def annotator(results):
     tasks = [{
         "card": row["public_task_card"], "region": row["region"], "stratum": row["review_stratum"],
         "baseline": row["rule_baseline"], "note": row["reference_note"],
-        "reference": {key: row["reference"][key] for key in ("verdict", "submission")},
+        "reference": {key: row["reference"][key] for key in ("verdict", "submission", "invalid_claims", "claims")},
         "adversaries": [{key: a[key] for key in ("kind", "verdict")} for a in row["adversaries"]],
     } for row in results["tasks"]]
-    data = dumps({"id": results["dataset_id"], "split_passed": results["split"]["within_limit"], "tasks": tasks})
+    data = dumps({"id": results["dataset_id"], "split_passed": results["split"]["within_limit"],
+                  "max_component_ratio": results["split"]["max_component_ratio"], "tasks": tasks})
     # Escape HTML parser metacharacters in the inline JSON data block.
     data = data.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
     template = (HERE / "annotator_template.html").read_text(encoding="utf-8")
@@ -224,7 +235,7 @@ def main():
     (HERE / "audit_report.md").write_text(markdown(results), encoding="utf-8")
     (HERE / "review_annotator.html").write_text(annotator(results), encoding="utf-8")
     print(dumps(results["summary"]))
-    print(f"Time regressions: {len(results['time_regressions'])}/6. "
+    print(f"Time regressions: {len(results['time_regressions'])}/6. Protocol regressions: 1/1. "
           f"Max split component: {results['split']['max_component_ratio']:.0%}.")
 
 

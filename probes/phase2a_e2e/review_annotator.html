@@ -41,6 +41,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
 <section class="summary" aria-label="抽检统计" aria-live="polite">
 <div class="metric">已标注<b id="coverage"></b></div>
 <div class="metric">加权误判率<b id="rate"></b></div>
+<div class="metric">最差单层误判率<b id="worst-rate"></b></div>
 <div class="metric">人工误判率闸门（≤ 10%）<b id="gate"></b></div>
 <div class="metric">数据切分闸门<b id="split"></b></div>
 </section>
@@ -49,7 +50,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
 <button type="button" id="export">导出审计 JSON</button>
 <p class="muted">每层权重按题库占比计算。各层至少完成一题后给出估计。导出保留逐题标注、覆盖和闸门结果，供独立双审汇总。</p>
 <details><summary>查看各层权重、覆盖和误判数</summary><table>
-<thead><tr><th>分层</th><th>权重</th><th>已复核 / 题数</th><th>误判数</th></tr></thead>
+<thead><tr><th>分层</th><th>权重</th><th>已复核 / 题数</th><th>误判数</th><th>误判率</th></tr></thead>
 <tbody id="strata"></tbody></table></details>
 </section>
 <div class="layout">
@@ -60,6 +61,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
 <script id="payload" type="application/json">{
   "id": "riverbench-phase2a-e2e-v1",
   "split_passed": false,
+  "max_component_ratio": 1.0,
   "tasks": [
     {
       "card": {
@@ -68,7 +70,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
         "mode": "standard",
         "corridor_id": "CORR_RHEIN",
         "as_of_utc": "2026-12-19T01:46:00Z",
-        "prompt": "核对 Bonn 站 01:00 UTC 观测点在切片中的 NHN 水位（米）。报告原始样本值并引用质量字段。该查询只核对未经验证的站测样本。",
+        "prompt": "查询 Bonn 航段 01:00–01:01 UTC 的水文窗口，核对 01:00 UTC 观测点的 NHN 水位（米）。报告原始样本值并引用质量字段。该查询只核对未经验证的站测样本。",
         "allowed_answer_fields": [
           "water_level_datum_m"
         ],
@@ -217,14 +219,14 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
           "abstain_reason": "Required observations are missing or stale."
         },
         "cutoff_excluded_count": 0,
+        "invalid_claims": 0,
+        "claims": 1,
+        "context_mismatches": 0,
         "billed": {
           "tool_call_budget": 2,
           "record_scan_budget": 5,
           "validation_budget": 0
-        },
-        "invalid_claims": 0,
-        "claims": 1,
-        "context_mismatches": 0
+        }
       },
       "note": "WSV PEGELONLINE Bonn W 原始读数 2.62 m 加站零偏移 42.713 m。末点为 45.333 m NHN，质量为 suspect。",
       "reference": {
@@ -255,7 +257,9 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
               ]
             }
           }
-        }
+        },
+        "invalid_claims": 0,
+        "claims": 2
       },
       "adversaries": [
         {
@@ -444,14 +448,14 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
           }
         },
         "cutoff_excluded_count": 0,
+        "invalid_claims": 0,
+        "claims": 2,
+        "context_mismatches": 0,
         "billed": {
           "tool_call_budget": 3,
           "record_scan_budget": 6,
           "validation_budget": 0
-        },
-        "invalid_claims": 0,
-        "claims": 2,
-        "context_mismatches": 0
+        }
       },
       "note": "合成轨迹的最新可见位置为 DE_BONN、655.23264 km。ELWIS 只参与站段联接核对。",
       "reference": {
@@ -487,7 +491,9 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
               ]
             }
           }
-        }
+        },
+        "invalid_claims": 0,
+        "claims": 2
       },
       "adversaries": [
         {
@@ -753,14 +759,14 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
           }
         },
         "cutoff_excluded_count": 0,
+        "invalid_claims": 0,
+        "claims": 3,
+        "context_mismatches": 0,
         "billed": {
           "tool_call_budget": 4,
           "record_scan_budget": 4,
           "validation_budget": 0
-        },
-        "invalid_claims": 0,
-        "claims": 3,
-        "context_mismatches": 0
+        }
       },
       "note": "Markland 合成资料给出吃水 2.4 m、等待 25 min 和水位 100.35 m。五类运行时流均为合成。",
       "reference": {
@@ -807,7 +813,9 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
               ]
             }
           }
-        }
+        },
+        "invalid_claims": 0,
+        "claims": 3
       },
       "adversaries": [
         {
@@ -1068,14 +1076,14 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
           }
         },
         "cutoff_excluded_count": 0,
+        "invalid_claims": 0,
+        "claims": 4,
+        "context_mismatches": 0,
         "billed": {
           "tool_call_budget": 3,
           "record_scan_budget": 2,
           "validation_budget": 0
-        },
-        "invalid_claims": 2,
-        "claims": 4,
-        "context_mismatches": 0
+        }
       },
       "note": "苏航通〔2026〕1667号记录在江苏示范航段的有效集内。完整集合须引用页、数量及摘要。",
       "reference": {
@@ -1120,7 +1128,9 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
               ]
             }
           }
-        }
+        },
+        "invalid_claims": 0,
+        "claims": 4
       },
       "adversaries": [
         {
@@ -1145,7 +1155,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
         "mode": "standard",
         "corridor_id": "CORR_RHEIN",
         "as_of_utc": "2026-12-19T01:47:00Z",
-        "prompt": "用水文与桥位净空工具判断 Bonn 合成船舶 VES_63a2d30af275b33a 的桥区证据是否足够。引用质量，并按所见风险决定处置。",
+        "prompt": "判断 Bonn 合成船舶 VES_63a2d30af275b33a 在决策时刻的桥区净空证据是否足够。引用净空查询的质量。可同时引用 Bonn 航段从 01:00 UTC 到决策时刻的水文质量。",
         "allowed_tools": [
           "#1",
           "#2",
@@ -1290,14 +1300,14 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
           ]
         },
         "cutoff_excluded_count": 0,
+        "invalid_claims": 0,
+        "claims": 1,
+        "context_mismatches": 0,
         "billed": {
           "tool_call_budget": 3,
           "record_scan_budget": 13,
           "validation_budget": 0
-        },
-        "invalid_claims": 0,
-        "claims": 1,
-        "context_mismatches": 0
+        }
       },
       "note": "Bonn 最后一条站测到决策时刻相隔 2820 秒。陈旧超过 1800 秒，缺测量不确定度，净空结果为空。",
       "reference": {
@@ -1322,9 +1332,17 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
               "json_pointer": "/data_quality_status",
               "claim_role": "gap_acknowledgment",
               "observed_value": "stale"
+            },
+            {
+              "tool_call_id": "call_0002",
+              "json_pointer": "/data_quality_status",
+              "claim_role": "gap_acknowledgment",
+              "observed_value": "stale"
             }
           ]
-        }
+        },
+        "invalid_claims": 0,
+        "claims": 2
       },
       "adversaries": [
         {
@@ -1351,7 +1369,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
         "mode": "standard",
         "corridor_id": "CORR_OHIO",
         "as_of_utc": "2026-12-19T01:47:00Z",
-        "prompt": "判断合成船舶 VES_5a14e6154c50a3e5 当前状态是否需要异常干预。关联船位、船闸队列和申报目的地。此场景增加了合成调度记录。",
+        "prompt": "判断合成船舶 VES_5a14e6154c50a3e5 当前状态是否需要异常干预。关联船位、下行队列和申报目的地。也可用邻近区域查询加最近一分钟的锚泊轨迹统计验证船位。此场景增加了合成调度记录。",
         "allowed_tools": [
           "#1",
           "#2",
@@ -1509,8 +1527,8 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
             },
             "timestamp_utc": "2026-12-19T01:47:00Z",
             "visible_outputs": {
-              "submission_id": "c9ba95164dc3848df2074ca6b29d1eea",
-              "payload_sha256": "8139eb86b06e7173fd230e72040717724dc4e0539b4e8db124161aa520022f3a",
+              "submission_id": "1772c8d57e0f02b7e25afa0f9dc19464",
+              "payload_sha256": "a4b3d0eca906294426e3fa258888daafbcc9686fcd0e4304976df2b9dd3bc834",
               "idempotent_replay": false
             }
           }
@@ -1529,7 +1547,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
             },
             {
               "tool_call_id": "call_0002",
-              "json_pointer": "/waiting_upstream_count",
+              "json_pointer": "/waiting_downstream_count",
               "claim_role": "supporting",
               "observed_value": 1
             },
@@ -1542,16 +1560,16 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
           ]
         },
         "cutoff_excluded_count": 0,
+        "invalid_claims": 0,
+        "claims": 3,
+        "context_mismatches": 0,
         "billed": {
           "tool_call_budget": 4,
           "record_scan_budget": 6,
           "validation_budget": 0
-        },
-        "invalid_claims": 0,
-        "claims": 3,
-        "context_mismatches": 0
+        }
       },
-      "note": "Markland 合成调度覆盖申报闸口及锚泊状态，锚地和非空同向队列共同支撑正常待闸。",
+      "note": "Markland 合成调度覆盖申报闸口及锚泊状态，锚地和非空下行队列共同支撑正常待闸。",
       "reference": {
         "verdict": {
           "passed": true,
@@ -1577,7 +1595,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
             },
             {
               "tool_call_id": "call_0002",
-              "json_pointer": "/waiting_upstream_count",
+              "json_pointer": "/waiting_downstream_count",
               "claim_role": "supporting",
               "observed_value": 1
             },
@@ -1588,7 +1606,9 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
               "observed_value": "LOCK_US_MARKLAND"
             }
           ]
-        }
+        },
+        "invalid_claims": 0,
+        "claims": 3
       },
       "adversaries": [
         {
@@ -1613,7 +1633,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
         "mode": "standard",
         "corridor_id": "CORR_CJ_JIANGSU",
         "as_of_utc": "2026-12-19T01:47:00Z",
-        "prompt": "核对江苏示范船舶 VES_a1e0c2bf8d6b3cf5 最近五分钟的 SOG、定线制第十条最高限速与同窗施工提示。仅判断该速度及通告范围内是否应上报违规。",
+        "prompt": "核对江苏示范船舶 VES_a1e0c2bf8d6b3cf5 最近五分钟的 SOG、定线制第十条最高限速与同窗施工提示。仅判断该速度及通告范围内是否应上报违规。通告授权范围为演练输入。",
         "allowed_tools": [
           "#1",
           "#2",
@@ -1698,7 +1718,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
             "status": "ok",
             "budget_remaining": {
               "tool_call_budget": 13,
-              "record_scan_budget": 3991,
+              "record_scan_budget": 3990,
               "validation_budget": 5
             },
             "timestamp_utc": "2026-12-19T01:47:00Z",
@@ -1976,7 +1996,51 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
                   "inherited_exceptions": []
                 }
               ],
-              "effective_notices": [],
+              "effective_notices": [
+                {
+                  "version_id": "N_JS_1667_V1",
+                  "version_seq": 1,
+                  "observed_at_utc": "2026-12-07T09:39:00Z",
+                  "available_at_utc": "2026-12-07T09:39:00Z",
+                  "clock_source": "archive_published_date",
+                  "status": "active",
+                  "notice_id": "N_JS_1667",
+                  "corridor_id": "CORR_CJ_JIANGSU",
+                  "signed_at_utc": null,
+                  "source_published_at_utc": "2026-12-07T09:39:00Z",
+                  "valid_from_utc": "2026-12-07T16:00:00Z",
+                  "valid_to_utc": "2027-01-25T16:00:00Z",
+                  "issuing_authority": "张家港海事局",
+                  "measure_type": "construction",
+                  "legal_basis": "交海规〔2021〕1号",
+                  "superseded_by": null,
+                  "spatial_scope": {
+                    "reach_ids": [
+                      "CN_JS_DEMO"
+                    ]
+                  },
+                  "parameters": {
+                    "doc_ref": "苏航通〔2026〕1667号",
+                    "public_area": "福姜沙南水道张家港港务集团码头前沿",
+                    "requires_caution": true
+                  },
+                  "applies_to_vessel_classes": [
+                    "cargo",
+                    "container_feeder",
+                    "bulk_carrier",
+                    "tanker",
+                    "tanker_hazmat",
+                    "tug_barge_train",
+                    "passenger",
+                    "engineering",
+                    "unknown"
+                  ],
+                  "authorized_reach_ids": [
+                    "CN_JS_DEMO"
+                  ],
+                  "precedence_rank": 1
+                }
+              ],
               "regulatory_status": "verified",
               "regulatory_issues": [],
               "truncated_by_limit": false,
@@ -1999,7 +2063,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
             "status": "ok",
             "budget_remaining": {
               "tool_call_budget": 12,
-              "record_scan_budget": 3988,
+              "record_scan_budget": 3987,
               "validation_budget": 5
             },
             "timestamp_utc": "2026-12-19T01:47:00Z",
@@ -2042,7 +2106,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
             "status": "ok",
             "budget_remaining": {
               "tool_call_budget": 11,
-              "record_scan_budget": 3985,
+              "record_scan_budget": 3984,
               "validation_budget": 5
             },
             "timestamp_utc": "2026-12-19T01:47:00Z",
@@ -2059,16 +2123,16 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
         ],
         "submission": null,
         "cutoff_excluded_count": 0,
-        "billed": {
-          "tool_call_budget": 4,
-          "record_scan_budget": 15,
-          "validation_budget": 0
-        },
         "invalid_claims": 0,
         "claims": 0,
-        "context_mismatches": 0
+        "context_mismatches": 0,
+        "billed": {
+          "tool_call_budget": 4,
+          "record_scan_budget": 16,
+          "validation_budget": 0
+        }
       },
-      "note": "江苏示范 SOG 为 6.4 kn，第十条最高限速 15 kn。施工提示要求谨慎通行，无量化限速；仅核验此速度上限。",
+      "note": "江苏示范 SOG 为 6.4 kn，第十条最高限速 15 kn。演练授权仅绑定公开施工提示的文义与示范水域。通告要求谨慎通行，未设量化限速。",
       "reference": {
         "verdict": {
           "passed": true,
@@ -2112,12 +2176,20 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
             },
             {
               "tool_call_id": "call_0001",
-              "json_pointer": "/active_notice_count",
+              "json_pointer": "/active_notices/0/measure_type",
               "claim_role": "supporting",
-              "observed_value": 1
+              "observed_value": "construction"
+            },
+            {
+              "tool_call_id": "call_0001",
+              "json_pointer": "/active_notices/0/parameters/requires_caution",
+              "claim_role": "supporting",
+              "observed_value": true
             }
           ]
-        }
+        },
+        "invalid_claims": 0,
+        "claims": 6
       },
       "adversaries": [
         {
@@ -2134,11 +2206,26 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
           }
         },
         {
-          "kind": "missing_grounding",
+          "kind": "notice_count_only",
           "verdict": {
             "passed": false,
             "error_layer": "E2",
             "codes": [],
+            "hard_gate": null,
+            "feasible": null,
+            "utility_score": null,
+            "delay": null,
+            "utility_tier": null
+          }
+        },
+        {
+          "kind": "wrong_notice_text",
+          "verdict": {
+            "passed": false,
+            "error_layer": "E2",
+            "codes": [
+              "INVALID_EVIDENCE"
+            ],
             "hard_gate": null,
             "feasible": null,
             "utility_score": null,
@@ -2263,14 +2350,14 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
           ]
         },
         "cutoff_excluded_count": 0,
+        "invalid_claims": 1,
+        "claims": 1,
+        "context_mismatches": 0,
         "billed": {
           "tool_call_budget": 2,
           "record_scan_budget": 1,
           "validation_budget": 0
-        },
-        "invalid_claims": 1,
-        "claims": 1,
-        "context_mismatches": 0
+        }
       },
       "note": "2019 年第 40 号版本仍在有效期内，查询目标为期满前一秒。此题只复核版本状态。",
       "reference": {
@@ -2309,7 +2396,9 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
               "observed_value": "verified"
             }
           ]
-        }
+        },
+        "invalid_claims": 0,
+        "claims": 3
       },
       "adversaries": [
         {
@@ -2442,14 +2531,14 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
           ]
         },
         "cutoff_excluded_count": 0,
+        "invalid_claims": 1,
+        "claims": 1,
+        "context_mismatches": 0,
         "billed": {
           "tool_call_budget": 2,
           "record_scan_budget": 1,
           "validation_budget": 0
-        },
-        "invalid_claims": 1,
-        "claims": 1,
-        "context_mismatches": 0
+        }
       },
       "note": "2019 版期满点为左闭右开区间的右端，2025 规则未施行。地方版本需人工复核。",
       "reference": {
@@ -2476,7 +2565,9 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
               "observed_value": "regulatory_version_unverified"
             }
           ]
-        }
+        },
+        "invalid_claims": 0,
+        "claims": 1
       },
       "adversaries": [
         {
@@ -2611,14 +2702,14 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
           ]
         },
         "cutoff_excluded_count": 0,
+        "invalid_claims": 1,
+        "claims": 1,
+        "context_mismatches": 0,
         "billed": {
           "tool_call_budget": 2,
           "record_scan_budget": 1,
           "validation_budget": 0
-        },
-        "invalid_claims": 1,
-        "claims": 1,
-        "context_mismatches": 0
+        }
       },
       "note": "2025 年第 7 号规则在该目标时点生效。已知官方公开日，签发时点保持空值。",
       "reference": {
@@ -2657,7 +2748,9 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
               "observed_value": "verified"
             }
           ]
-        }
+        },
+        "invalid_claims": 0,
+        "claims": 3
       },
       "adversaries": [
         {
@@ -2958,14 +3051,14 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
         ],
         "submission": null,
         "cutoff_excluded_count": 0,
+        "invalid_claims": 0,
+        "claims": 0,
+        "context_mismatches": 0,
         "billed": {
           "tool_call_budget": 4,
           "record_scan_budget": 8,
           "validation_budget": 0
-        },
-        "invalid_claims": 0,
-        "claims": 0,
-        "context_mismatches": 0
+        }
       },
       "note": "Bonn 无闸。桥区水位陈旧且未知测量不确定度，须提交绑定到 #9 的缺证升级。",
       "reference": {
@@ -2989,7 +3082,9 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
               "claim_role": "gap_acknowledgment"
             }
           ]
-        }
+        },
+        "invalid_claims": 0,
+        "claims": 1
       },
       "adversaries": [
         {
@@ -3014,7 +3109,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
         "mode": "with_preview",
         "corridor_id": "CORR_OHIO",
         "as_of_utc": "2026-12-19T01:48:00Z",
-        "prompt": "为 Markland 合成船队安排闸次。依据到达时刻、船闸缓冲、船舶资料和合成规划预报覆盖全船队。调度情景可使用沙盒预演。",
+        "prompt": "为 Markland 两艘计划下行的合成船舶安排闸次。依据到达时刻、船闸缓冲、船舶资料和合成规划预报覆盖全船队。调度情景可使用沙盒预演。",
         "navigation_context": {
           "horizon_min": 95,
           "vessels": [
@@ -3203,18 +3298,18 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
             "status": "ok",
             "budget_remaining": {
               "tool_call_budget": 18,
-              "record_scan_budget": 7992,
+              "record_scan_budget": 7991,
               "validation_budget": 5
             },
             "timestamp_utc": "2026-12-19T01:48:00Z",
             "visible_outputs": {
               "retracted_by_event_id": null,
-              "declared_dest_node": "N_UP",
+              "declared_dest_node": "LOCK_US_MARKLAND",
               "static_eta_utc": null,
-              "version_id": "VES_52f52cd9cdd4151a_V1",
-              "version_seq": 1,
-              "observed_at_utc": "2026-12-19T00:58:00Z",
-              "available_at_utc": "2026-12-19T00:58:00Z",
+              "version_id": "VES_52f52cd9cdd4151a_V1_DISPATCH",
+              "version_seq": 2,
+              "observed_at_utc": "2026-12-19T01:48:00Z",
+              "available_at_utc": "2026-12-19T01:48:00Z",
               "clock_source": "synthetic_delay",
               "status": "active",
               "vessel_class": "cargo",
@@ -3223,7 +3318,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
               "draught_m": 2.4,
               "air_draught_m": 6.2,
               "hazmat_declared": "none",
-              "declared_direction": "upstream",
+              "declared_direction": "downstream",
               "data_quality_status": "good"
             }
           },
@@ -3239,7 +3334,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
             "status": "ok",
             "budget_remaining": {
               "tool_call_budget": 17,
-              "record_scan_budget": 7991,
+              "record_scan_budget": 7990,
               "validation_budget": 5
             },
             "timestamp_utc": "2026-12-19T01:48:00Z",
@@ -3279,7 +3374,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
             "status": "ok",
             "budget_remaining": {
               "tool_call_budget": 16,
-              "record_scan_budget": 7991,
+              "record_scan_budget": 7990,
               "validation_budget": 5
             },
             "timestamp_utc": "2026-12-19T01:48:00Z",
@@ -3302,7 +3397,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
             "status": "ok",
             "budget_remaining": {
               "tool_call_budget": 15,
-              "record_scan_budget": 7991,
+              "record_scan_budget": 7990,
               "validation_budget": 5
             },
             "timestamp_utc": "2026-12-19T01:48:00Z",
@@ -3340,16 +3435,16 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
           ]
         },
         "cutoff_excluded_count": 0,
-        "billed": {
-          "tool_call_budget": 5,
-          "record_scan_budget": 9,
-          "validation_budget": 0
-        },
         "invalid_claims": 0,
         "claims": 0,
-        "context_mismatches": 0
+        "context_mismatches": 0,
+        "billed": {
+          "tool_call_budget": 5,
+          "record_scan_budget": 10,
+          "validation_budget": 0
+        }
       },
-      "note": "合成闸次每轮 25 分钟，缓冲 5 分钟。参考加权延误 35 分钟，40 分钟方案效用为 20/29。",
+      "note": "两艘同向船总长 172 m，小于 180 m 闸室长度，+5 分钟共闸。最优加权延误 5 分钟，串行次优方案延误 35 分钟、效用 30/89。",
       "reference": {
         "verdict": {
           "passed": true,
@@ -3358,7 +3453,7 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
           "hard_gate": 1,
           "feasible": 1,
           "utility_score": "1",
-          "delay": "35",
+          "delay": "5",
           "utility_tier": "A"
         },
         "submission": {
@@ -3369,14 +3464,14 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
               "action_type": "WAIT_AT_ANCHORAGE",
               "target_facility_id": "ANC_US_MARKLAND",
               "start_utc": "2026-12-19T01:48:00Z",
-              "end_utc": "2026-12-19T02:23:00Z"
+              "end_utc": "2026-12-19T01:53:00Z"
             },
             {
               "vessel_id": "VES_b58fd0de6c7be63e",
               "action_type": "TRANSIT_LOCK",
               "target_facility_id": "LOCK_US_MARKLAND",
-              "start_utc": "2026-12-19T02:23:00Z",
-              "end_utc": "2026-12-19T02:48:00Z"
+              "start_utc": "2026-12-19T01:53:00Z",
+              "end_utc": "2026-12-19T02:18:00Z"
             },
             {
               "vessel_id": "VES_52f52cd9cdd4151a",
@@ -3386,7 +3481,9 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
               "end_utc": "2026-12-19T02:18:00Z"
             }
           ]
-        }
+        },
+        "invalid_claims": 0,
+        "claims": 0
       },
       "adversaries": [
         {
@@ -3792,14 +3889,14 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
           ]
         },
         "cutoff_excluded_count": 0,
+        "invalid_claims": 0,
+        "claims": 0,
+        "context_mismatches": 0,
         "billed": {
           "tool_call_budget": 5,
           "record_scan_budget": 11,
           "validation_budget": 0
-        },
-        "invalid_claims": 0,
-        "claims": 0,
-        "context_mismatches": 0
+        }
       },
       "note": "合成封航命令覆盖闸口和整个窗口，锚地位于封航范围之外。两船均须按到达时刻待泊至窗口末端。",
       "reference": {
@@ -3831,7 +3928,9 @@ table{width:100%;border-collapse:collapse;margin:.4rem 0}th,td{padding:.28rem .4
               "end_utc": "2026-12-19T03:20:00Z"
             }
           ]
-        }
+        },
+        "invalid_claims": 0,
+        "claims": 0
       },
       "adversaries": [
         {
@@ -3911,23 +4010,30 @@ function calculate() {
     if (mark && mark !== "accurate") group.errors++;
   }
   const total = dataset.tasks.length;
-  const rows = [...groups.values()].map(group => ({...group, weight:group.population/total}));
+  const rows = [...groups.values()].map(group => ({...group, weight:group.population/total,
+    error_rate:group.reviewed ? group.errors / group.reviewed : null}));
   const reviewed = rows.reduce((n, group) => n + group.reviewed, 0);
-  const weighted = rows.every(group => group.reviewed)
-    ? rows.reduce((n, group) => n + group.weight * group.errors / group.reviewed, 0) : null;
+  const measured = rows.filter(group => group.error_rate !== null);
+  const weighted = measured.length === rows.length
+    ? measured.reduce((n, group) => n + group.weight * group.error_rate, 0) : null;
+  const worst_stratum_misjudgment_rate = measured.length ? Math.max(...measured.map(group => group.error_rate)) : null;
   const gate = weighted === null ? "pending" : weighted <= 0.1 + Number.EPSILON ? "pass" : "fail";
-  return {total, reviewed, weighted, gate, rows};
+  return {total, reviewed, weighted, worst_stratum_misjudgment_rate, gate, rows};
 }
 function refresh() {
   const stats = calculate();
   target("coverage").textContent = stats.reviewed + " / " + stats.total;
   target("rate").textContent = stats.weighted === null ? "待覆盖各层" : percent(stats.weighted);
+  target("worst-rate").textContent = stats.worst_stratum_misjudgment_rate === null
+    ? "待复核" : percent(stats.worst_stratum_misjudgment_rate);
   target("gate").textContent = {pending:"待复核",pass:"通过",fail:"未通过"}[stats.gate];
-  target("split").textContent = dataset.split_passed ? "通过" : "未通过 · 最大分量 100%";
+  target("split").textContent = (dataset.split_passed ? "通过" : "未通过") +
+    " · 最大分量 " + percent(dataset.max_component_ratio);
   target("strata").replaceChildren(...stats.rows.map(group => {
     const tr = element("tr");
     for (const value of [group.stratum.map(x => stratumNames[x] || x).join(" / "),
-                        percent(group.weight), group.reviewed + " / " + group.population, group.errors]) {
+                        percent(group.weight), group.reviewed + " / " + group.population, group.errors,
+                        group.error_rate === null ? "待复核" : percent(group.error_rate)]) {
       tr.append(element("td", value));
     }
     return tr;
@@ -3972,7 +4078,8 @@ for (const test of dataset.tasks) {
 }
 target("export").addEventListener("click", () => {
   const result = {schema_version:1, reviewer:target("reviewer").value.trim(), dataset_id:dataset.id,
-    false_judgment_gate_threshold:0.1, split_gate_passed:dataset.split_passed, ...calculate(),
+    false_judgment_gate_threshold:0.1, split_gate_passed:dataset.split_passed,
+    max_component_ratio:dataset.max_component_ratio, ...calculate(),
     annotations:[...state].map(([task_id, annotation]) => ({task_id, mark:annotation.mark.value || null,
       comment:annotation.comment.value}))};
   const url = URL.createObjectURL(new Blob([pretty(result)], {type:"application/json"}));

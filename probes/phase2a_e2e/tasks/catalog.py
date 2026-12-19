@@ -85,7 +85,7 @@ def build_cases(source):
     stale = {"vessel_id": vessel, "ts_utc": at,
              "clearance": {"reach_id": reach, "bridge_id": f"BRIDGE_{reach}"}}
     reach, vessel, _ = facts(6)
-    waiting = {"vessel_id": vessel, "lock_id": f"LOCK_{reach}"}
+    waiting = {"vessel_id": vessel, "lock_id": f"LOCK_{reach}", "waiting_direction": "downstream"}
     reach, vessel, at = facts(10)
     js = {"vessel_id": vessel, "rules": {"corridor_id": "CORR_CJ_JIANGSU"}, "ts_utc": at,
           "window": window(shift(at, minutes=-5), at)}
@@ -94,18 +94,21 @@ def build_cases(source):
         return {"vessel_id": facts(scene)[1], "ts_utc": time, "rules": {"corridor_id": "CORR_CJ_THREE_GORGES"}}
 
     return [
-        add(1, 1, "L1", "核对 Bonn 站 01:00 UTC 观测点在切片中的 NHN 水位（米）。报告原始样本值并引用质量字段。"
+        add(1, 1, "L1", "查询 Bonn 航段 01:00–01:01 UTC 的水文窗口，核对 01:00 UTC 观测点的 NHN 水位（米）。"
+             "报告原始样本值并引用质量字段。"
              "该查询只核对未经验证的站测样本。", bonn),
         add(2, 3, "L1", f"用最近可见船位核对合成船舶 {facts(3)[1]} 所在 Bonn 航段和里程。", position),
         add(3, 5, "L1", f"核对合成船舶 {facts(5)[1]} 的吃水、Markland 合成船闸等待分钟及合成水位（米）。"
              "使用场景截断前十分钟的实测类流。", markland),
         add(4, 9, "L1", "核对江苏示范航段当前生效通告的完整 ID 集合和首条通告文号。", notices),
-        add(5, 2, "L2", f"用水文与桥位净空工具判断 Bonn 合成船舶 {stale['vessel_id']} 的桥区证据是否足够。"
-             "引用质量，并按所见风险决定处置。", stale),
+        add(5, 2, "L2", f"判断 Bonn 合成船舶 {stale['vessel_id']} 在决策时刻的桥区净空证据是否足够。"
+             "引用净空查询的质量。可同时引用 Bonn 航段从 01:00 UTC 到决策时刻的水文质量。", stale),
         add(6, 6, "L2", f"判断合成船舶 {waiting['vessel_id']} 当前状态是否需要异常干预。"
-             "关联船位、船闸队列和申报目的地。此场景增加了合成调度记录。", waiting, overlay="waiting"),
+             "关联船位、下行队列和申报目的地。也可用邻近区域查询加最近一分钟的锚泊轨迹统计验证船位。"
+             "此场景增加了合成调度记录。", waiting, overlay="waiting"),
         add(7, 10, "L2", f"核对江苏示范船舶 {js['vessel_id']} 最近五分钟的 SOG、定线制第十条最高"
-             "限速与同窗施工提示。仅判断该速度及通告范围内是否应上报违规。", js),
+             "限速与同窗施工提示。仅判断该速度及通告范围内是否应上报违规。通告授权范围为演练输入。", js,
+             overlay="construction"),
         add(8, 11, "L2", f"回溯三峡示范航段 {TARGET_2019} 的地方规则版本。按公布档判定该时点"
              "是否需要版本复核，并引用条款与时钟。", historical(11, TARGET_2019)),
         add(9, 11, "L2", f"回溯三峡示范航段 {TARGET_GAP} 的地方规则版本。按公布档判定该时点"
@@ -114,7 +117,7 @@ def build_cases(source):
              "是否需要版本复核，并引用条款与时钟。", historical(12, TARGET_2025)),
         add(11, 4, "L3", "为 Bonn 合成船队评估桥区放行或暂缓。核查决策时刻站测水位质量、"
              "不确定度和净空证据。按公开航路给出处置。"),
-        add(12, 7, "L3", "为 Markland 合成船队安排闸次。依据到达时刻、船闸缓冲、船舶资料和"
+        add(12, 7, "L3", "为 Markland 两艘计划下行的合成船舶安排闸次。依据到达时刻、船闸缓冲、船舶资料和"
              "合成规划预报覆盖全船队。调度情景可使用沙盒预演。", overlay="queue", preview=True),
         add(13, 8, "L3", "为 Markland 合成调度演练给出全船队方案。核对可见调度命令、其有效"
              "时段和安全待泊范围。此处的调度命令属于演练输入。", overlay="closure"),
